@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>PlotTag – Scan a stake, know the plot</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;800&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f2f4ea;--surf:#fff;--ink:#14241a;--mute:#5d6b60;--line:#d8dccb;--leaf:#2f7d32;--sun:#f0aa14;--sky:#2c6fc4;--bad:#c0392b;--hero:#0f2318;--herotxt:#eef3e4}
+@media (prefers-color-scheme:dark){:root{--bg:#0c1710;--surf:#14241a;--ink:#e9efe0;--mute:#9bab9d;--line:#27392c;--leaf:#6fc25a;--sky:#6aa6ee;--bad:#ef7b6d;color-scheme:dark}}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:70px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "DM Sans",system-ui,sans-serif}
+h1,h2,h3{font-family:"Bricolage Grotesque","DM Sans",sans-serif;line-height:1.05;margin:0}
+.wrap{max-width:1120px;margin:0 auto;padding:0 20px}
+nav{position:sticky;top:0;z-index:20;background:var(--hero);color:var(--herotxt)}
+nav .wrap{display:flex;align-items:center;gap:14px;height:56px}
+nav b{font:800 20px "Bricolage Grotesque",sans-serif;margin-right:auto}
+nav span{font-size:14px;opacity:.8}
+.hero{background:var(--hero);color:var(--herotxt)}
+.hero .wrap{display:grid;grid-template-columns:1fr 1.3fr;gap:10px;align-items:center;min-height:540px}
+.hero h1{font-size:clamp(38px,5.5vw,70px);font-weight:800;letter-spacing:-.03em}
+.hero p{max-width:44ch;opacity:.85;font-size:18px}
+#c3{width:100%;height:520px;cursor:grab;touch-action:none;display:block}
+.hint{font-size:13px;opacity:.65}
+.btn{background:var(--sun);color:#1b1500;border:0;border-radius:10px;padding:11px 18px;font:700 15px "DM Sans",sans-serif;cursor:pointer}
+.btn.ghost{background:transparent;color:var(--ink);border:1.5px solid var(--line)}
+.btn.sm{padding:7px 12px;font-size:13px}
+nav .btn{background:transparent;color:var(--herotxt);border:1.5px solid #ffffff55}
+.btn:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid var(--sky);outline-offset:2px}
+section{padding:56px 0}
+h2{font-size:clamp(28px,4vw,42px);font-weight:800;letter-spacing:-.02em;margin-bottom:10px}
+.lead{color:var(--mute);max-width:60ch;margin:0 0 24px}
+.card{background:var(--surf);border:1px solid var(--line);border-radius:16px;padding:18px}
+select,input{font:inherit;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:9px 10px;width:100%}
+label{font-size:13px;color:var(--mute);display:block;margin-bottom:3px}
+.grid{display:grid;grid-template-columns:260px 1fr;gap:18px}
+.plots{display:grid;gap:8px}
+.plot{display:flex;justify-content:space-between;text-align:left;background:var(--bg);border:1.5px solid var(--line);border-radius:12px;padding:10px 12px;cursor:pointer;color:var(--ink);font:inherit}
+.plot[aria-pressed="true"]{border-color:var(--leaf);box-shadow:inset 4px 0 0 var(--leaf)}
+.plot small{color:var(--mute);display:block}
+.pill{border-radius:99px;padding:4px 12px;font-size:13px;font-weight:700;background:var(--leaf);color:#fff}
+.pill.off{background:var(--bad)}.pill.pend{background:var(--sun);color:#1b1500}
+.bar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:16px}
+.bar .r{margin-left:auto;display:flex;gap:8px;flex-wrap:wrap}
+.wx{background:var(--hero);color:var(--herotxt);border-radius:14px;padding:12px 16px;margin-bottom:16px;font-size:14px}
+.tabs{display:flex;gap:6px;margin:14px 0 10px}
+.tabs button{border:1.5px solid var(--line);background:transparent;color:var(--ink);border-radius:99px;padding:6px 14px;font:inherit;cursor:pointer}
+.tabs button[aria-selected="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+form.f{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.full{grid-column:1/-1}
+.note{border-left:4px solid var(--sun);background:var(--bg);padding:9px 12px;border-radius:0 10px 10px 0;margin:6px 0;font-size:14px}
+.note.bad{border-color:var(--bad)}.note.ok{border-color:var(--leaf)}
+.tbl{overflow-x:auto}table{width:100%;border-collapse:collapse;font-size:14px}
+th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line);white-space:nowrap}th{color:var(--mute);font-weight:500}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:12px;margin-bottom:16px}
+.kpi b{font:800 36px "Bricolage Grotesque",sans-serif;display:block;line-height:1}.kpi span{color:var(--mute);font-size:14px}
+.hb{display:grid;grid-template-columns:90px 1fr 60px;gap:10px;align-items:center;margin:8px 0;font-size:14px}
+.hb div{height:16px;background:var(--bg);border-radius:9px;overflow:hidden}.hb i{display:block;height:100%;background:linear-gradient(90deg,var(--leaf),var(--sun))}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+#auth{max-width:420px}
+#toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 18px;border-radius:12px;opacity:0;pointer-events:none;transition:opacity .25s;z-index:50}
+#toast.on{opacity:1}
+dialog{border:0;border-radius:16px;padding:18px;background:var(--surf);color:var(--ink);max-width:420px;width:92%}
+dialog video{width:100%;border-radius:10px;background:#000}
+footer{padding:28px 0;color:var(--mute);font-size:14px;border-top:1px solid var(--line)}
+.hide{display:none!important}
+@media(max-width:860px){.hero .wrap{grid-template-columns:1fr}#c3{height:340px}.grid{grid-template-columns:1fr}}
+@media print{nav,.hero,.bar,.noprint,#toast,#auth{display:none!important}body{background:#fff;color:#000}}
+</style>
+</head>
+<body>
+<nav><div class="wrap"><b>PlotTag</b><span id="who"></span><button class="btn sm hide" id="out">Sign out</button></div></nav>
+
+<header class="hero"><div class="wrap">
+<div>
+<h1>Scan the stake. Know the plot.</h1>
+<p>Field records for Luyengo vegetable farmers. Scan the tag on a plot, log planting, inputs and harvests, and they sync when the signal returns.</p>
+<p class="hint">Drag to turn the field, scroll to zoom, tap a stake to open the plot. Ground imagery is live satellite of Luyengo.</p>
+</div>
+<canvas id="c3" aria-label="3D field on satellite imagery of Luyengo"></canvas>
+</div></header>
+
+<section id="authsec"><div class="wrap">
+<div class="card" id="auth">
+<h2 style="font-size:30px">Sign in</h2>
+<p class="lead" id="cfg" style="margin-bottom:12px">Use the email and password you registered with.</p>
+<div class="tabs"><button id="tl" aria-selected="true">Sign in</button><button id="ts" aria-selected="false">Create account</button></div>
+<form id="af" class="f" style="grid-template-columns:1fr">
+<div id="nm" class="hide"><label for="an">Full name</label><input id="an" autocomplete="name"></div>
+<div><label for="ae">Email</label><input id="ae" type="email" required autocomplete="email"></div>
+<div><label for="ap">Password (6+ characters)</label><input id="ap" type="password" minlength="6" required autocomplete="current-password"></div>
+<button class="btn" id="ab" type="submit">Sign in</button>
+</form>
+</div></div></section>
+
+<section id="app" class="hide" style="background:var(--surf);border-block:1px solid var(--line)"><div class="wrap">
+<div class="bar"><h2 style="margin:0">My plots</h2>
+<span class="pill" id="net">Online</span><span class="pill pend" id="pend">0 waiting</span>
+<div class="r"><button class="btn sm" id="scan">Scan a tag</button><button class="btn sm ghost" id="sync">Sync now</button></div></div>
+<div class="wx" id="wx">Loading Luyengo weather…</div>
+<div class="grid">
+<div class="card"><div class="plots" id="plots"></div></div>
+<div class="card" id="detail"></div>
+</div></div></section>
+
+<section id="dash" class="hide"><div class="wrap">
+<h2>Reporting dashboard</h2><p class="lead" id="dlead"></p>
+<div class="kpis" id="kpis"></div>
+<div class="grid" style="grid-template-columns:1fr 1fr">
+<div class="card"><h3 style="font-size:20px;margin-bottom:8px">Harvest by crop (kg)</h3><div id="bars"></div></div>
+<div class="card"><h3 style="font-size:20px;margin-bottom:8px">EHIS compliance checks</h3><div id="comp"></div></div>
+</div>
+<div class="card" style="margin-top:18px"><div class="row" style="justify-content:space-between"><h3 style="font-size:20px">Records</h3><div class="row noprint"><button class="btn sm" id="csv">Export CSV</button><button class="btn sm ghost" id="pdf">Export PDF</button></div></div><div class="tbl"><table id="tbl"></table></div></div>
+</div></section>
+
+<footer><div class="wrap">PlotTag · Luyengo, Eswatini · Imagery © Esri, Maxar, Earthstar Geographics · Weather by Open-Meteo</div></footer>
+<div id="toast" role="status"></div>
+<dialog id="dlg"><h3 style="font-size:22px;margin-bottom:10px">Scan a plot tag</h3><video id="vid" playsinline muted></video><p class="hint" id="vh" style="color:var(--mute)"></p>
+<label for="mc">Or type the tag code</label><div class="row"><input id="mc" placeholder="P1" style="flex:1"><button class="btn sm" id="mg">Open</button></div><p><button class="btn sm ghost" id="mx">Close</button></p></dialog>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script>
+/* ===== 1. PASTE YOUR SUPABASE VALUES HERE (Project Settings > API) ===== */
+const SUPABASE_URL="PASTE_PROJECT_URL";
+const SUPABASE_ANON_KEY="PASTE_ANON_PUBLIC_KEY";
+/* ======================================================================= */
+const LAT0=-26.5686,LON0=31.2036; // centre of the field map; change to your site
+const $=s=>document.querySelector(s);
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const today=()=>new Date().toISOString().slice(0,10);
+const ready=!SUPABASE_URL.includes("PASTE")&&window.supabase;
+const sb=ready?supabase.createClient(SUPABASE_URL,SUPABASE_ANON_KEY):null;
+let me=null,plots=[],recs=[],sel=null,tab="planting",net=navigator.onLine,mode="in";
+const CROP={Spinach:0x3fae49,Tomato:0xd9462f,Cabbage:0x8fcf7a,Onion:0xd9b25a,Carrot:0xef8a1f,Pepper:0xc9302c};
+const toast=m=>{const t=$("#toast");t.textContent=m;t.classList.add("on");clearTimeout(toast.t);toast.t=setTimeout(()=>t.classList.remove("on"),2600)};
+if(!ready)$("#cfg").textContent="Setup needed: add your Supabase URL and key at the top of index.html (see the setup steps).";
+
+/* ---------- local cache (works offline) ---------- */
+const ck=()=>"plottag."+me.id;
+const cache=()=>{try{localStorage.setItem(ck(),JSON.stringify({plots,recs}))}catch(e){}};
+const uncache=()=>{try{const v=JSON.parse(localStorage.getItem(ck())||"null");if(v){plots=v.plots||[];recs=v.recs||[]}}catch(e){}};
+
+/* ---------- auth ---------- */
+$("#tl").onclick=()=>setMode("in");$("#ts").onclick=()=>setMode("up");
+function setMode(m){mode=m;$("#tl").setAttribute("aria-selected",m==="in");$("#ts").setAttribute("aria-selected",m==="up");$("#nm").classList.toggle("hide",m==="in");$("#ab").textContent=m==="in"?"Sign in":"Create account"}
+$("#af").onsubmit=async e=>{e.preventDefault();if(!sb){toast("Add your Supabase keys first");return}
+ const email=$("#ae").value.trim(),pw=$("#ap").value;let r;
+ if(mode==="in")r=await sb.auth.signInWithPassword({email,password:pw});
+ else{r=await sb.auth.signUp({email,password:pw,options:{data:{full_name:$("#an").value.trim()}}});if(!r.error&&!r.data.session){toast("Account created. Check your email to confirm, then sign in.");return}}
+ if(r.error)toast(r.error.message)};
+$("#out").onclick=async()=>{await sb.auth.signOut()};
+async function onSession(session){
+ if(!session){me=null;plots=[];recs=[];$("#authsec").classList.remove("hide");["#app","#dash","#out"].forEach(s=>$(s).classList.add("hide"));$("#who").textContent="";scene.set([]);return}
+ let prof=null;if(net){const r=await sb.from("profiles").select("*").eq("id",session.user.id).single();prof=r.data}
+ const k="plottag.me."+session.user.id;
+ if(prof){try{localStorage.setItem(k,JSON.stringify(prof))}catch(e){}}else{try{prof=JSON.parse(localStorage.getItem(k))}catch(e){}}
+ me={id:session.user.id,name:prof?.full_name||session.user.email,role:prof?.role||"farmer"};
+ $("#who").textContent=me.name+" · "+me.role;$("#authsec").classList.add("hide");["#app","#dash","#out"].forEach(s=>$(s).classList.remove("hide"));
+ uncache();await pull();refresh();const q=new URLSearchParams(location.search).get("plot");if(q)openCode(q)}
+if(sb){sb.auth.getSession().then(r=>onSession(r.data.session));sb.auth.onAuthStateChange((ev,s)=>{if(ev==="SIGNED_IN"||ev==="SIGNED_OUT")onSession(s)})}
+
+/* ---------- sync ---------- */
+async function pull(){if(!net||!sb)return;
+ try{await push(true);const [p,r]=await Promise.all([sb.from("plots").select("*").order("code"),sb.from("records").select("*").order("rec_date",{ascending:false})]);
+ if(p.error||r.error)throw 0;const local=recs.filter(x=>!x.sync);plots=p.data;recs=r.data.map(x=>({...x,sync:true})).concat(local);cache()}catch(e){toast("Could not reach the server. Using saved data.")}}
+async function push(quiet){const w=recs.filter(r=>!r.sync);if(!w.length||!net||!sb)return;
+ const rows=w.map(({sync,...r})=>({...r,created_by:me.id}));const r=await sb.from("records").upsert(rows);
+ if(r.error){if(!quiet)toast("Sync failed: "+r.error.message);return}
+ w.forEach(x=>x.sync=true);cache();if(!quiet)toast(w.length+" record"+(w.length>1?"s":"")+" synced")}
+async function syncNow(){await push();await pull();refresh()}
+$("#sync").onclick=syncNow;
+addEventListener("online",()=>{net=true;status();syncNow()});addEventListener("offline",()=>{net=false;status();toast("Offline. Records are saved on this device.")});
+setInterval(()=>{if(me&&net&&recs.some(r=>!r.sync))syncNow()},20000);
+
+/* ---------- logic ---------- */
+const P=id=>plots.find(p=>p.id===id);
+const addDays=(d,n)=>new Date(new Date(d).getTime()+n*864e5).toISOString().slice(0,10);
+function violations(){const v=[];recs.filter(r=>r.type==="harvest").forEach(h=>recs.filter(i=>i.type==="input"&&i.plot_id===h.plot_id&&i.safe_days>0&&h.rec_date>=i.rec_date).forEach(i=>{const ok=addDays(i.rec_date,i.safe_days);if(h.rec_date<ok)v.push({h,i,ok})}));return v}
+function status(){const n=recs.filter(r=>!r.sync).length;const e=$("#net");e.textContent=net?"Online":"Offline";e.className="pill"+(net?"":" off");$("#pend").textContent=n+" waiting"}
+function refresh(){status();$("#dlead").textContent=me.role==="farmer"?"Showing your plots only.":me.role==="officer"?"Showing all farmers. You can add records and review compliance.":"Showing all farmers. Admins can also delete records.";
+ if(!plots.length){$("#plots").innerHTML="<p>No plots yet. Ask an admin to assign plots to your account.</p>";$("#detail").innerHTML="";}
+ else{if(!P(sel))sel=plots[0].id;drawPlots();detail()}
+ dash();scene.set(plots);scene.sel(sel)}
+function drawPlots(){$("#plots").innerHTML=plots.map(p=>`<button class="plot" data-id="${p.id}" aria-pressed="${p.id===sel}"><span><b>${esc(p.code)}</b> ${esc(p.crop)}<small>${p.area_m2} m²</small></span><span>›</span></button>`).join("");
+ document.querySelectorAll(".plot").forEach(b=>b.onclick=()=>pick(b.dataset.id))}
+function pick(id){sel=id;drawPlots();detail();scene.sel(id)}
+function openCode(c){const p=plots.find(x=>x.code.toLowerCase()===String(c).trim().toLowerCase());if(!p){toast("No plot with code "+c+" on your account");return}pick(p.id);toast("Opened plot "+p.code);$("#app").scrollIntoView()}
+function notes(p){const a=[],pr=recs.filter(r=>r.plot_id===p.id);
+ violations().filter(x=>x.h.plot_id===p.id).forEach(x=>a.push(["bad",`Harvest on ${x.h.rec_date} was before the safe date ${x.ok} for ${esc(x.i.item)}.`]));
+ pr.filter(r=>r.type==="input"&&r.safe_days>0&&addDays(r.rec_date,r.safe_days)>today()).forEach(r=>a.push(["",`Do not harvest before ${addDays(r.rec_date,r.safe_days)} (${esc(r.item)}).`]));
+ if(!a.length)a.push(["ok","No harvest restrictions on this plot."]);return a.map(x=>`<div class="note ${x[0]}">${x[1]}</div>`).join("")}
+const LBL={planting:["Crop or seed","Quantity (seedlings or kg)"],input:["Input applied (fertiliser or spray)","Amount (kg or L)"],harvest:["Crop harvested","Weight (kg)"]};
+function detail(){const p=P(sel);if(!p)return;const L=LBL[tab],mine=recs.filter(r=>r.plot_id===p.id).slice(0,5);
+ $("#detail").innerHTML=`<div class="row" style="justify-content:space-between;align-items:baseline"><h3 style="font-size:28px">Plot ${esc(p.code)} · ${esc(p.crop)}</h3><span>${p.area_m2} m²</span></div>${notes(p)}
+ <div class="tabs">${["planting","input","harvest"].map(t=>`<button data-t="${t}" aria-selected="${t===tab}">${t[0].toUpperCase()+t.slice(1)}</button>`).join("")}</div>
+ <form class="f" id="f"><div class="full"><label for="fi">${L[0]}</label><input id="fi" required value="${tab==="input"?"":esc(p.crop)}"></div>
+ <div><label for="fq">${L[1]}</label><input id="fq" type="number" min="0" step="any" required></div><div><label for="fd">Date</label><input id="fd" type="date" value="${today()}" required></div>
+ ${tab==="input"?`<div class="full"><label for="fp">Days before harvest is safe</label><input id="fp" type="number" min="0" value="7"></div>`:""}
+ <div class="full"><button class="btn" type="submit">Save ${tab} record</button></div></form>
+ <p style="color:var(--mute);font-size:14px;margin-top:14px">Latest on this plot: ${mine.map(r=>esc(r.type)+" "+esc(r.item)+" ("+r.rec_date+")").join(", ")||"nothing yet"}</p>`;
+ document.querySelectorAll(".tabs button").forEach(b=>b.onclick=()=>{tab=b.dataset.t;detail()});
+ $("#f").onsubmit=e=>{e.preventDefault();recs.unshift({id:crypto.randomUUID(),plot_id:p.id,type:tab,item:$("#fi").value.trim(),qty:+$("#fq").value,rec_date:$("#fd").value,safe_days:tab==="input"?+$("#fp").value:0,created_by:me.id,sync:false});cache();toast(net?"Saved. Syncing…":"Saved on this device. Will sync later.");refresh();if(net)push().then(refresh)}}
+function dash(){const H=recs.filter(r=>r.type==="harvest"),V=violations(),tot=H.reduce((a,r)=>a+Number(r.qty),0);
+ $("#kpis").innerHTML=[[plots.length,"plots tagged"],[recs.length,"records"],[tot+" kg","harvested"],[V.length,"compliance flags"]].map(k=>`<div class="card kpi"><b>${k[0]}</b><span>${k[1]}</span></div>`).join("");
+ const by={};H.forEach(r=>{const k=r.item;by[k]=(by[k]||0)+Number(r.qty)});const mx=Math.max(1,...Object.values(by));
+ $("#bars").innerHTML=Object.keys(by).length?Object.entries(by).map(([k,v])=>`<div class="hb"><span>${esc(k)}</span><div><i style="width:${v/mx*100}%"></i></div><b>${v}</b></div>`).join(""):"<p>No harvests yet.</p>";
+ $("#comp").innerHTML=(V.length?V.map(v=>`<div class="note bad">${esc(P(v.h.plot_id)?.code)}: harvested ${v.h.rec_date}, safe from ${v.ok} (${esc(v.i.item)}).</div>`).join(""):`<div class="note ok">No harvests inside a withholding period.</div>`)+`<div class="note ok">${H.length} harvests traceable to a plot tag.</div>`;
+ $("#tbl").innerHTML="<tr><th>Date</th><th>Plot</th><th>Type</th><th>Item</th><th>Qty</th><th>Status</th>"+(me.role==="admin"?"<th></th>":"")+"</tr>"+recs.slice().sort((a,b)=>b.rec_date.localeCompare(a.rec_date)).map(r=>`<tr><td>${r.rec_date}</td><td>${esc(P(r.plot_id)?.code)}</td><td>${r.type}</td><td>${esc(r.item)}</td><td>${r.qty}</td><td>${r.sync?"Synced":"Waiting"}</td>${me.role==="admin"?`<td><button class="btn sm ghost" data-d="${r.id}">Delete</button></td>`:""}</tr>`).join("");
+ document.querySelectorAll("[data-d]").forEach(b=>b.onclick=async()=>{if(!net){toast("Go online to delete");return}const r=await sb.from("records").delete().eq("id",b.dataset.d);if(r.error)return toast(r.error.message);recs=recs.filter(x=>x.id!==b.dataset.d);cache();refresh()})}
+$("#csv").onclick=()=>{const f=v=>{v=String(v??"");if(/^[=+\-@]/.test(v))v="'"+v;return'"'+v.replace(/"/g,'""')+'"'};
+ const csv=["date,plot,type,item,qty,safe_days,synced"].concat(recs.map(r=>[r.rec_date,P(r.plot_id)?.code,r.type,r.item,r.qty,r.safe_days,r.sync].map(f).join(","))).join("\n");
+ const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([csv],{type:"text/csv"}));a.download="plottag-records.csv";a.click()};
+$("#pdf").onclick=()=>{if(me.role==="farmer")return toast("PDF reports are for officers and admins");window.print()};
+
+/* ---------- live weather (Open-Meteo, no key) ---------- */
+(async function(){const el=$("#wx");try{
+ const r=await fetch(`https://api.open-meteo.com/v1/forecast?latitude=${LAT0}&longitude=${LON0}&current=temperature_2m,relative_humidity_2m,wind_speed_10m&daily=precipitation_sum,temperature_2m_min&forecast_days=3&timezone=auto`);const d=await r.json();
+ const c=d.current,rain=d.daily.precipitation_sum.reduce((a,b)=>a+b,0),min=Math.min(...d.daily.temperature_2m_min);
+ let tip=rain>=10?"Heavy rain coming: hold spraying and fertiliser.":rain<1?"Dry spell: check soil and irrigate.":"Light rain expected.";if(min<=3)tip="Frost risk: cover seedlings tonight.";
+ el.textContent=`Luyengo now ${c.temperature_2m}°C, humidity ${c.relative_humidity_2m}%, wind ${c.wind_speed_10m} km/h. Rain next 3 days: ${rain.toFixed(1)} mm. ${tip}`;
+ try{localStorage.setItem("plottag.wx",el.textContent)}catch(e){}}catch(e){el.textContent=(localStorage.getItem("plottag.wx")||"Weather unavailable offline.")}})();
+
+/* ---------- tag scanning ---------- */
+let stream=null;const dlg=$("#dlg");
+$("#scan").onclick=async()=>{dlg.showModal();$("#vh").textContent="";
+ if(!("BarcodeDetector" in window)){$("#vh").textContent="Camera scanning isn’t supported in this browser. Type the code instead.";return}
+ try{stream=await navigator.mediaDevices.getUserMedia({video:{facingMode:"environment"}});const v=$("#vid");v.srcObject=stream;await v.play();const bd=new BarcodeDetector({formats:["qr_code"]});
+ (async function loop(){if(!stream)return;try{const f=await bd.detect(v);if(f.length){const raw=f[0].rawValue;let c=raw;try{c=new URL(raw).searchParams.get("plot")||raw}catch(e){}closeDlg();openCode(c);return}}catch(e){}setTimeout(loop,300)})()}
+ catch(e){$("#vh").textContent="Camera not available. Type the code instead."}};
+function closeDlg(){if(stream){stream.getTracks().forEach(t=>t.stop());stream=null}dlg.close()}
+$("#mx").onclick=closeDlg;$("#mg").onclick=()=>{const c=$("#mc").value;closeDlg();if(c)openCode(c)};
+
+/* ---------- 3D field on live satellite imagery ---------- */
+const scene=(function(){const none={set(){},sel(){}};try{
+ const cv=$("#c3"),R=new THREE.WebGLRenderer({canvas:cv,antialias:true});R.setPixelRatio(Math.min(devicePixelRatio,2));R.setClearColor(0x9fc3e6);
+ const sc=new THREE.Scene();sc.fog=new THREE.Fog(0x9fc3e6,18,40);const cam=new THREE.PerspectiveCamera(38,1,.1,100);
+ sc.add(new THREE.HemisphereLight(0xffffff,0x6b5a40,.85));const sun=new THREE.DirectionalLight(0xfff1d0,1);sun.position.set(6,10,4);sc.add(sun);
+ const Z=18,n=2**Z,r0=LAT0*Math.PI/180;const tx=Math.floor((LON0+180)/360*n),ty=Math.floor((1-Math.log(Math.tan(r0)+1/Math.cos(r0))/Math.PI)/2*n);
+ const mpt=156543.03*Math.cos(r0)/n*256,SIZE=16,mpu=mpt*3/SIZE; // metres per scene unit
+ const gm=new THREE.MeshLambertMaterial({color:0x6e7a45});const ground=new THREE.Mesh(new THREE.PlaneGeometry(SIZE,SIZE),gm);ground.rotation.x=-Math.PI/2;sc.add(ground);
+ const cn=document.createElement("canvas");cn.width=cn.height=768;const cx=cn.getContext("2d");let left=9;
+ for(let i=0;i<3;i++)for(let j=0;j<3;j++){const im=new Image();im.crossOrigin="anonymous";im.onload=()=>{cx.drawImage(im,i*256,j*256);if(--left===0){const t=new THREE.CanvasTexture(cn);t.anisotropy=4;gm.map=t;gm.color.set(0xffffff);gm.needsUpdate=true}};im.onerror=()=>{left--};
+  im.src=`https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/${Z}/${ty-1+j}/${tx-1+i}`}
+ const g=new THREE.Group();sc.add(g);let tiles={},selId=null,ry=-.6,rx=.85,dist=13,drag=false,lx=0,ly=0,sx=0;
+ const qc=document.createElement("canvas");qc.width=qc.height=64;const q=qc.getContext("2d");q.fillStyle="#fff";q.fillRect(0,0,64,64);q.fillStyle="#111";for(let i=0;i<8;i++)for(let j=0;j<8;j++)if((i*7+j*13+i*j)%3===0||(i<2&&j<2)||(i>5&&j<2)||(i<2&&j>5))q.fillRect(i*8,j*8,8,8);const qt=new THREE.CanvasTexture(qc);
+ function set(list){while(g.children.length)g.remove(g.children[0]);tiles={};
+  list.forEach((p,i)=>{let x=((p.lng??LON0+((i%3)-1)*.00064)-LON0)*111320*Math.cos(r0)/mpu,z=-((p.lat??LAT0+(1-Math.floor(i/3))*.00054)-LAT0)*110574/mpu;
+   const col=CROP[p.crop]||0x4fa04a;const pad=new THREE.Mesh(new THREE.BoxGeometry(1.5,.08,1.5),new THREE.MeshLambertMaterial({color:0x5a3d26}));pad.position.set(x,.04,z);g.add(pad);
+   for(let k=0;k<4;k++)for(let m=0;m<6;m++){const h=.14+Math.random()*.1;const c=new THREE.Mesh(new THREE.IcosahedronGeometry(h,0),new THREE.MeshLambertMaterial({color:col}));c.position.set(x-.52+m*.21,.08+h*.8,z-.5+k*.33);g.add(c)}
+   const s=new THREE.Mesh(new THREE.BoxGeometry(.05,.9,.05),new THREE.MeshLambertMaterial({color:0xdddddd}));s.position.set(x+.7,.45,z+.7);g.add(s);
+   const t=new THREE.Mesh(new THREE.BoxGeometry(.42,.42,.04),new THREE.MeshBasicMaterial({map:qt}));t.position.set(x+.7,1.05,z+.7);g.add(t);tiles[p.id]={pad,t}})}
+ function sel(id){selId=id}
+ cv.addEventListener("pointerdown",e=>{drag=true;lx=sx=e.clientX;ly=e.clientY;cv.setPointerCapture(e.pointerId)});
+ cv.addEventListener("pointerup",e=>{drag=false;if(Math.abs(e.clientX-sx)<5){const b=cv.getBoundingClientRect(),rc=new THREE.Raycaster();rc.setFromCamera(new THREE.Vector2((e.clientX-b.left)/b.width*2-1,-(e.clientY-b.top)/b.height*2+1),cam);
+  const h=rc.intersectObjects(Object.values(tiles).flatMap(o=>[o.pad,o.t]));if(h.length){const id=Object.keys(tiles).find(k=>tiles[k].pad===h[0].object||tiles[k].t===h[0].object);if(id&&me)pick(id)}}});
+ cv.addEventListener("pointermove",e=>{if(drag){ry-=(e.clientX-lx)*.008;rx=Math.max(.25,Math.min(1.35,rx+(e.clientY-ly)*.006));lx=e.clientX;ly=e.clientY}});
+ cv.addEventListener("wheel",e=>{e.preventDefault();dist=Math.max(6,Math.min(20,dist+e.deltaY*.01))},{passive:false});
+ function size(){const w=cv.clientWidth,h=cv.clientHeight;R.setSize(w,h,false);cam.aspect=w/h;cam.updateProjectionMatrix()}size();addEventListener("resize",size);
+ const rm=matchMedia("(prefers-reduced-motion:reduce)").matches;let t=0;
+ (function loop(){t+=.03;if(!drag&&!rm)ry+=.0015;cam.position.set(Math.sin(ry)*Math.cos(rx)*dist,Math.sin(rx)*dist,Math.cos(ry)*Math.cos(rx)*dist);cam.lookAt(0,0,0);
+  for(const k in tiles){const on=k===selId;tiles[k].t.scale.setScalar(on?1.5+Math.sin(t*3)*.1:1);tiles[k].pad.material.color.setHex(on?0x8a5e36:0x5a3d26)}
+  R.render(sc,cam);requestAnimationFrame(loop)})();
+ return{set,sel}}catch(e){$("#c3").classList.add("hide");return none}})();
+</script>
+</body>
+</html>
