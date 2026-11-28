@@ -166,7 +166,7 @@ if(sb){sb.auth.getSession().then(r=>onSession(r.data.session));sb.auth.onAuthSta
 /* ---------- sync ---------- */
 async function pull(){if(!net||!sb)return;
  try{await push(true);const [p,r]=await Promise.all([sb.from("plots").select("*").order("code"),sb.from("records").select("*").order("rec_date",{ascending:false})]);
- if(p.error||r.error)throw 0;const local=recs.filter(x=>!x.sync);plots=p.data;recs=r.data.map(x=>({...x,sync:true})).concat(local);cache()}catch(e){toast("Could not reach the server. Using saved data.")}}
+ if(p.error||r.error)throw (p.error||r.error);const local=recs.filter(x=>!x.sync);plots=p.data;recs=r.data.map(x=>({...x,sync:true})).concat(local);cache()}catch(e){toast("Server said: "+(e&&e.message||"no connection")+". Using saved data.");console.error(e)}}
 async function push(quiet){const w=recs.filter(r=>!r.sync);if(!w.length||!net||!sb)return;
  const rows=w.map(({sync,...r})=>({...r,created_by:me.id}));const r=await sb.from("records").upsert(rows);
  if(r.error){if(!quiet)toast("Sync failed: "+r.error.message);return}
