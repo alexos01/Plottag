@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>PlotTag – Field records and crop guidance for farmers</title>
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#0f2318"><link rel="apple-touch-icon" href="icon-192.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;800&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
@@ -23,7 +24,7 @@ nav span{font-size:13px;opacity:.8}
 .hero h1{font-size:clamp(36px,5.2vw,64px);font-weight:800;letter-spacing:-.03em}
 .hero p{max-width:46ch;opacity:.85;font-size:18px}
 canvas{display:block;width:100%;touch-action:none;cursor:grab}
-#c0{height:480px}#c1{height:330px;border-radius:12px;background:#9fc3e6}
+#c0{height:480px}#c1{height:auto;aspect-ratio:16/10;border-radius:16px;cursor:default}
 .btn{background:var(--sun);color:#1b1500;border:0;border-radius:10px;padding:11px 18px;font:700 15px "DM Sans",sans-serif;cursor:pointer}
 .btn.ghost{background:transparent;color:var(--ink);border:1.5px solid var(--line)}.btn.sm{padding:7px 12px;font-size:13px}.btn.red{background:var(--bad);color:#fff}
 nav .btn{background:transparent;color:var(--herotxt);border:1.5px solid #ffffff55}
@@ -76,7 +77,7 @@ footer{padding:26px 0;color:var(--mute);font-size:13px;border-top:1px solid var(
 #tabs{display:grid;gap:4px}#tabs button{background:transparent;border:0;color:var(--ink);font:inherit;font-weight:500;text-align:left;padding:11px 12px;border-radius:10px;cursor:pointer}
 #tabs button[aria-selected="true"]{background:var(--bg);box-shadow:inset 3px 0 0 var(--leaf)}
 #dact{display:flex;flex-wrap:wrap;gap:8px}
-#nb{background:var(--bad);color:#fff;border-radius:99px;font-style:normal;font-size:12px;padding:1px 7px;margin-left:6px}
+#nb,#ab{background:var(--bad);color:#fff;border-radius:99px;font-style:normal;font-size:12px;padding:1px 7px;margin-left:6px}
 #fab{position:fixed;right:18px;bottom:calc(18px + env(safe-area-inset-bottom,0px));z-index:25;width:54px;height:54px;border-radius:50%;border:0;background:var(--leaf);color:#fff;font:800 24px "Bricolage Grotesque",sans-serif;cursor:pointer;box-shadow:0 6px 18px #0005}
 .chat{display:grid;gap:8px;max-height:46vh;overflow:auto;margin:10px 0}.msg{padding:8px 12px;border-radius:12px;max-width:88%;font-size:15px;white-space:pre-wrap}
 .msg.me{background:var(--leaf);color:#fff;justify-self:end}.msg.bot{background:var(--bg);border:1px solid var(--line)}
@@ -84,6 +85,39 @@ footer{padding:26px 0;color:var(--mute);font-size:13px;border-top:1px solid var(
 @media print{#drawer,#fab,#scrim{display:none!important}}
 @media(max-width:860px){.hero .wrap,.grid,.det,.two,.ref{grid-template-columns:1fr}#c0{height:320px}}
 @media print{nav,.hero,.bar,.noprint,#toast,#v-plots,#v-ext,#v-team{display:none!important}body{background:#fff;color:#000}}
+
+/* ===== theme v5: soft gradient and frosted glass ===== */
+:root{--bg:#eef7ea;--surf:#ffffffc7;--ink:#0f2318;--mute:#587060;--line:#ffffffb3;--leaf:#2e8b3d;--grad:linear-gradient(135deg,#2e8b3d,#8bd24a)}
+body{background:radial-gradient(900px 520px at 0% -10%,#c4f2b6,transparent 60%),radial-gradient(800px 480px at 100% 0%,#ffeab0,transparent 55%),radial-gradient(900px 600px at 50% 110%,#b3e8f2,transparent 55%),#eef7ea;background-attachment:fixed}
+@media (prefers-color-scheme:dark){:root{--bg:#08140d;--surf:#10241aa6;--ink:#e9f2e3;--mute:#9bb2a3;--line:#ffffff1c;--leaf:#6fc25a}body{background:radial-gradient(900px 520px at 0% -10%,#16442a,transparent 60%),radial-gradient(800px 480px at 100% 0%,#3b3210,transparent 55%),#08140d;background-attachment:fixed}input,select{background:#ffffff12}.btn.ghost{background:#ffffff14}.plot,.note{background:#ffffff0f}}
+.card,dialog,#drawer,.auth-main{-webkit-backdrop-filter:blur(18px) saturate(1.4);backdrop-filter:blur(18px) saturate(1.4);border:1px solid var(--line);border-radius:24px;box-shadow:0 12px 36px #12301f1f}
+nav{background:#0d2a1cd9;-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px)}
+.hero{background:linear-gradient(160deg,#0d2a1c,#1d5d36 65%,#5fa646);position:relative;overflow:hidden}
+.hero::before,.hero::after{content:"";position:absolute;border-radius:50%;filter:blur(60px);opacity:.45;animation:float 14s ease-in-out infinite}
+.hero::before{width:320px;height:320px;background:#8bd24a;left:-80px;top:-60px}.hero::after{width:280px;height:280px;background:#ffd54a;right:5%;bottom:-100px;animation-delay:-6s}
+.hero .wrap{position:relative;z-index:1}
+.hero h1{background:linear-gradient(90deg,#fff,#d6f5b8);-webkit-background-clip:text;background-clip:text;color:transparent}
+.btn{background:var(--grad);color:#fff;border-radius:99px;box-shadow:0 8px 18px #2e8b3d44;transition:transform .15s,box-shadow .15s}.btn:hover{transform:translateY(-1px)}.btn:active{transform:scale(.97)}
+.btn.ghost{background:#ffffff59;color:var(--ink);border:1px solid var(--line);box-shadow:none}.btn.red{background:linear-gradient(135deg,#c0392b,#e2674f)}
+nav .btn{background:transparent;box-shadow:none;border:1.5px solid #ffffff55}
+.plot{border-radius:16px;background:#ffffff5c}.note{border-radius:0 14px 14px 0;background:#ffffff55}
+input,select{border-radius:12px;background:#ffffff80}
+#fab{background:var(--grad)}.card.kpi b{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.auth-shell{display:grid;grid-template-columns:1fr 1fr;max-width:940px;margin:0 auto;border-radius:28px;overflow:hidden;box-shadow:0 24px 60px #0d2a1c33}
+.auth-side{background:linear-gradient(160deg,#0d2a1c,#1f6b3a 70%,#7ac943);color:#eef3e4;padding:40px;display:flex;flex-direction:column;justify-content:center;gap:10px}
+.auth-side h2{font-size:36px}.auth-side ul{margin:0;padding-left:20px;font-size:17px}.auth-side li{margin:10px 0}
+#auth.auth-main{max-width:none;border-radius:0;border:0;box-shadow:none;padding:36px}
+.seg{display:grid;grid-template-columns:1fr 1fr;background:var(--bg);border-radius:99px;padding:4px;margin-bottom:20px}
+.seg button{border:0;background:transparent;border-radius:99px;padding:10px;font:inherit;font-weight:700;color:var(--mute);cursor:pointer}
+.seg button[aria-selected="true"]{background:var(--surf);color:var(--ink);box-shadow:0 2px 8px #0002}
+.field{position:relative}.field input{padding-right:64px}.pwt{position:absolute;right:8px;bottom:6px;border:0;background:transparent;color:var(--leaf);font:inherit;font-weight:700;cursor:pointer;padding:6px 8px}
+.divider{display:flex;align-items:center;gap:10px;color:var(--mute);font-size:13px}.divider::before,.divider::after{content:"";flex:1;height:1px;background:var(--line)}
+@media(max-width:760px){.auth-shell{grid-template-columns:1fr}.auth-side{display:none}#auth.auth-main{padding:26px}}
+#gctl input[type=range]{padding:0;accent-color:var(--leaf)}
+@keyframes float{0%,100%{transform:translate(0,0)}50%{transform:translate(40px,30px)}}
+@keyframes up{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+#app .wrap>div:not(.hide){animation:up .35s ease}
+@media (prefers-reduced-motion:reduce){.hero::before,.hero::after,#app .wrap>div{animation:none}}
 </style>
 </head>
 <body>
@@ -92,9 +126,9 @@ footer{padding:26px 0;color:var(--mute);font-size:13px;border-top:1px solid var(
 <aside id="drawer" aria-label="Menu" inert>
 <div class="dhead"><b style="font:800 22px 'Bricolage Grotesque',sans-serif">Menu</b><button class="btn sm ghost" id="dclose">Close</button></div>
 <div class="dwx"><canvas id="cw" width="600" height="300" aria-label="Animated weather for your location"></canvas><div id="dwt" class="mute">Tap “Use my location” to see the weather where you are.</div><button class="btn sm ghost" id="dloc" type="button">Use my location</button></div>
-<div id="tabs" class="hide"><button data-v="plots">Plots</button><button data-v="dash">Dashboard</button><button data-v="ext">Extension help</button><button data-v="notes">Notices <i id="nb" class="hide"></i></button><button data-v="inbox" id="ti" class="hide">Support inbox</button><button data-v="team" id="tt">Team</button><button data-v="plat" id="tp" class="hide">Platform admin</button></div>
-<div id="dact" class="hide"><button class="btn sm" id="add">+ Add plot</button><button class="btn sm ghost" id="scan">Scan a tag</button><button class="btn sm ghost" id="sync">Sync now</button></div>
-<button class="btn sm ghost hide" id="out" style="margin-top:auto">Sign out</button>
+<div id="tabs" class="hide"><button data-v="plots">Plots</button><button data-v="dash">Dashboard</button><button data-v="ext">Extension help</button><button data-v="alerts">Alerts <i id="ab" class="hide"></i></button><button data-v="notes">Notices <i id="nb" class="hide"></i></button><button data-v="inbox" id="ti" class="hide">Support inbox</button><button data-v="team" id="tt">Team</button><button data-v="bill" id="tb" class="hide">Billing</button><button data-v="plat" id="tp" class="hide">Platform admin</button></div>
+<div id="dact" class="hide"><button class="btn sm" id="add">+ Add plot</button><button class="btn sm ghost" id="scan">Scan a tag</button><button class="btn sm ghost" id="sync">Sync now</button><button class="btn sm ghost" id="qrall">Download all QR codes</button><button class="btn sm ghost" id="qrsheet">Print QR sheet</button></div>
+<button class="btn sm ghost hide" id="chpw" style="margin-top:auto">Change password</button><button class="btn sm ghost hide" id="out">Sign out</button>
 </aside>
 <button id="fab" class="hide" aria-label="Help and support">?</button>
 
@@ -104,15 +138,23 @@ footer{padding:26px 0;color:var(--mute);font-size:13px;border-top:1px solid var(
 <p class="mute" style="color:inherit;opacity:.65;font-size:13px">Sample plot on live satellite imagery with live local weather. Drag to rotate, scroll to zoom.</p></div>
 <canvas id="c0" aria-label="3D sample plot on satellite imagery"></canvas></div></header>
 
-<section id="authsec"><div class="wrap"><div class="card" id="auth">
-<h2 style="font-size:30px">Welcome</h2>
-<p class="lead" id="cfg" style="margin-bottom:12px">Sign in, or create a free account.</p>
-<div class="tabs"><button id="tl" aria-selected="true">Sign in</button><button id="ts" aria-selected="false">Create account</button></div>
-<form id="af" style="display:grid;gap:10px">
-<div id="nm" class="hide"><label for="an">Full name</label><input id="an" autocomplete="name"></div>
-<div><label for="ae">Email</label><input id="ae" type="email" required autocomplete="email"></div>
-<div><label for="ap">Password (6+ characters)</label><input id="ap" type="password" minlength="6" required autocomplete="current-password"></div>
-<button class="btn" id="ab" type="submit">Sign in</button></form><p style="margin:14px 0 0"><button class="btn ghost" id="vbtn" type="button" style="width:100%">Continue as visitor</button></p><p class="mute" style="margin:6px 0 0">Visitors can scan a plot’s QR code to view it, but cannot change anything.</p></div></div></section>
+<section id="authsec"><div class="wrap"><div class="auth-shell">
+<div class="auth-side"><h2>Grow with confidence</h2><ul><li>Scan a stake, see the plot</li><li>Log work offline, sync later</li><li>Weather alerts and crop guidance</li><li>Reach extension officers fast</li></ul></div>
+<div class="auth-main" id="auth">
+<div class="seg" role="tablist"><button id="tl" type="button" role="tab" aria-selected="true">Sign in</button><button id="ts" type="button" role="tab" aria-selected="false">Create account</button></div>
+<h2 id="at" style="font-size:30px">Welcome back</h2><p class="mute" id="asub" style="margin:4px 0 16px">Sign in to your farm records.</p>
+<p class="note bad hide" id="cfg"></p>
+<form id="af" style="display:grid;gap:12px">
+<div id="nm" class="hide"><label for="an">Full name</label><input id="an" autocomplete="name" placeholder="Your name"></div>
+<div><label for="ae">Email</label><input id="ae" type="email" required autocomplete="email" placeholder="you@example.com"></div>
+<div class="field"><label for="ap">Password</label><input id="ap" type="password" minlength="6" required autocomplete="current-password" placeholder="At least 6 characters"><button type="button" class="pwt" id="pwt" aria-label="Show password">Show</button></div>
+<button class="btn" id="asubmit" type="submit" style="padding:14px">Sign in</button>
+<button type="button" class="btn sm ghost" id="fpw" style="justify-self:center">Forgot password?</button>
+</form>
+<div class="divider" style="margin:16px 0">or</div>
+<button class="btn ghost" id="vbtn" type="button" style="width:100%">Continue as visitor</button>
+<p class="mute" style="margin:8px 0 0;text-align:center;font-size:13px">Visitors can scan a plot’s QR code to view it. They cannot change anything.</p>
+</div></div></div></section>
 
 <section id="orgsec" class="hide"><div class="wrap"><div class="row" style="justify-content:space-between"><h2 style="margin:0">One more step</h2><button class="btn sm ghost" id="out2" type="button">Sign out</button></div><p class="lead">Every farm group has its own space. An admin runs it and can add farmers and extension officers. Farming alone? Start your own and you are its admin.</p>
 <div class="two">
@@ -131,7 +173,7 @@ footer{padding:26px 0;color:var(--mute);font-size:13px;border-top:1px solid var(
 </div>
 <div class="grid"><div><div class="plots" id="plots"></div></div>
 <div id="dwrap"><div class="card" style="margin-bottom:14px"><div class="row" style="justify-content:space-between"><h2 id="dh" style="font-size:28px;margin:0"></h2><div class="row"><button class="btn sm ghost" id="qrb">QR tag</button><button class="btn sm ghost hide" id="pedit">Edit plot</button></div></div>
-<div class="det" style="margin:12px 0 0"><div><canvas id="c1" aria-label="3D view of your plot with live weather"></canvas><p class="mute" id="wxl" style="margin:8px 0 0"></p></div><div><div class="chips" id="chips" style="margin-top:0"></div><div id="adv" style="margin-top:10px"></div></div></div></div>
+<div class="det" style="margin:12px 0 0"><div><canvas id="c1" width="640" height="400" aria-label="Animated view of your crop growing, from seed to harvest"></canvas><p class="mute" id="wxl" style="margin:8px 0 0"></p><div id="gctl"></div></div><div><div class="chips" id="chips" style="margin-top:0"></div><div id="adv" style="margin-top:10px"></div></div></div></div>
 <div class="two"><div class="card" id="jform"></div><div class="card"><h3>Plan and journal</h3><div id="jlist"></div></div></div>
 <div class="card" style="margin-top:14px" id="ref"></div></div></div></div>
 
@@ -140,7 +182,7 @@ footer{padding:26px 0;color:var(--mute);font-size:13px;border-top:1px solid var(
 <div class="card" style="margin-top:16px"><div class="row" style="justify-content:space-between"><h3>All records</h3><div class="row noprint"><button class="btn sm" id="csv">Export CSV</button><button class="btn sm ghost" id="pdf">Print or save as PDF</button></div></div><div class="tbl"><table id="tbl"></table></div></div></div>
 
 <div id="v-ext" class="hide"></div>
-<div id="v-team" class="hide"></div><div id="v-notes" class="hide"></div><div id="v-inbox" class="hide"></div><div id="v-plat" class="hide"></div>
+<div id="v-team" class="hide"></div><div id="v-notes" class="hide"></div><div id="v-inbox" class="hide"></div><div id="v-plat" class="hide"></div><div id="v-alerts" class="hide"></div><div id="v-bill" class="hide"></div>
 </div></main>
 
 <footer><div class="wrap">PlotTag. Satellite imagery © Esri, Maxar, Earthstar Geographics. Weather by Open-Meteo. Crop and pest photos and summaries from Wikipedia and Wikimedia Commons. Guidance here is general: confirm with an extension officer before spraying or making big decisions.</div></footer>
@@ -150,18 +192,24 @@ footer{padding:26px 0;color:var(--mute);font-size:13px;border-top:1px solid var(
 <dialog id="qrd"><h3 id="qrt"></h3><canvas id="qrc" style="max-width:100%;height:auto;cursor:default"></canvas><p class="mute" id="qru" style="word-break:break-all"></p><div class="row"><button class="btn" id="qrdl">Download PNG</button><button class="btn ghost" id="qrpr">Print</button><button class="btn ghost" id="qrx">Close</button></div></dialog>
 <dialog id="vdlg"><div id="vdb"></div><p><button class="btn sm ghost" id="vdx">Close</button></p></dialog>
 <dialog id="help"></dialog>
+<dialog id="pwd"><h3>Choose a new password</h3><form id="pwf" style="display:grid;gap:10px"><input id="pw1" type="password" minlength="8" required placeholder="At least 8 characters" autocomplete="new-password"><div class="row"><button class="btn">Save password</button><button type="button" class="btn ghost" id="pwx">Cancel</button></div></form></dialog>
 <dialog id="dlg"><h3>Scan a plot tag</h3><video id="vid" playsinline muted></video><p class="mute" id="vh"></p>
 <label for="mc">Or paste the tag code or link</label><div class="row"><input id="mc" placeholder="P1234" style="flex:1"><button class="btn sm" id="mg">Open</button></div><p><button class="btn sm ghost" id="mx">Close</button></p></dialog>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/jszip@3.10.1/dist/jszip.min.js"></script>
+<script src="config.js"></script>
 <script>
-/* ===== PASTE YOUR SUPABASE VALUES (Project Settings > API) ===== */
-const SUPABASE_URL="https://kclhxjflxzaqmyxmfmkg.supabase.co";
-const SUPABASE_ANON_KEY="sb_publishable_03SG2y0ehS0lP2sHO2Y9lQ_wW25eEYm";
+/* ===== Settings now live in config.js (Supabase URL and keys, push key, public URL) ===== */
+const CFG=window.PLOTTAG_CONFIG||{};
+const SUPABASE_URL=CFG.SUPABASE_URL||"https://kclhxjflxzaqmyxmfmkg.supabase.co";
+const SUPABASE_ANON_KEY=CFG.SUPABASE_ANON_KEY||"sb_publishable_03SG2y0ehS0lP2sHO2Y9lQ_wW25eEYm";
 /* =============================================================== */
 const LAT0=-26.5686,LON0=31.2036; // only used for the sample plot on the welcome page
+const PUBLIC_URL=CFG.PUBLIC_URL||""; // empty = QR codes point to the page you are on
+const VAPID_PUBLIC_KEY=CFG.VAPID_PUBLIC_KEY||"PASTE_VAPID_PUBLIC_KEY";
 const $=s=>document.querySelector(s);
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const today=()=>new Date().toISOString().slice(0,10);
@@ -173,7 +221,7 @@ const sb=ready?supabase.createClient(baseUrl,SUPABASE_ANON_KEY.trim()):null;
 let me=null,org=null,plots=[],recs=[],team=[],contacts=[],officers=[],sel=null,net=navigator.onLine,mode="in",pfEdit=null,vw=null,once=false;
 const staff=()=>me&&me.role!=="farmer",admin=()=>me&&me.role==="admin";
 const toast=m=>{const t=$("#toast");t.textContent=m;t.classList.add("on");clearTimeout(toast.t);toast.t=setTimeout(()=>t.classList.remove("on"),3200)};
-if(!ready)$("#cfg").textContent="Setup needed: add your Supabase URL and key at the top of this file.";
+if(!ready){$("#cfg").textContent="Setup needed: add your Supabase URL and key in config.js.";$("#cfg").classList.remove("hide")}
 
 /* ---------- crop knowledge (general guidance) ---------- */
 // d=days to harvest, t=best temp C, w=mm water per week, ph=soil pH range, tender=frost tender, wk=Wikipedia title
@@ -189,7 +237,7 @@ Beans:{wk:"Common bean",f:"Fabaceae",d:[55,75],t:[16,27],tender:1,w:20,ph:[6,7],
 Potato:{f:"Solanaceae",d:[90,120],t:[15,20],tender:1,w:25,ph:[5,6.5],pests:["Potato tuber moth|Phthorimaea operculella","Aphid"],dis:["Late blight|Phytophthora infestans","Early blight|Alternaria solani","Bacterial wilt|Ralstonia solanacearum"],tip:"Hill soil over tubers to stop greening and tuber-moth damage. Use clean seed potatoes."}
 };
 const CROPS=Object.keys(KB),COL={Tomato:0xd9462f,Spinach:0x3fae49,Cabbage:0x8fcf7a,Onion:0xd9b25a,Carrot:0xef8a1f,"Green pepper":0xc9302c,Maize:0xc9c04a,Beans:0x4f9a3a,Potato:0xb69a63};
-const TL={planting:"Planting",input:"Fertiliser or spray",irrigation:"Watering",pest:"Pest or disease seen",soil_test:"Soil test",harvest:"Harvest",note:"Note"};
+const TL={planting:"Planting",germination:"Germination check",input:"Fertiliser or spray",irrigation:"Watering",pest:"Pest or disease seen",soil_test:"Soil test",harvest:"Harvest",note:"Note"};
 
 /* ---------- live weather and real photos from the web ---------- */
 async function wxFor(lat,lng){const key="plottag.wx"+(+lat).toFixed(2)+","+(+lng).toFixed(2);
@@ -237,15 +285,16 @@ async function showHero(){hero=hero||makeViewer($("#c0"));hero.show({lat:LAT0,ln
 /* ---------- screens ---------- */
 function gate(g){const app=g==="app";$("#hero").classList.toggle("hide",app||g==="visit");$("#authsec").classList.toggle("hide",g!=="auth");$("#orgsec").classList.toggle("hide",g!=="org");$("#visitsec").classList.toggle("hide",g!=="visit");$("#app").classList.toggle("hide",!app);
  ["#menu","#fab","#tabs"].forEach(x=>$(x).classList.toggle("hide",!app));$("#dact").classList.toggle("hide",!app||!(me&&me.org_id));$("#out").classList.toggle("hide",!me);
- $("#tt").classList.toggle("hide",!staff());$("#ti").classList.toggle("hide",!(staff()||(me&&me.platform)));$("#tp").classList.toggle("hide",!(me&&me.platform));
+ $("#tt").classList.toggle("hide",!staff());$("#ti").classList.toggle("hide",!(staff()||(me&&me.platform)));$("#tp").classList.toggle("hide",!(me&&me.platform));$("#tb").classList.toggle("hide",!admin());$("#chpw").classList.toggle("hide",!me);
  $("#who").textContent=me?(me.full_name||me.email)+" · "+me.role+(org?" · "+org.name:""):"";if(!app&&g!=="visit")showHero();if(!app)closeDrawer()}
-function view(v){["plots","dash","ext","team","notes","inbox","plat"].forEach(x=>$("#v-"+x).classList.toggle("hide",x!==v));document.querySelectorAll("#tabs button").forEach(b=>b.setAttribute("aria-selected",b.dataset.v===v));
- if(v==="dash")dash();if(v==="ext")ext();if(v==="team")teamV();if(v==="notes")notesV();if(v==="inbox")inboxV();if(v==="plat")platV();if(v==="plots"&&P(sel))detail();closeDrawer()}
+function view(v){["plots","dash","ext","team","notes","inbox","plat","alerts","bill"].forEach(x=>$("#v-"+x).classList.toggle("hide",x!==v));document.querySelectorAll("#tabs button").forEach(b=>b.setAttribute("aria-selected",b.dataset.v===v));
+ if(v==="dash")dash();if(v==="ext")ext();if(v==="team")teamV();if(v==="notes")notesV();if(v==="inbox")inboxV();if(v==="plat")platV();if(v==="alerts")alertsV();if(v==="bill")billV();if(v==="plots"&&P(sel))detail();closeDrawer()}
 document.querySelectorAll("#tabs button").forEach(b=>b.onclick=()=>view(b.dataset.v));
 
 /* ---------- auth ---------- */
 $("#tl").onclick=()=>setMode("in");$("#ts").onclick=()=>setMode("up");
-function setMode(m){mode=m;$("#tl").setAttribute("aria-selected",m==="in");$("#ts").setAttribute("aria-selected",m==="up");$("#nm").classList.toggle("hide",m==="in");$("#ab").textContent=m==="in"?"Sign in":"Create account"}
+function setMode(m){mode=m;$("#tl").setAttribute("aria-selected",m==="in");$("#ts").setAttribute("aria-selected",m==="up");$("#nm").classList.toggle("hide",m==="in");$("#asubmit").textContent=m==="in"?"Sign in":"Create free account";$("#at").textContent=m==="in"?"Welcome back":"Join PlotTag";$("#asub").textContent=m==="in"?"Sign in to your farm records.":"It takes a minute. No payment needed.";$("#fpw").classList.toggle("hide",m!=="in");$("#ap").autocomplete=m==="in"?"current-password":"new-password"}
+$("#pwt").onclick=()=>{const p=$("#ap"),h=p.type==="password";p.type=h?"text":"password";$("#pwt").textContent=h?"Hide":"Show"};
 $("#af").onsubmit=async e=>{e.preventDefault();if(!sb)return toast("Add your Supabase keys first");const email=$("#ae").value.trim(),password=$("#ap").value;let r;
  if(mode==="in")r=await sb.auth.signInWithPassword({email,password});
  else{r=await sb.auth.signUp({email,password,options:{data:{full_name:$("#an").value.trim()}}});if(!r.error&&!r.data.session)return toast("Account created. Confirm the email we sent, then sign in.")}
@@ -259,10 +308,10 @@ async function onSession(s){
  if(net){const r=await sb.from("profiles").select("*").eq("id",s.user.id).single();prof=r.data;if(r.error)toast("Profile: "+r.error.message)}
  if(prof)ls(k,prof);else prof=lg(k);if(!prof)return toast("No profile found. Run schema_v2.sql in Supabase.");
  me={...prof,email:s.user.email};try{const pa=await sb.rpc("is_platform_admin");me.platform=pa.data===true}catch(e){me.platform=false}
- if(!me.org_id){if(me.platform){org=null;plots=[];recs=[];await extra();gate("app");view("plat");return}gate("org");return}
+ if(!me.org_id){if(me.platform){org=null;plots=[];recs=[];await extra();gate("app");view("plat");alertsLoad(true);return}gate("org");return}
  const c=lg("plottag.c."+me.id);if(c){({org,plots,recs,contacts,officers,team}=c);recs=recs||[]}
- await pull();await extra();gate("app");view("plots");refresh();const sp=new URLSearchParams(location.search),q=sp.get("plot"),pp=sp.get("p");if(pp)openScanned(location.href);else if(q)openCode(q)}
-if(sb){sb.auth.getSession().then(r=>onSession(r.data.session));sb.auth.onAuthStateChange((ev,s)=>{if(ev==="SIGNED_IN"||ev==="SIGNED_OUT")onSession(s)})}else gate("auth");
+ await pull();await extra();gate("app");view("plots");refresh();const sp=new URLSearchParams(location.search),q=sp.get("plot"),pp=sp.get("p");if(pp)openScanned(location.href);else if(q)openCode(q);const vv=sp.get("v");if(vv&&["plots","dash","ext","team","notes","inbox","alerts","bill"].includes(vv))view(vv);alertsLoad(true)}
+if(sb){sb.auth.getSession().then(r=>onSession(r.data.session));sb.auth.onAuthStateChange((ev,s)=>{if(ev==="PASSWORD_RECOVERY")setTimeout(openPw,500);else if(ev==="SIGNED_IN"||ev==="SIGNED_OUT")onSession(s)})}else gate("auth");
 
 /* ---------- sync ---------- */
 const cache=()=>ls("plottag.c."+me.id,{org,plots,recs,contacts,officers,team});
@@ -352,16 +401,16 @@ async function detail(){const p=P(sel);if(!p)return;
  $("#dh").textContent=(p.name||p.code)+" · "+p.crop;$("#pedit").classList.toggle("hide",!admin());
  $("#chips").innerHTML=[p.code,Math.round(p.area_m2)+" m²",p.soil_type,p.soil_ph?"pH "+p.soil_ph:null,p.drainage&&"Drainage: "+p.drainage,p.irrigation,p.sun,p.goal,M(p.owner_id)?.full_name].filter(Boolean).map(x=>`<span>${esc(x)}</span>`).join("");
  $("#adv").innerHTML=advise(p,null).map(x=>`<div class="note ${x[0]}">${x[1]}</div>`).join("");
- jform(p);jlist(p);vw=vw||makeViewer($("#c1"));vw.show(p,null);$("#wxl").textContent="Loading weather for this plot…";
+ jform(p);jlist(p);gs=gs||growScene($("#c1"));gs.set(p,growState(p),wxNow);growUI(p);$("#wxl").textContent="Loading weather for this plot…";
  const w=await wxFor(p.lat,p.lng);if(sel!==p.id)return;
- vw.show(p,w);$("#wxl").textContent=w?`Now at this plot: ${w.cur.t}°C, humidity ${w.cur.rh}%, wind ${w.cur.wind} km/h, cloud ${w.cur.cloud}%${w.cur.rain>0?", raining":""}. Rain next 7 days: ${w.days.reduce((s,d)=>s+d.rain,0).toFixed(0)} mm.`:"Weather unavailable offline.";
+ wxNow=w;gs.set(p,growState(p),w);$("#wxl").textContent=w?`Now at this plot: ${w.cur.t}°C, humidity ${w.cur.rh}%, wind ${w.cur.wind} km/h, cloud ${w.cur.cloud}%${w.cur.rain>0?", raining":""}. Rain next 7 days: ${w.days.reduce((s,d)=>s+d.rain,0).toFixed(0)} mm.`:"Weather unavailable offline.";
  $("#adv").innerHTML=advise(p,w).map(x=>`<div class="note ${x[0]}">${x[1]}</div>`).join("");loadRef(p)}
 function jform(p){$("#jform").innerHTML=`<h3>Log or plan work</h3><form class="f" id="jf">
  ${fld("jt","What",`<select id="jt">${opts(Object.entries(TL))}</select>`)}${fld("js","Status",`<select id="js">${opts([["done","Done"],["planned","Planned"]])}</select>`)}
  ${fld("ji","Details (product, problem, crop)",`<input id="ji" required>`,"full")}${fld("jq","Amount (kg, L, mm or count)",`<input id="jq" type="number" min="0" step="any">`)}${fld("jd","Date",`<input id="jd" type="date" value="${today()}">`)}
  <div id="jpw" class="full hide"><label for="jp">Days before harvest is safe</label><input id="jp" type="number" min="0" value="7"></div>${fld("jn","Notes",`<input id="jn">`,"full")}
  <div class="full"><button class="btn">Save</button></div></form>`;
- $("#jt").onchange=()=>$("#jpw").classList.toggle("hide",$("#jt").value!=="input");
+ $("#jt").onchange=()=>{const v=$("#jt").value;$("#jpw").classList.toggle("hide",v!=="input");document.querySelector('label[for="jq"]').textContent=v==="germination"?"% of seeds that came up (0 if none)":"Amount (kg, L, mm or count)"};
  $("#jf").onsubmit=e=>{e.preventDefault();const t=$("#jt").value;recs.unshift({id:crypto.randomUUID(),plot_id:p.id,type:t,status:$("#js").value,item:$("#ji").value.trim(),qty:+($("#jq").value||0),rec_date:$("#jd").value,safe_days:t==="input"?+$("#jp").value:0,notes:$("#jn").value.trim(),created_by:me.id,sync:false});
   cache();toast(net?"Saved. Syncing…":"Saved on this device. Will sync later.");refresh();if(net)push().then(refresh)}}
 function jlist(p){const R=recs.filter(r=>r.plot_id===p.id),up=R.filter(r=>r.status==="planned").sort((a,b)=>a.rec_date.localeCompare(b.rec_date)),dn=R.filter(r=>r.status==="done").sort((a,b)=>b.rec_date.localeCompare(a.rec_date)).slice(0,8);
@@ -407,13 +456,13 @@ function teamV(){const n=id=>plots.filter(p=>p.owner_id===id).length;
  <p class="row"><button class="btn sm" id="cc">Copy code</button><button class="btn sm ghost" id="nc">Make a new code</button></p>
  <div class="row" style="margin-top:8px"><input id="orn" value="${esc(org.name)}" style="max-width:280px"><button class="btn sm ghost" id="orb">Rename space</button></div></div>`:""}
  <div class="card"><div class="tbl"><table><tr><th>Name</th><th>Email</th><th>Phone</th><th>Role</th><th>Plots</th>${admin()?"<th></th>":""}</tr>
- ${team.map(t=>`<tr><td>${esc(t.full_name)}</td><td>${esc(t.email)}</td><td>${esc(t.phone||"")}</td><td>${admin()&&t.id!==me.id?`<select data-r="${t.id}" style="width:auto">${opts(["farmer","officer","admin"],t.role)}</select>`:esc(t.role)}</td><td>${n(t.id)}</td>${admin()?`<td>${t.id!==me.id?`<button class="btn sm red" data-rm="${t.id}">Remove</button>`:""}</td>`:""}</tr>`).join("")}</table></div></div>`;
+ ${team.map(t=>`<tr><td>${esc(t.full_name)}</td><td>${esc(t.email)}</td><td>${esc(t.phone||"")}</td><td>${admin()&&t.id!==me.id?`<select data-r="${t.id}" style="width:auto">${opts(["farmer","officer","admin"],t.role)}</select>`:esc(t.role)}</td><td>${n(t.id)}</td>${admin()?`<td>${t.id!==me.id?`<button class="btn sm ghost" data-pw="${t.id}">Set password</button> <button class="btn sm ghost" data-em="${esc(t.email)}">Email link</button> <button class="btn sm red" data-rm="${t.id}">Remove</button>`:""}</td>`:""}</tr>`).join("")}</table></div></div>`;
  if(!admin())return;
  $("#cc").onclick=()=>{navigator.clipboard?.writeText(org.join_code);toast("Code copied")};
  $("#nc").onclick=async()=>{const r=await sb.rpc("new_join_code");if(r.error)return toast(r.error.message);org.join_code=r.data;cache();teamV()};
  $("#orb").onclick=async()=>{const r=await sb.from("organizations").update({name:$("#orn").value}).eq("id",org.id);if(r.error)return toast(r.error.message);org.name=$("#orn").value;gate("app");toast("Renamed")};
  document.querySelectorAll("[data-r]").forEach(s=>s.onchange=async()=>{const r=await sb.from("profiles").update({role:s.value}).eq("id",s.dataset.r);if(r.error)return toast(r.error.message);await pull();teamV();toast("Role updated")});
- document.querySelectorAll("[data-rm]").forEach(b=>b.onclick=async()=>{if(!confirm("Remove this person? Their plots become unassigned."))return;const r=await sb.rpc("remove_member",{uid:b.dataset.rm});if(r.error)return toast(r.error.message);await pull();refresh();teamV()})}
+ document.querySelectorAll("[data-rm]").forEach(b=>b.onclick=async()=>{if(!confirm("Remove this person? Their plots become unassigned."))return;const r=await sb.rpc("remove_member",{uid:b.dataset.rm});if(r.error)return toast(r.error.message);await pull();refresh();teamV()});bindPw()}
 
 /* ---------- tag scanning ---------- */
 let stream=null;const dlg=$("#dlg");
@@ -481,7 +530,7 @@ $("#vbtn").onclick=()=>{gate("visit");$("#vbody").innerHTML=`<div class="card"><
 $("#vback").onclick=()=>{history.replaceState(null,"",location.pathname);gate("auth")};$("#vscan").onclick=()=>$("#scan").click();$("#vdx").onclick=()=>$("#vdlg").close();
 
 /* ---- QR tag ---- */
-function qrDraw(p){const url=location.origin+location.pathname+"?p="+p.id,q=qrcode(0,"M");q.addData(url);q.make();const n=q.getModuleCount(),m=10,pad=4,S=(n+pad*2)*m,cv=$("#qrc");cv.width=S;cv.height=S+90;const x=cv.getContext("2d");x.fillStyle="#fff";x.fillRect(0,0,cv.width,cv.height);x.fillStyle="#000";
+function qrDraw(p,cv0){const url=(PUBLIC_URL||location.origin+location.pathname)+"?p="+p.id,q=qrcode(0,"M");q.addData(url);q.make();const n=q.getModuleCount(),m=10,pad=4,S=(n+pad*2)*m,cv=cv0||$("#qrc");cv.width=S;cv.height=S+90;const x=cv.getContext("2d");x.fillStyle="#fff";x.fillRect(0,0,cv.width,cv.height);x.fillStyle="#000";
  for(let r=0;r<n;r++)for(let c=0;c<n;c++)if(q.isDark(r,c))x.fillRect((c+pad)*m,(r+pad)*m,m,m);
  x.fillStyle="#111";x.textAlign="center";x.font="bold 30px sans-serif";x.fillText(p.name||p.code,S/2,S+8,S-20);x.font="22px sans-serif";x.fillText((org?org.name+" · ":"")+p.code,S/2,S+44,S-20);x.font="16px sans-serif";x.fillStyle="#555";x.fillText("Scan with PlotTag",S/2,S+72);return url}
 $("#qrb").onclick=()=>{const p=P(sel);if(!p)return;const u=qrDraw(p);$("#qrt").textContent="QR tag for "+(p.name||p.code);$("#qru").textContent=u;$("#qrd").showModal()};
@@ -509,12 +558,12 @@ async function platV(){const el=$("#v-plat");el.innerHTML="<h2>Platform admin</h
  <div class="card" style="margin-bottom:16px"><h3>Help lines for all users</h3><p class="mute">These numbers show in every user’s Extension help tab.</p><div class="two">${g.data.map(c=>`<div class="card"><b>${esc(c.name)}</b><div class="mute">${esc([c.specialty,c.area].filter(Boolean).join(" · "))}</div><p class="row" style="margin:8px 0 0"><a class="btn sm" href="tel:${esc(c.phone)}">${esc(c.phone)}</a><button class="btn sm red" data-gx="${c.id}">Remove</button></p></div>`).join("")}</div>
  <form class="f" id="gf" style="margin-top:12px">${fld("gn","Name or office",`<input id="gn" required>`)}${fld("gs","Speciality",`<input id="gs">`)}${fld("gp","Phone",`<input id="gp" type="tel" required>`)}${fld("ga","Area",`<input id="ga">`)}<div class="full"><button class="btn">Add help line</button></div></form></div>
  <div class="card"><h3>All users (${u.data.length})</h3><div class="tbl"><table><tr><th>Name</th><th>Email</th><th>Phone</th><th>Space</th><th>Role</th><th>Joined</th><th>Last sign-in</th><th></th></tr>
- ${u.data.map(x=>`<tr><td>${esc(x.full_name)}</td><td>${esc(x.email)}</td><td>${esc(x.phone||"")}</td><td>${esc(x.org_name||"–")}</td><td>${esc(x.role)}</td><td>${String(x.created_at).slice(0,10)}</td><td>${x.last_sign_in?String(x.last_sign_in).slice(0,10):"–"}</td><td>${x.id!==me.id?`<button class="btn sm red" data-ru="${x.id}">Remove</button>`:""}</td></tr>`).join("")}</table></div></div>`;
+ ${u.data.map(x=>`<tr><td>${esc(x.full_name)}</td><td>${esc(x.email)}</td><td>${esc(x.phone||"")}</td><td>${esc(x.org_name||"–")}</td><td>${esc(x.role)}</td><td>${String(x.created_at).slice(0,10)}</td><td>${x.last_sign_in?String(x.last_sign_in).slice(0,10):"–"}</td><td>${x.id!==me.id?`<button class="btn sm ghost" data-pw="${x.id}">Set password</button> <button class="btn sm red" data-ru="${x.id}">Remove</button>`:""}</td></tr>`).join("")}</table></div></div>`;
  const done=m=>async r=>{if(r.error)return toast(r.error.message);toast(m);await extra();platV()};
  document.querySelectorAll("[data-bs]").forEach(b=>b.onclick=async()=>{const tr=b.closest("tr");done("Saved")(await sb.rpc("platform_set_billing",{o_id:tr.dataset.o,new_plan:tr.querySelector(".bp").value,new_status:tr.querySelector(".bs").value,new_trial:tr.querySelector(".bt").value||null}))});
  $("#gf").onsubmit=async e=>{e.preventDefault();done("Added")(await sb.from("global_contacts").insert({name:$("#gn").value,specialty:$("#gs").value,phone:$("#gp").value,area:$("#ga").value}))};
  document.querySelectorAll("[data-gx]").forEach(b=>b.onclick=async()=>done("Removed")(await sb.from("global_contacts").delete().eq("id",b.dataset.gx)));
- document.querySelectorAll("[data-ru]").forEach(b=>b.onclick=async()=>{if(confirm("Remove this user and their login permanently?"))done("User removed")(await sb.rpc("platform_remove_user",{uid:b.dataset.ru}))})}
+ document.querySelectorAll("[data-ru]").forEach(b=>b.onclick=async()=>{if(confirm("Remove this user and their login permanently?"))done("User removed")(await sb.rpc("platform_remove_user",{uid:b.dataset.ru}))});bindPw();platMore()}
 
 /* ---- help and assistant: written options, then AI, then a person ---- */
 const FAQ=[
@@ -568,6 +617,150 @@ setInterval(()=>{if(me&&net&&thr&&$("#help").open&&$("#ri")&&!$("#ri").value){ex
 async function inboxV(){await extra();const L=tickets.filter(t=>t.created_by!==me.id&&(me.platform?t.route==="platform":t.route==="org"));
  $("#v-inbox").innerHTML=`<h2>Support inbox</h2><p class="lead">${me.platform?"Requests sent to PlotTag support.":"Requests from farmers in your space. Take a case and reply, or escalate it to PlotTag support if it is beyond you."}</p>`+(L.map(t=>`<button class="opt" data-ti="${t.id}"><b>${esc(t.subject)}</b> <span class="mute">${t.status}${t.assigned_to===me.id?" · yours":t.assigned_to?" · taken":""} · ${esc(t.category)} · ${new Date(t.created_at).toLocaleDateString()}</span></button>`).join("")||`<p class="mute">Nothing waiting.</p>`);
  document.querySelectorAll("[data-ti]").forEach(b=>b.onclick=()=>openThread(b.dataset.ti))}
+
+/* ================= v4 additions ================= */
+/* ---- passwords ---- */
+function openPw(){$("#pw1").value="";$("#pwd").showModal()}
+$("#chpw").onclick=openPw;$("#pwx").onclick=()=>$("#pwd").close();
+$("#pwf").onsubmit=async e=>{e.preventDefault();const r=await sb.auth.updateUser({password:$("#pw1").value});if(r.error)return toast(r.error.message);$("#pwd").close();toast("Password changed")};
+$("#fpw").onclick=async()=>{const em=$("#ae").value.trim();if(!em)return toast("Type your email first, then tap Forgot password");const r=await sb.auth.resetPasswordForEmail(em,{redirectTo:location.origin+location.pathname});toast(r.error?r.error.message:"If that email has an account, a reset link is on its way")};
+function bindPw(){document.querySelectorAll("[data-pw]").forEach(b=>b.onclick=async()=>{const pw=prompt("Type a temporary password for this person (at least 8 characters). Tell them to change it after they sign in.");if(!pw)return;if(pw.length<8)return toast("Use at least 8 characters");
+  const r=await sb.functions.invoke("admin-reset",{body:{uid:b.dataset.pw,password:pw}});if(r.error||(r.data&&r.data.error))return toast((r.data&&r.data.error)||r.error.message);toast("Password changed. Tell the person.")});
+ document.querySelectorAll("[data-em]").forEach(b=>b.onclick=async()=>{const r=await sb.auth.resetPasswordForEmail(b.dataset.em,{redirectTo:location.origin+location.pathname});toast(r.error?r.error.message:"Reset link emailed")})}
+
+/* ---- QR: download all and print sheet ---- */
+async function qrAll(){if(!plots.length)return toast("No plots yet");if(!window.JSZip)return toast("ZIP tool didn’t load. Check your connection.");const z=new JSZip(),cv=document.createElement("canvas");
+ for(const p of plots){qrDraw(p,cv);const b=await new Promise(r=>cv.toBlob(r,"image/png"));z.file("plottag-"+p.code+"-"+String(p.name||"plot").replace(/[^\w-]+/g,"_")+".png",b)}
+ const a=document.createElement("a");a.href=URL.createObjectURL(await z.generateAsync({type:"blob"}));a.download="plottag-qr-codes.zip";a.click();toast(plots.length+" QR codes downloaded")}
+function qrSheet(){if(!plots.length)return toast("No plots yet");const cv=document.createElement("canvas"),imgs=plots.map(p=>{qrDraw(p,cv);return cv.toDataURL("image/png")}),w=window.open("");if(!w)return toast("Allow pop-ups to print");
+ w.document.write(`<title>PlotTag QR codes</title><body style="margin:10mm;font-family:sans-serif"><div style="display:grid;grid-template-columns:repeat(3,1fr);gap:8mm">${imgs.map(i=>`<img src="${i}" style="width:100%;break-inside:avoid;border:1px dashed #999">`).join("")}</div><script>onload=()=>print()<\/script>`);w.document.close()}
+$("#qrall").onclick=qrAll;$("#qrsheet").onclick=qrSheet;
+
+/* ---- alerts feed and push notifications ---- */
+let notifs=[];
+const b64u8=s=>{const p="=".repeat((4-s.length%4)%4),b=atob((s+p).replace(/-/g,"+").replace(/_/g,"/"));return Uint8Array.from(b,c=>c.charCodeAt(0))};
+if("serviceWorker" in navigator)navigator.serviceWorker.register("sw.js").catch(()=>{});
+async function alertsLoad(first){if(!net||!sb||!me)return;const r=await sb.from("notifications").select("*").order("created_at",{ascending:false}).limit(50);if(r.error)return;
+ const old=new Set(notifs.map(n=>n.id));notifs=r.data;const fresh=notifs.filter(n=>!n.read_at&&!old.has(n.id));
+ if(!first&&fresh.length){toast(fresh[0].title);if(document.hidden&&!lg("plottag.push")&&"Notification" in window&&Notification.permission==="granted")navigator.serviceWorker.ready.then(g=>g.showNotification(fresh[0].title,{body:fresh[0].body||"",icon:"icon-192.png"}))}
+ const u=notifs.filter(n=>!n.read_at).length,b=$("#ab");b.textContent=u;b.classList.toggle("hide",!u)}
+setInterval(()=>{if(me&&net)alertsLoad()},30000);
+async function enablePush(){if(!("Notification" in window)||!("serviceWorker" in navigator)||!("PushManager" in window))return toast("This browser can’t do push. On iPhone, add PlotTag to your Home Screen first.");
+ if(VAPID_PUBLIC_KEY.includes("PASTE"))return toast("Push isn’t set up yet (VAPID key missing)");
+ if(await Notification.requestPermission()!=="granted")return toast("Notifications were blocked in your browser settings");
+ try{const reg=await navigator.serviceWorker.ready;let sub=await reg.pushManager.getSubscription();if(!sub)sub=await reg.pushManager.subscribe({userVisibleOnly:true,applicationServerKey:b64u8(VAPID_PUBLIC_KEY)});
+  const j=sub.toJSON(),r=await sb.from("push_subscriptions").upsert({endpoint:j.endpoint,p256dh:j.keys.p256dh,auth:j.keys.auth,user_id:me.id},{onConflict:"endpoint"});if(r.error)return toast(r.error.message);ls("plottag.push",1);toast("Push notifications are on");alertsV()}catch(e){toast("Could not turn on push: "+e.message)}}
+function alertsV(){const on=lg("plottag.push")&&"Notification" in window&&Notification.permission==="granted";
+ $("#v-alerts").innerHTML=`<h2>Alerts</h2><p class="lead">Reminders to water, warnings about frost, heat and heavy rain, jobs that are due, and news from your team.</p>
+ <div class="card" style="margin-bottom:14px"><b>Phone notifications: ${on?"on":"off"}</b><p class="mute" style="margin:4px 0 10px">${on?"You will get alerts even when PlotTag is closed.":"Turn on to get alerts even when PlotTag is closed. On iPhone, first add PlotTag to your Home Screen."}</p>${on?"":`<button class="btn sm" id="pon">Turn on notifications</button>`} <button class="btn sm ghost" id="pread">Mark all as read</button></div>`
+ +(notifs.map(n=>`<div class="card" style="margin-bottom:8px;${n.read_at?"opacity:.7":""}"><b>${esc(n.title)}</b> <span class="mute">${new Date(n.created_at).toLocaleString()}</span><p style="margin:4px 0 0">${esc(n.body||"")}</p>${n.url&&n.url.startsWith("?v=")?`<button class="btn sm ghost" data-go="${esc(n.url.slice(3))}" style="margin-top:6px">Open</button>`:""}</div>`).join("")||`<p class="mute">No alerts yet.</p>`);
+ if($("#pon"))$("#pon").onclick=enablePush;
+ $("#pread").onclick=async()=>{await sb.from("notifications").update({read_at:new Date().toISOString()}).is("read_at",null);await alertsLoad(true);alertsV()};
+ document.querySelectorAll("[data-go]").forEach(b=>b.onclick=()=>view(b.dataset.go));
+ if(notifs.some(n=>!n.read_at))sb.from("notifications").update({read_at:new Date().toISOString()}).is("read_at",null).then(()=>{})}
+
+/* ---- billing (admin) ---- */
+let plans=[],settings={},invoices=[];
+async function billLoad(){const [p,s,i]=await Promise.all([sb.from("plans").select("*").order("price"),sb.from("app_settings").select("*"),sb.from("invoices").select("*").order("created_at",{ascending:false})]);plans=p.data||[];settings=Object.fromEntries((s.data||[]).map(x=>[x.key,x.value]));invoices=i.data||[]}
+const lim=v=>v>=9999?"unlimited":v;
+async function billV(){const el=$("#v-bill");el.innerHTML="<h2>Billing</h2><p class='mute'>Loading…</p>";await billLoad();
+ const cur=plans.find(p=>p.key===org.plan)||{name:org.plan,max_plots:9999,max_members:9999},on=settings.billing_enabled==="true",cc=settings.currency||"SZL";
+ el.innerHTML=`<h2>Billing</h2><p class="lead">${on?"Choose a plan for your space.":"PlotTag is free while it is in development. Paid plans will start later and you will be told in advance."}</p>
+ <div class="card" style="margin-bottom:16px"><h3>Your plan: ${esc(cur.name)}</h3><p class="mute">Status: ${esc(org.billing_status)}${org.period_end?" · paid until "+esc(org.period_end):""}</p><div class="chips" style="margin-top:0"><span>Plots: ${plots.length} of ${lim(cur.max_plots)}</span><span>People: ${team.length} of ${lim(cur.max_members)}</span></div></div>
+ <div class="two">${plans.map(p=>`<div class="card"><h3>${esc(p.name)}</h3><div class="kpi"><b>${p.price>0?esc(cc)+" "+p.price:"Free"}</b><span>${p.price>0?"per month":""}</span></div><p class="mute">Up to ${lim(p.max_plots)} plots and ${lim(p.max_members)} people.<br>${esc(p.perks||"")}</p>${p.key===org.plan?`<span class="pill">Current plan</span>`:p.price>0?`<button class="btn sm" data-pl="${p.key}" ${on?"":"disabled"}>${on?"Choose "+esc(p.name):"Coming soon"}</button>`:""}</div>`).join("")}</div>
+ <h3 style="margin-top:20px">Invoices</h3>${invoices.map(v=>`<div class="card" style="margin-bottom:8px"><b>${esc(v.reference)}</b> · ${esc(v.plan)} · ${esc(v.currency)} ${v.amount} · <b>${esc(v.status)}</b> ${v.status==="pending"?`<button class="btn sm" data-pay="${v.id}">Pay now</button>`:""}</div>`).join("")||`<p class="mute">No invoices yet.</p>`}`;
+ document.querySelectorAll("[data-pl]").forEach(b=>b.onclick=async()=>{const r=await sb.rpc("create_invoice",{plan_key:b.dataset.pl});if(r.error)return toast(r.error.message);await billLoad();payDlg(r.data.id)});
+ document.querySelectorAll("[data-pay]").forEach(b=>b.onclick=()=>payDlg(b.dataset.pay))}
+function payDlg(id){const v=invoices.find(x=>x.id===id);if(!v)return;$("#help").innerHTML=hx("Pay invoice "+esc(v.reference))+`<p><b>${esc(v.currency)} ${v.amount}</b> for the ${esc(v.plan)} plan.</p><p style="white-space:pre-wrap">${esc(settings.payment_instructions||"Ask PlotTag for payment details.")}</p><p class="mute">Use <b>${esc(v.reference)}</b> as the payment reference if you can.</p>
+ <form class="f" id="pyf">${fld("ptx","Transaction ID from your payment SMS or receipt",`<input id="ptx" required>`,"full")}<div class="full"><button class="btn">I have paid</button></div></form>`;bindHx();$("#help").showModal();
+ $("#pyf").onsubmit=async e=>{e.preventDefault();const r=await sb.rpc("submit_payment",{inv:id,txn:$("#ptx").value});if(r.error)return toast(r.error.message);$("#help").close();toast("Thanks. We will confirm your payment soon.");billV()}}
+
+/* ---- platform admin: settings, plans, invoices ---- */
+async function platMore(){await billLoad();const el=$("#v-plat"),S=k=>esc(settings[k]??""),iv=await sb.rpc("platform_orgs"),nm=Object.fromEntries((iv.data||[]).map(o=>[o.id,o.name]));
+ el.insertAdjacentHTML("beforeend",`<div class="card" style="margin-top:16px"><h3>App settings</h3><form class="f" id="sf">
+ ${fld("s1","Charge for plans? (off = everything is free)",`<select id="s1">${opts([["false","Off: free for everyone"],["true","On: enforce plans and limits"]],settings.billing_enabled)}</select>`)}${fld("s2","Currency",`<input id="s2" value="${S("currency")}">`)}
+ ${fld("s3","AI assistant",`<select id="s3">${opts([["true","On"],["false","Off"]],settings.ai_enabled)}</select>`)}${fld("s4","AI answers per user per day",`<input id="s4" type="number" min="0" value="${S("ai_daily_limit")}">`)}
+ ${fld("s5","Payment instructions shown to admins (e.g. your MoMo number)",`<input id="s5" value="${S("payment_instructions")}">`,"full")}<div class="full"><button class="btn">Save settings</button></div></form></div>
+ <div class="card" style="margin-top:16px"><h3>Plans</h3><div class="tbl"><table><tr><th>Plan</th><th>Price / month</th><th>Max plots</th><th>Max people</th><th>Description</th><th></th></tr>
+ ${plans.map(p=>`<tr data-pk="${p.key}"><td>${esc(p.name)}</td><td><input class="pp" type="number" min="0" value="${p.price}" style="width:90px"></td><td><input class="pm" type="number" min="0" value="${p.max_plots}" style="width:90px"></td><td><input class="pu" type="number" min="0" value="${p.max_members}" style="width:90px"></td><td><input class="pd" value="${esc(p.perks||"")}"></td><td><button class="btn sm" data-sp>Save</button></td></tr>`).join("")}</table></div><p class="mute">9999 means unlimited.</p></div>
+ <div class="card" style="margin-top:16px"><h3>Payments to confirm</h3>${invoices.map(v=>`<div class="note ${v.status==="paid"?"ok":v.status==="rejected"?"bad":""}"><b>${esc(v.reference)}</b> · ${esc(nm[v.org_id]||"")} · ${esc(v.plan)} · ${esc(v.currency)} ${v.amount} · ${esc(v.status)}${v.payer_ref?" · txn "+esc(v.payer_ref):""} ${["submitted","pending"].includes(v.status)?`<button class="btn sm" data-ci="${v.id}">Confirm paid</button> <button class="btn sm ghost" data-ri="${v.id}">Reject</button>`:""}</div>`).join("")||`<p class="mute">No invoices yet.</p>`}</div>`);
+ const dn=m=>r=>{if(r.error)return toast(r.error.message);toast(m);platV()};
+ $("#sf").onsubmit=async e=>{e.preventDefault();dn("Settings saved")(await sb.from("app_settings").upsert([["billing_enabled","s1"],["currency","s2"],["ai_enabled","s3"],["ai_daily_limit","s4"],["payment_instructions","s5"]].map(([k,i])=>({key:k,value:$("#"+i).value}))))};
+ document.querySelectorAll("[data-sp]").forEach(b=>b.onclick=async()=>{const tr=b.closest("tr");dn("Plan saved")(await sb.from("plans").update({price:+tr.querySelector(".pp").value,max_plots:+tr.querySelector(".pm").value,max_members:+tr.querySelector(".pu").value,perks:tr.querySelector(".pd").value}).eq("key",tr.dataset.pk))});
+ document.querySelectorAll("[data-ci]").forEach(b=>b.onclick=async()=>dn("Payment confirmed")(await sb.rpc("platform_confirm_invoice",{inv:b.dataset.ci,ok:true})));
+ document.querySelectorAll("[data-ri]").forEach(b=>b.onclick=async()=>dn("Payment rejected")(await sb.rpc("platform_confirm_invoice",{inv:b.dataset.ri,ok:false})))}
+/* ---- growth scene: seed, germination and growth stages (an illustration, no map) ---- */
+const GERM={Tomato:[5,10],Spinach:[5,10],Cabbage:[4,7],Onion:[7,10],Carrot:[10,21],"Green pepper":[7,14],Maize:[4,7],Beans:[5,10],Potato:[14,28]};
+const KIND={Tomato:"fruit","Green pepper":"fruit",Spinach:"leafy",Cabbage:"head",Onion:"bulb",Carrot:"root",Potato:"tuber",Maize:"cereal",Beans:"pod"};
+const LEAF={Tomato:"#3c9a3c",Spinach:"#2f8a3a","Green pepper":"#3a9a45",Cabbage:"#7fbf7a",Onion:"#5aa84a",Carrot:"#4aa04a",Potato:"#3f8f3f",Maize:"#6bb04a",Beans:"#4f9f45"};
+const stageName=f=>f<.08?"Seedling with first leaves":f<.25?"Young seedling":f<.55?"Vegetative growth":f<.8?"Flowering and bulking":"Ripening and harvest";
+function growScene(cv){const x=cv.getContext("2d"),W=cv.width,H=cv.height,GY=Math.round(H*.5);
+ let st={mode:"none"},wx=null,crop="Tomato",f=0,ft=0,t=0;const speck=[],cl=[],drops=[];
+ for(let i=0;i<90;i++)speck.push([Math.random()*W,GY+10+Math.random()*(H-GY-10),Math.random()*2.5+.5]);
+ for(let i=0;i<5;i++)cl.push({x:Math.random()*W,y:25+Math.random()*70,s:.6+Math.random()*.8,v:.15+Math.random()*.3});
+ for(let i=0;i<90;i++)drops.push({x:Math.random()*W,y:Math.random()*GY,v:7+Math.random()*5});
+ function sky(){const day=!wx||wx.cur.day!==0,c=(wx?wx.cur.cloud:25)/100,rain=!!wx&&wx.cur.rain>0,dark=rain||c>.8,g=x.createLinearGradient(0,0,0,GY);
+  if(day){g.addColorStop(0,dark?"#7b8794":"#4a90e2");g.addColorStop(1,dark?"#aab4be":"#bfe3fb")}else{g.addColorStop(0,"#070d1f");g.addColorStop(1,"#26334f")}
+  x.fillStyle=g;x.fillRect(0,0,W,GY);
+  if(!dark){x.fillStyle=day?"#ffd54a":"#f3f0d8";x.beginPath();x.arc(W*.82,55,day?30:24,0,7);x.fill();
+   if(day){x.strokeStyle="rgba(255,213,74,.55)";x.lineWidth=4;for(let i=0;i<12;i++){const a=i*Math.PI/6+t/200;x.beginPath();x.moveTo(W*.82+Math.cos(a)*40,55+Math.sin(a)*40);x.lineTo(W*.82+Math.cos(a)*54,55+Math.sin(a)*54);x.stroke()}}}
+  cl.slice(0,Math.max(wx?Math.round(c*5):1,rain?4:0)).forEach(k=>{k.x+=k.v;if(k.x>W+80)k.x=-100;x.fillStyle=dark?"rgba(120,130,145,.95)":day?"rgba(255,255,255,.95)":"rgba(170,180,200,.7)";x.beginPath();[[0,0,22],[22,-9,26],[48,0,20],[24,7,22]].forEach(([a,b,r])=>{x.moveTo(k.x+(a+r)*k.s,k.y+b*k.s);x.arc(k.x+a*k.s,k.y+b*k.s,r*k.s,0,7)});x.fill()});
+  if(rain){x.strokeStyle="rgba(200,220,255,.8)";x.lineWidth=1.5;drops.forEach(d=>{x.beginPath();x.moveTo(d.x,d.y);x.lineTo(d.x-2,d.y+12);x.stroke();d.y+=d.v;if(d.y>GY){d.y=-10;d.x=Math.random()*W}})}}
+ function ground(){x.fillStyle="#7bbf6a";x.beginPath();x.moveTo(0,GY);x.quadraticCurveTo(W*.2,GY-46,W*.45,GY-10);x.quadraticCurveTo(W*.7,GY-50,W,GY-14);x.lineTo(W,GY);x.fill();
+  const g=x.createLinearGradient(0,GY,0,H);g.addColorStop(0,"#7a5436");g.addColorStop(1,"#35241a");x.fillStyle=g;x.fillRect(0,GY,W,H-GY);x.fillStyle="#4c8f3a";x.fillRect(0,GY-4,W,6);
+  x.fillStyle="rgba(0,0,0,.18)";speck.forEach(s=>{x.beginPath();x.arc(s[0],s[1],s[2],0,7);x.fill()});if(wx&&wx.cur.rain>0){x.fillStyle="rgba(20,10,0,.18)";x.fillRect(0,GY,W,40)}}
+ function leaf(px,py,ang,len,wid,col){x.save();x.translate(px,py);x.rotate(ang);x.fillStyle=col;x.beginPath();x.ellipse(len/2,0,len/2,Math.max(1,wid/2),0,0,7);x.fill();x.strokeStyle="rgba(0,0,0,.15)";x.lineWidth=1;x.beginPath();x.moveTo(0,0);x.lineTo(len,0);x.stroke();x.restore()}
+ function roots(len,spread){const bx=W/2;x.strokeStyle="#eadfc4";x.lineCap="round";x.lineWidth=2;x.beginPath();x.moveTo(bx,GY);x.lineTo(bx,GY+len);x.stroke();
+  for(let i=1;i<=5;i++){const y=GY+len*i/6,l=spread*(1-i/7)*(i%2?1:-1);x.lineWidth=1.4;x.beginPath();x.moveTo(bx,y);x.quadraticCurveTo(bx+l*.6,y+8,bx+l,y+14);x.stroke()}}
+ function plant(f){const k=KIND[crop]||"fruit",col=LEAF[crop]||"#3c9a3c",bx=W/2,sway=Math.sin(t/40)*3*f,rosette=["leafy","head","bulb","root"].includes(k),
+  hMax=k==="cereal"?H*.44:rosette?H*.14:k==="tuber"?H*.3:H*.38,sh=hMax*Math.pow(Math.min(1,f*1.1),.7),tx=bx+sway;
+  roots(14+f*(H-GY-34),10+f*70);
+  if(k==="root"&&f>.35){const s=Math.min(1,(f-.35)/.65);x.fillStyle="#f08a24";x.beginPath();x.moveTo(bx-8*s-3,GY);x.lineTo(bx+8*s+3,GY);x.lineTo(bx,GY+20+s*95);x.closePath();x.fill()}
+  if(k==="tuber"&&f>.4){const s=Math.min(1,(f-.4)/.6);x.fillStyle="#c9a86a";[[-40,28],[30,44],[-15,62],[46,22]].forEach(([dx,dy])=>{x.beginPath();x.ellipse(bx+dx,GY+dy,9+s*13,7+s*9,dx/50,0,7);x.fill()})}
+  if(k==="bulb"&&f>.3){const s=Math.min(1,(f-.3)/.7);x.fillStyle="#e3b46a";x.beginPath();x.ellipse(bx,GY-2,10+s*20,8+s*18,0,Math.PI,0);x.fill()}
+  x.strokeStyle=rosette?col:"#4c8f3a";x.lineWidth=rosette?4:3+f*5;x.lineCap="round";x.beginPath();x.moveTo(bx,GY);x.quadraticCurveTo(bx+sway*.4,GY-sh*.5,tx,GY-sh);x.stroke();
+  if(f<.1){const s=f/.1;leaf(tx,GY-sh,-Math.PI+.4,16+s*14,8+s*6,"#8ed06a");leaf(tx,GY-sh,-.4,16+s*14,8+s*6,"#8ed06a")}
+  else if(rosette){const n=5+Math.floor(f*9);for(let i=0;i<n;i++){const a=-Math.PI*(.08+.84*i/(n-1))+sway*.02;leaf(bx,GY-2,a,(k==="head"?30:34)+f*60,10+f*(k==="leafy"?30:14),i%2?col:"#4f9f45")}
+   if(k==="head"&&f>.45){const s=Math.min(1,(f-.45)/.55),r=10+s*34;x.fillStyle="#9ad48f";x.beginPath();x.arc(bx,GY-14-s*20,r,0,7);x.fill();x.strokeStyle="#6fb06a";x.lineWidth=1.5;x.stroke();x.beginPath();x.moveTo(bx,GY-14-s*20-r);x.quadraticCurveTo(bx-r*.4,GY-14-s*20,bx,GY-14-s*20+r);x.stroke()}}
+  else{const n=3+Math.floor(f*9);for(let i=0;i<n;i++){const u=(i+1)/(n+1),side=i%2?1:-1,len=(14+f*38)*(1-u*.45);leaf(bx+sway*u,GY-sh*u,side>0?-.5-.3*u:-Math.PI+.5+.3*u,len,len*.55,i%3?col:"#4f9f45")}}
+  if(!rosette){
+   if(f>=.5&&f<.82){const n=3+Math.floor((f-.5)*14);for(let i=0;i<n;i++){const u=(i+1)/(n+1);x.fillStyle=k==="tuber"?"#f1e9ff":k==="cereal"?"#d9c95a":"#ffe14a";x.beginPath();x.arc(tx+(i%2?10:-10)*(1-u*.4),GY-sh*(.45+u*.55),4,0,7);x.fill()}}
+   if(f>=.78){const s=Math.min(1,(f-.78)/.22),n=k==="cereal"?2:5;for(let i=0;i<n;i++){const u=(i+1)/(n+1),px=bx+sway*u+(i%2?16:-16),py=GY-sh*(.3+u*.5);
+    if(k==="fruit"){const tom=crop==="Tomato";x.fillStyle=tom?`hsl(${100-s*100},70%,48%)`:`hsl(${110-s*110},60%,42%)`;x.beginPath();x.ellipse(px,py+8,7+s*5,tom?7+s*5:10+s*8,0,0,7);x.fill()}
+    else if(k==="pod"){x.strokeStyle="#6fbf4a";x.lineWidth=4;x.beginPath();x.moveTo(px,py);x.quadraticCurveTo(px+4,py+14,px,py+26*s+6);x.stroke()}
+    else if(k==="cereal"&&i===1){x.fillStyle="#e8d34a";x.beginPath();x.ellipse(px,py,6+s*4,16+s*12,.2,0,7);x.fill()}}}
+   if(k==="cereal"&&f>.6){x.strokeStyle="#c9b84a";x.lineWidth=2;for(let i=-2;i<=2;i++){x.beginPath();x.moveTo(tx,GY-sh);x.lineTo(tx+i*6,GY-sh-18);x.stroke()}}}}
+ function seed(){const bx=W/2,sy=GY+46,p=st.prog??.3;
+  if(st.mode==="failed"){x.fillStyle="#4a3524";x.beginPath();x.ellipse(bx,sy,11,7,.3,0,7);x.fill();x.fillStyle="#2b1d12";[[-14,10],[8,12],[-4,16]].forEach(([a,b])=>{x.beginPath();x.arc(bx+a,sy+b,2,0,7);x.fill()});return}
+  const sc=1+(st.mode==="seed"?p*.35:.4);x.fillStyle="#d8b979";x.beginPath();x.ellipse(bx,sy,10*sc,6.5*sc,.3,0,7);x.fill();x.strokeStyle="#b99a5b";x.lineWidth=1.5;x.stroke();
+  if(st.mode!=="seed"){const rl=st.mode==="sprout"?10+p*40:50;x.strokeStyle="#f3ead3";x.lineWidth=2.5;x.lineCap="round";x.beginPath();x.moveTo(bx-8,sy+5);x.quadraticCurveTo(bx-14,sy+rl*.5,bx-8,sy+rl);x.stroke();
+   if(st.mode==="check"||p>.55){const up=st.mode==="check"?14:(p-.55)*50;x.strokeStyle="#9bd36a";x.lineWidth=3;x.beginPath();x.moveTo(bx+4,sy-4);x.quadraticCurveTo(bx+8,sy-10-up*.5,bx+4,sy-14-up);x.stroke()}}
+  else{x.fillStyle="rgba(120,180,255,.85)";for(let i=0;i<5;i++){const a=t/30+i*1.3;x.beginPath();x.arc(bx+Math.cos(a)*24,sy+Math.sin(a)*14,2,0,7);x.fill()}}}
+ (function frame(){requestAnimationFrame(frame);if(!cv.offsetParent)return;t++;x.clearRect(0,0,W,H);sky();ground();
+  if(st.mode==="grow"){f+=(ft-f)*.04;plant(f)}else if(["seed","sprout","check","failed"].includes(st.mode))seed()})();
+ return{set(p,s,w,replay){crop=p.crop;st=s;wx=w;if(s.mode==="grow"){ft=s.f;if(replay||f===0)f=.01}else f=0}}}
+
+let gs=null,wxNow=null;
+function growState(p){const k=KB[p.crop],R=recs.filter(r=>r.plot_id===p.id),pl=R.filter(r=>r.type==="planting"&&r.status==="done").sort((a,b)=>b.rec_date.localeCompare(a.rec_date))[0];
+ if(!pl)return{mode:"none",text:"Log a planting (status Done) to start the growth view."};if(!k)return{mode:"none",text:"No growth guide for this crop yet."};
+ const day=Math.floor((Date.now()-new Date(pl.rec_date))/864e5),g=GERM[p.crop]||[5,10];if(day<0)return{mode:"none",text:"Your planting date is in the future."};
+ const ge=R.filter(r=>r.type==="germination"&&r.status==="done"&&r.rec_date>=pl.rec_date).sort((a,b)=>b.rec_date.localeCompare(a.rec_date))[0];
+ if(ge&&+ge.qty<=0)return{mode:"failed",day,text:`Day ${day}: no seedlings came up. Re-sow, and check seed age, planting depth and moisture.`};
+ if(ge){const f=Math.min(1,Math.max(.04,(day-g[0])/(k.d[1]-g[0])));return{mode:"grow",day,f,text:`Day ${day}: ${stageName(f).toLowerCase()}. ${ge.qty}% of seeds germinated. Harvest expected ${addDays(pl.rec_date,k.d[0])} to ${addDays(pl.rec_date,k.d[1])}.`}}
+ if(day<g[0])return{mode:"seed",day,prog:day/g[0],text:`Day ${day}: the seed is soaking up water. Sprouts usually appear after ${g[0]} to ${g[1]} days.`};
+ if(day<=g[1])return{mode:"sprout",day,prog:(day-g[0])/(g[1]-g[0]+1),text:`Day ${day}: germination window. Look for sprouts, then log a germination check.`};
+ return{mode:"check",day,text:`Day ${day}: sprouts should be up by now. Log a germination check so PlotTag can follow growth.`}}
+function modeForDay(p,v){const k=KB[p.crop],g=GERM[p.crop]||[5,10];
+ if(v<g[0])return{mode:"seed",day:v,prog:v/g[0],text:`Day ${v}: the seed soaks up water and swells.`};
+ if(v<g[1])return{mode:"sprout",day:v,prog:(v-g[0])/(g[1]-g[0]),text:`Day ${v}: the root and shoot push out of the seed.`};
+ const f=Math.min(1,Math.max(.04,(v-g[0])/(k.d[1]-g[0])));return{mode:"grow",day:v,f,text:`Day ${v}: ${stageName(f).toLowerCase()}.`}}
+function growUI(p){const k=KB[p.crop],s=growState(p),el=$("#gctl"),photo=p.photo_url?`<img src="${esc(p.photo_url)}" alt="Photo of your field" style="width:100%;border-radius:14px;margin-top:10px;max-height:190px;object-fit:cover">`:"";
+ if(!k||s.mode==="none"){el.innerHTML=`<p class="note">${esc(s.text)}</p>`+photo;return}
+ const g=GERM[p.crop]||[5,10],cd=Math.min(s.day,k.d[1]);
+ el.innerHTML=`<p class="note ${s.mode==="failed"?"bad":s.mode==="grow"?"ok":""}" id="gtx">${esc(s.text)}</p><label for="gsl">Preview growth: day <b id="gdy">${cd}</b> of about ${k.d[1]}</label><input id="gsl" type="range" min="0" max="${k.d[1]}" value="${cd}"><div class="row" style="margin-top:8px"><button class="btn sm ghost" id="grp">Replay growth</button><button class="btn sm" id="ggl">Log germination check</button></div><p class="mute" style="font-size:12px;margin:6px 0 0">An illustration of typical growth, not a photo of your crop.</p>`+photo;
+ $("#gsl").oninput=e=>{const v=+e.target.value;$("#gdy").textContent=v;const m=modeForDay(p,v);gs.set(p,m,wxNow);$("#gtx").textContent=v===s.day?s.text:"Preview: "+m.text};
+ $("#grp").onclick=()=>gs.set(p,s.mode==="grow"?s:modeForDay(p,Math.max(s.day,g[0]+k.d[1]/2|0)),wxNow,true);
+ $("#ggl").onclick=()=>{$("#jt").value="germination";$("#jt").dispatchEvent(new Event("change"));$("#ji").value="Germination check";$("#jform").scrollIntoView({behavior:"smooth"});$("#jq").focus()}}
 </script>
 </body>
 </html>
