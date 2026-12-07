@@ -11,7 +11,7 @@
 :root{--bg:#f2f4ea;--surf:#fff;--ink:#14241a;--mute:#5d6b60;--line:#d8dccb;--leaf:#2f7d32;--sun:#f0aa14;--sky:#2c6fc4;--bad:#c0392b;--hero:#0f2318;--herotxt:#eef3e4}
 @media (prefers-color-scheme:dark){:root{--bg:#0c1710;--surf:#14241a;--ink:#e9efe0;--mute:#9bab9d;--line:#27392c;--leaf:#6fc25a;--sky:#6aa6ee;--bad:#ef7b6d;color-scheme:dark}}
 *{box-sizing:border-box}html{scroll-behavior:smooth}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "DM Sans",system-ui,sans-serif}
+body{margin:0;background:var(--bg);color:var(--ink);font:var(--fs,16px)/1.55 "DM Sans",system-ui,sans-serif}
 h1,h2,h3{font-family:"Bricolage Grotesque","DM Sans",sans-serif;line-height:1.08;margin:0}
 h3{font-size:20px;margin-bottom:8px}
 .wrap{max-width:1160px;margin:0 auto;padding:0 20px}
@@ -118,43 +118,99 @@ input,select{border-radius:12px;background:#ffffff80}
 @keyframes up{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
 #app .wrap>div:not(.hide){animation:up .35s ease}
 @media (prefers-reduced-motion:reduce){.hero::before,.hero::after,#app .wrap>div{animation:none}}
+
+/* ===== v6: splash, login, home, bottom bar, settings, market ===== */
+#splash{position:fixed;inset:0;z-index:100;display:grid;place-items:center;background:#0d2a1c;color:#fff;transition:opacity .6s,visibility .6s}
+#splash.out{opacity:0;visibility:hidden}
+.sp-bg{position:absolute;inset:0;background:linear-gradient(180deg,#0d2a1caa,#0d2a1cf0),url(img/watering-1.jpg) center/cover;animation:kb 6s ease-out both}
+.sp-in{position:relative;text-align:center}.sp-logo{width:130px;height:130px}
+.sp-stem{stroke-dasharray:60;stroke-dashoffset:60;animation:draw .7s .3s ease forwards}.sp-ground{stroke-dasharray:80;stroke-dashoffset:80;animation:draw .6s ease forwards}
+.sp-l1,.sp-l2{transform-box:fill-box;transform:scale(0);animation:pop .5s ease forwards}.sp-l1{transform-origin:100% 100%;animation-delay:.9s}.sp-l2{transform-origin:0 100%;animation-delay:1.1s}
+.sp-sun{opacity:0;animation:fade .6s 1.3s forwards}
+.sp-name{font:800 40px "Bricolage Grotesque",sans-serif;letter-spacing:.02em;opacity:0;animation:fade .6s 1.4s forwards}
+.sp-tag{font-size:15px;opacity:0;animation:fade2 .6s 1.7s forwards}
+@keyframes draw{to{stroke-dashoffset:0}}@keyframes pop{to{transform:scale(1)}}@keyframes fade{to{opacity:1}}@keyframes fade2{to{opacity:.85}}@keyframes kb{from{transform:scale(1.14)}to{transform:scale(1)}}
+#welcome{position:fixed;inset:0;z-index:90;display:grid;place-items:center;color:#fff;text-align:center;transition:opacity .6s,visibility .6s}
+#welcome.out{opacity:0;visibility:hidden}
+#wbg{position:absolute;inset:0;background-size:cover;background-position:center;animation:kb 3s ease-out both}#wbg::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,#0d2a1c99,#0d2a1ce6)}
+.w-in{position:relative;animation:up .8s ease both}.w-hi{opacity:.85;font-size:18px;margin-top:8px}.w-nm{font:800 44px "Bricolage Grotesque",sans-serif}
+.login{display:grid;grid-template-columns:1.05fr .95fr;min-height:100vh;padding:0!important}
+.login-photo{position:relative;color:#fff;display:flex;flex-direction:column;justify-content:space-between;padding:34px;background:linear-gradient(180deg,#0d2a1c55,#0d2a1ce0),url(img/watering-1.jpg) center/cover}
+.lp-brand{display:flex;align-items:center;gap:10px;font:800 26px "Bricolage Grotesque",sans-serif}
+.lp-copy h2{font-size:clamp(34px,4.6vw,58px);color:#fff;margin:0 0 12px}.lp-copy p{max-width:36ch;opacity:.92;font-size:18px;margin:0}
+.login-sheet{display:grid;align-content:center;padding:40px clamp(24px,7vw,90px);background:var(--bg)}
+.linkbtn{border:0;background:transparent;color:var(--leaf);font:inherit;font-weight:700;cursor:pointer;padding:2px}
+#authsec:not(.hide)~footer{display:none}
+@media(max-width:860px){.login{display:block}.login-photo{min-height:40vh;padding:24px}.lp-copy p{display:none}.login-sheet{position:relative;margin-top:-30px;border-radius:30px 30px 0 0;padding:28px 22px 44px;min-height:64vh;align-content:start}}
+.hhead{display:flex;justify-content:space-between;align-items:center;margin:6px 0 16px}
+.ib{position:relative;width:46px;height:46px;border-radius:50%;border:1px solid var(--line);background:var(--surf);display:grid;place-items:center;color:var(--ink);cursor:pointer;padding:0}
+.ib svg{width:22px;height:22px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.dot{position:absolute;top:9px;right:10px;width:10px;height:10px;border-radius:50%;background:#e5484d;border:2px solid var(--surf)}
+.av{border-radius:50%;object-fit:cover;display:inline-grid;place-items:center;background:var(--grad);color:#fff;font-weight:700}
+.hcard{border-radius:28px;padding:26px;min-height:210px;color:#fff;background-size:cover;background-position:center;display:flex;flex-direction:column;justify-content:flex-end;gap:8px;margin-bottom:18px;box-shadow:0 16px 40px #0d2a1c40}
+.hcard h3{font-size:30px;margin:0;color:#fff}.hcard p{margin:0;opacity:.92}.hcard input{margin-top:6px;border-radius:16px;background:#ffffffee;color:#0f2318;border:0;padding:14px}
+.qa{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:22px}
+.qa button{border-radius:20px;padding:16px 8px;background:var(--surf);border:1px solid var(--line);color:var(--ink);font:700 13px "DM Sans",sans-serif;cursor:pointer;display:grid;gap:8px;justify-items:center}
+.qa i{width:40px;height:40px;border-radius:14px;background:var(--grad);display:block}
+.sech{display:flex;justify-content:space-between;align-items:baseline;margin:8px 0 10px}.sech h3{margin:0}
+.scroll{display:flex;gap:12px;overflow-x:auto;padding:2px 2px 16px;scroll-snap-type:x mandatory}
+.pcard,.ccard{flex:0 0 190px;height:230px;border-radius:22px;border:0;background-size:cover;background-position:center;background-color:#2e8b3d;color:#fff;text-align:left;padding:14px;display:flex;flex-direction:column;justify-content:flex-end;gap:2px;scroll-snap-align:start;cursor:pointer;box-shadow:0 10px 26px #0d2a1c33;font:inherit}
+.pcard b,.ccard b{font:800 18px "Bricolage Grotesque",sans-serif}.pcard span,.ccard span{font-size:13px;opacity:.92}
+.mgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:14px;margin-bottom:18px}
+.lcard{border-radius:22px;overflow:hidden;background:var(--surf);border:1px solid var(--line)}.lcard img{width:100%;height:150px;object-fit:cover;display:block}.lcard>div{padding:14px;display:grid;gap:6px}
+#bnav{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(14px + env(safe-area-inset-bottom,0px));z-index:35;display:flex;gap:2px;padding:6px;border-radius:28px;background:var(--surf);-webkit-backdrop-filter:blur(18px);backdrop-filter:blur(18px);border:1px solid var(--line);box-shadow:0 12px 30px #0d2a1c33;width:min(94vw,500px)}
+#bnav button{flex:1;border:0;background:transparent;color:var(--mute);display:grid;justify-items:center;gap:2px;padding:9px 4px;border-radius:22px;font:600 11px "DM Sans",sans-serif;cursor:pointer}
+#bnav svg{width:22px;height:22px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+#bnav button[aria-current="page"]{background:var(--grad);color:#fff}
+main{padding-bottom:120px}#fab{bottom:calc(96px + env(safe-area-inset-bottom,0px))}
+.pal{width:96px;height:58px;border-radius:16px;border:3px solid transparent;color:#fff;font:700 12px "DM Sans",sans-serif;cursor:pointer;display:grid;align-items:end;justify-items:start;padding:8px}.pal.on{border-color:var(--ink)}
+.seg2{display:inline-flex;background:var(--bg);border-radius:99px;padding:4px;gap:2px}.seg2 button{border:0;background:transparent;border-radius:99px;padding:8px 16px;font:inherit;font-weight:600;color:var(--mute);cursor:pointer}.seg2 button[aria-pressed="true"]{background:var(--grad);color:#fff}
+html[data-mode="dark"]{--bg:#08140d;--surf:#10241aa6;--ink:#e9f2e3;--mute:#9bb2a3;--line:#ffffff1c;color-scheme:dark}
+html[data-mode="dark"] body{background:radial-gradient(900px 520px at 0% -10%,#16442a,transparent 60%),radial-gradient(800px 480px at 100% 0%,#3b3210,transparent 55%),#08140d;background-attachment:fixed}
+html[data-mode="dark"] input,html[data-mode="dark"] select{background:#ffffff12}html[data-mode="dark"] .btn.ghost{background:#ffffff14}html[data-mode="dark"] .plot,html[data-mode="dark"] .note{background:#ffffff0f}
+html[data-mode="light"]{--bg:#eef7ea;--surf:#ffffffc7;--ink:#0f2318;--mute:#587060;--line:#ffffffb3;color-scheme:light}
+html[data-mode="light"] body{background:radial-gradient(900px 520px at 0% -10%,#c4f2b6,transparent 60%),radial-gradient(800px 480px at 100% 0%,#ffeab0,transparent 55%),radial-gradient(900px 600px at 50% 110%,#b3e8f2,transparent 55%),#eef7ea;background-attachment:fixed}
+html[data-mode="light"] input,html[data-mode="light"] select{background:#ffffff80}html[data-mode="light"] .btn.ghost{background:#ffffff59}html[data-mode="light"] .plot,html[data-mode="light"] .note{background:#ffffff5c}
+html[data-motion="off"] *{animation:none!important;transition:none!important}
+@media(max-width:560px){.qa{grid-template-columns:repeat(2,1fr)}#who{display:none}}
 </style>
 </head>
 <body>
 <nav><div class="wrap"><b>PlotTag</b><span id="who"></span><button class="btn sm hide" id="menu" aria-controls="drawer" aria-expanded="false">☰ Menu</button></div></nav>
+<div id="splash" aria-hidden="true"><div class="sp-bg"></div><div class="sp-in"><svg viewBox="0 0 120 120" class="sp-logo" fill="none" stroke-linecap="round" stroke-linejoin="round"><circle cx="88" cy="30" r="12" fill="#ffd54a" class="sp-sun"/><path d="M20 98h80" stroke="#fff" stroke-width="4" class="sp-ground"/><path d="M60 98V50" stroke="#9be564" stroke-width="5" class="sp-stem"/><path d="M60 70C44 70 34 60 32 46c14 0 26 8 28 24z" fill="#7bd45a" class="sp-l1"/><path d="M60 58c0-16 10-26 26-28 2 16-8 26-26 28z" fill="#a8e66f" class="sp-l2"/></svg><div class="sp-name">PlotTag</div><div class="sp-tag">Scan the stake. Know the plot.</div></div></div>
+<div id="welcome" class="hide" aria-hidden="true"><div id="wbg"></div><div class="w-in"><svg width="84" height="84" viewBox="0 0 120 120" fill="none" stroke-linecap="round" stroke-linejoin="round"><use href="#logo"/></svg><div class="w-hi">Welcome back</div><div class="w-nm" id="wn"></div></div></div>
 <div id="scrim"></div>
 <aside id="drawer" aria-label="Menu" inert>
 <div class="dhead"><b style="font:800 22px 'Bricolage Grotesque',sans-serif">Menu</b><button class="btn sm ghost" id="dclose">Close</button></div>
 <div class="dwx"><canvas id="cw" width="600" height="300" aria-label="Animated weather for your location"></canvas><div id="dwt" class="mute">Tap “Use my location” to see the weather where you are.</div><button class="btn sm ghost" id="dloc" type="button">Use my location</button></div>
-<div id="tabs" class="hide"><button data-v="plots">Plots</button><button data-v="dash">Dashboard</button><button data-v="ext">Extension help</button><button data-v="alerts">Alerts <i id="ab" class="hide"></i></button><button data-v="notes">Notices <i id="nb" class="hide"></i></button><button data-v="inbox" id="ti" class="hide">Support inbox</button><button data-v="team" id="tt">Team</button><button data-v="bill" id="tb" class="hide">Billing</button><button data-v="plat" id="tp" class="hide">Platform admin</button></div>
+<div id="tabs" class="hide"><button data-v="home">Home</button><button data-v="plots">Plots</button><button data-v="dash">Dashboard</button><button data-v="ext">Extension help</button><button data-v="alerts">Alerts <i id="ab" class="hide"></i></button><button data-v="notes">Notices <i id="nb" class="hide"></i></button><button data-v="inbox" id="ti" class="hide">Support inbox</button><button data-v="team" id="tt">Team</button><button data-v="bill" id="tb" class="hide">Billing</button><button data-v="market" id="tm" class="hide">Market</button><button data-v="settings">Settings</button><button data-v="plat" id="tp" class="hide">Platform admin</button></div>
 <div id="dact" class="hide"><button class="btn sm" id="add">+ Add plot</button><button class="btn sm ghost" id="scan">Scan a tag</button><button class="btn sm ghost" id="sync">Sync now</button><button class="btn sm ghost" id="qrall">Download all QR codes</button><button class="btn sm ghost" id="qrsheet">Print QR sheet</button></div>
 <button class="btn sm ghost hide" id="chpw" style="margin-top:auto">Change password</button><button class="btn sm ghost hide" id="out">Sign out</button>
 </aside>
 <button id="fab" class="hide" aria-label="Help and support">?</button>
+<div id="bnav" class="hide" role="navigation" aria-label="Main"></div>
 
-<header class="hero" id="hero"><div class="wrap">
-<div><h1>Know your land. Keep every record.</h1>
-<p>A free field notebook for smallholder farmers anywhere. Tell PlotTag about your soil, location and crop. Log what you did and what you plan to do, and get local weather, crop guidance and extension contacts.</p>
-<p class="mute" style="color:inherit;opacity:.65;font-size:13px">Sample plot on live satellite imagery with live local weather. Drag to rotate, scroll to zoom.</p></div>
-<canvas id="c0" aria-label="3D sample plot on satellite imagery"></canvas></div></header>
+<header id="hero" class="hide"></header>
 
-<section id="authsec"><div class="wrap"><div class="auth-shell">
-<div class="auth-side"><h2>Grow with confidence</h2><ul><li>Scan a stake, see the plot</li><li>Log work offline, sync later</li><li>Weather alerts and crop guidance</li><li>Reach extension officers fast</li></ul></div>
-<div class="auth-main" id="auth">
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="logo" viewBox="0 0 120 120" fill="none" stroke-linecap="round" stroke-linejoin="round"><circle cx="88" cy="30" r="12" fill="#ffd54a"/><path d="M20 98h80" stroke="#fff" stroke-width="4"/><path d="M60 98V50" stroke="#9be564" stroke-width="5"/><path d="M60 70C44 70 34 60 32 46c14 0 26 8 28 24z" fill="#7bd45a"/><path d="M60 58c0-16 10-26 26-28 2 16-8 26-26 28z" fill="#a8e66f"/></symbol></svg>
+<section id="authsec" class="login">
+<div class="login-photo"><div class="lp-brand"><svg width="40" height="40"><use href="#logo"/></svg>PlotTag</div>
+<div class="lp-copy"><h2>Know your land.<br>Keep every record.</h2><p>Field records for farmers, with weather, alerts and help from extension officers.</p></div></div>
+<div class="login-sheet" id="auth">
 <div class="seg" role="tablist"><button id="tl" type="button" role="tab" aria-selected="true">Sign in</button><button id="ts" type="button" role="tab" aria-selected="false">Create account</button></div>
-<h2 id="at" style="font-size:30px">Welcome back</h2><p class="mute" id="asub" style="margin:4px 0 16px">Sign in to your farm records.</p>
+<h2 id="at" style="font-size:32px">Welcome back</h2><p class="mute" id="asub" style="margin:4px 0 18px">Sign in to your farm records.</p>
 <p class="note bad hide" id="cfg"></p>
 <form id="af" style="display:grid;gap:12px">
 <div id="nm" class="hide"><label for="an">Full name</label><input id="an" autocomplete="name" placeholder="Your name"></div>
 <div><label for="ae">Email</label><input id="ae" type="email" required autocomplete="email" placeholder="you@example.com"></div>
 <div class="field"><label for="ap">Password</label><input id="ap" type="password" minlength="6" required autocomplete="current-password" placeholder="At least 6 characters"><button type="button" class="pwt" id="pwt" aria-label="Show password">Show</button></div>
-<button class="btn" id="asubmit" type="submit" style="padding:14px">Sign in</button>
-<button type="button" class="btn sm ghost" id="fpw" style="justify-self:center">Forgot password?</button>
+<button type="button" class="linkbtn" id="fpw" style="justify-self:end">Forgot password?</button>
+<button class="btn" id="asubmit" type="submit" style="padding:15px;font-size:16px">Sign in</button>
 </form>
-<div class="divider" style="margin:16px 0">or</div>
-<button class="btn ghost" id="vbtn" type="button" style="width:100%">Continue as visitor</button>
-<p class="mute" style="margin:8px 0 0;text-align:center;font-size:13px">Visitors can scan a plot’s QR code to view it. They cannot change anything.</p>
-</div></div></div></section>
+<div class="divider" style="margin:16px 0">or continue with</div>
+<div class="row" style="display:grid;grid-template-columns:1fr 1fr;gap:10px"><button class="btn ghost hide" id="gbtn" type="button">Google</button><button class="btn ghost" id="vbtn" type="button" style="grid-column:1/-1">Continue as visitor</button></div>
+<p class="mute" style="margin:10px 0 0;text-align:center;font-size:13px">Visitors can scan a plot’s QR code to view it. They cannot change anything.</p>
+</div></section>
 
 <section id="orgsec" class="hide"><div class="wrap"><div class="row" style="justify-content:space-between"><h2 style="margin:0">One more step</h2><button class="btn sm ghost" id="out2" type="button">Sign out</button></div><p class="lead">Every farm group has its own space. An admin runs it and can add farmers and extension officers. Farming alone? Start your own and you are its admin.</p>
 <div class="two">
@@ -164,6 +220,7 @@ input,select{border-radius:12px;background:#ffffff80}
 <form class="card oc" id="fj" style="display:grid;gap:10px;max-width:none"><h3>Join with an invite code</h3>
 <div><label for="oj">Invite code from your admin</label><input id="oj" required></div>
 <div><label for="oq">Your phone number (optional)</label><input id="oq" type="tel"></div><button class="btn">Join</button></form>
+<form class="card oc" id="fm" style="display:grid;gap:10px;max-width:none"><h3>I buy produce (market)</h3><div><label for="mb">Business name</label><input id="mb" required></div><div><label for="mp">Phone with country code</label><input id="mp" type="tel" required></div><button class="btn">Register as a buyer</button><p class="mute" style="margin:0">The PlotTag team approves buyers before they can see produce.</p></form>
 </div></div></section>
 
 <section id="visitsec" class="hide"><div class="wrap"><div class="bar"><h2 style="margin:0">Visitor view</h2><div class="r"><button class="btn sm" id="vscan">Scan a plot QR</button><button class="btn sm ghost" id="vback">Sign in</button></div></div><p class="lead">Read-only. You can look at a plot’s details but you cannot change anything.</p><div id="vbody"></div></div></section>
@@ -182,10 +239,10 @@ input,select{border-radius:12px;background:#ffffff80}
 <div class="card" style="margin-top:16px"><div class="row" style="justify-content:space-between"><h3>All records</h3><div class="row noprint"><button class="btn sm" id="csv">Export CSV</button><button class="btn sm ghost" id="pdf">Print or save as PDF</button></div></div><div class="tbl"><table id="tbl"></table></div></div></div>
 
 <div id="v-ext" class="hide"></div>
-<div id="v-team" class="hide"></div><div id="v-notes" class="hide"></div><div id="v-inbox" class="hide"></div><div id="v-plat" class="hide"></div><div id="v-alerts" class="hide"></div><div id="v-bill" class="hide"></div>
+<div id="v-team" class="hide"></div><div id="v-notes" class="hide"></div><div id="v-inbox" class="hide"></div><div id="v-plat" class="hide"></div><div id="v-alerts" class="hide"></div><div id="v-bill" class="hide"></div><div id="v-home" class="hide"></div><div id="v-market" class="hide"></div><div id="v-settings" class="hide"></div>
 </div></main>
 
-<footer><div class="wrap">PlotTag. Satellite imagery © Esri, Maxar, Earthstar Geographics. Weather by Open-Meteo. Crop and pest photos and summaries from Wikipedia and Wikimedia Commons. Guidance here is general: confirm with an extension officer before spraying or making big decisions.</div></footer>
+<footer><div class="wrap">PlotTag. Weather by Open-Meteo. Crop and pest photos and summaries from Wikipedia and Wikimedia Commons. Guidance here is general: confirm with an extension officer before spraying or making big decisions.</div></footer>
 <div id="toast" role="status"></div>
 
 <dialog id="pf"></dialog>
@@ -197,7 +254,6 @@ input,select{border-radius:12px;background:#ffffff80}
 <label for="mc">Or paste the tag code or link</label><div class="row"><input id="mc" placeholder="P1234" style="flex:1"><button class="btn sm" id="mg">Open</button></div><p><button class="btn sm ghost" id="mx">Close</button></p></dialog>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/jszip@3.10.1/dist/jszip.min.js"></script>
 <script src="config.js"></script>
@@ -279,16 +335,15 @@ function makeViewer(cv){try{
   if(rain){const a=rain.geometry.attributes.position;for(let i=0;i<a.count;i++){let y=a.getY(i)-.12;if(y<0)y=5;a.setY(i,y)}a.needsUpdate=true}
   clouds.forEach((c,i)=>{c.position.x+=.003*(1+i%3);if(c.position.x>7)c.position.x=-7});R.render(sc,cam)})();
  return{show}}catch(e){cv.classList.add("hide");return{show(){}}}}
-let hero=null;
-async function showHero(){hero=hero||makeViewer($("#c0"));hero.show({lat:LAT0,lng:LON0,crop:"Tomato",area_m2:300},await wxFor(LAT0,LON0))}
+function showHero(){}
 
 /* ---------- screens ---------- */
 function gate(g){const app=g==="app";$("#hero").classList.toggle("hide",app||g==="visit");$("#authsec").classList.toggle("hide",g!=="auth");$("#orgsec").classList.toggle("hide",g!=="org");$("#visitsec").classList.toggle("hide",g!=="visit");$("#app").classList.toggle("hide",!app);
  ["#menu","#fab","#tabs"].forEach(x=>$(x).classList.toggle("hide",!app));$("#dact").classList.toggle("hide",!app||!(me&&me.org_id));$("#out").classList.toggle("hide",!me);
  $("#tt").classList.toggle("hide",!staff());$("#ti").classList.toggle("hide",!(staff()||(me&&me.platform)));$("#tp").classList.toggle("hide",!(me&&me.platform));$("#tb").classList.toggle("hide",!admin());$("#chpw").classList.toggle("hide",!me);
- $("#who").textContent=me?(me.full_name||me.email)+" · "+me.role+(org?" · "+org.name:""):"";if(!app&&g!=="visit")showHero();if(!app)closeDrawer()}
-function view(v){["plots","dash","ext","team","notes","inbox","plat","alerts","bill"].forEach(x=>$("#v-"+x).classList.toggle("hide",x!==v));document.querySelectorAll("#tabs button").forEach(b=>b.setAttribute("aria-selected",b.dataset.v===v));
- if(v==="dash")dash();if(v==="ext")ext();if(v==="team")teamV();if(v==="notes")notesV();if(v==="inbox")inboxV();if(v==="plat")platV();if(v==="alerts")alertsV();if(v==="bill")billV();if(v==="plots"&&P(sel))detail();closeDrawer()}
+ $("#who").textContent=me?(me.full_name||me.email)+" · "+me.role+(org?" · "+org.name:""):"";if(!app&&g!=="visit")showHero();if(!app)closeDrawer();document.querySelector("nav").classList.toggle("hide",g==="auth");$("#bnav").classList.toggle("hide",!app);if(app)roleUI()}
+function view(v){["plots","dash","ext","team","notes","inbox","plat","alerts","bill","home","market","settings"].forEach(x=>$("#v-"+x).classList.toggle("hide",x!==v));document.querySelectorAll("#tabs button").forEach(b=>b.setAttribute("aria-selected",b.dataset.v===v));
+ if(v==="dash")dash();if(v==="ext")ext();if(v==="team")teamV();if(v==="notes")notesV();if(v==="inbox")inboxV();if(v==="plat")platV();if(v==="alerts")alertsV();if(v==="bill")billV();if(v==="home")homeV();if(v==="market")marketV();if(v==="settings")settingsV();if(v==="plots"&&P(sel))detail();closeDrawer();navSync(v);scrollTo({top:0})}
 document.querySelectorAll("#tabs button").forEach(b=>b.onclick=()=>view(b.dataset.v));
 
 /* ---------- auth ---------- */
@@ -308,9 +363,9 @@ async function onSession(s){
  if(net){const r=await sb.from("profiles").select("*").eq("id",s.user.id).single();prof=r.data;if(r.error)toast("Profile: "+r.error.message)}
  if(prof)ls(k,prof);else prof=lg(k);if(!prof)return toast("No profile found. Run schema_v2.sql in Supabase.");
  me={...prof,email:s.user.email};try{const pa=await sb.rpc("is_platform_admin");me.platform=pa.data===true}catch(e){me.platform=false}
- if(!me.org_id){if(me.platform){org=null;plots=[];recs=[];await extra();gate("app");view("plat");alertsLoad(true);return}gate("org");return}
+ if(!me.org_id){if(me.platform||me.role==="market"){org=null;plots=[];recs=[];await extra();gate("app");view(me.platform?"plat":"home");welcome();alertsLoad(true);return}gate("org");return}
  const c=lg("plottag.c."+me.id);if(c){({org,plots,recs,contacts,officers,team}=c);recs=recs||[]}
- await pull();await extra();gate("app");view("plots");refresh();const sp=new URLSearchParams(location.search),q=sp.get("plot"),pp=sp.get("p");if(pp)openScanned(location.href);else if(q)openCode(q);const vv=sp.get("v");if(vv&&["plots","dash","ext","team","notes","inbox","alerts","bill"].includes(vv))view(vv);alertsLoad(true)}
+ await pull();await extra();gate("app");view("home");refresh();welcome();const sp=new URLSearchParams(location.search),q=sp.get("plot"),pp=sp.get("p");if(pp)openScanned(location.href);else if(q)openCode(q);const vv=sp.get("v");if(vv&&["plots","dash","ext","team","notes","inbox","alerts","bill"].includes(vv))view(vv);alertsLoad(true)}
 if(sb){sb.auth.getSession().then(r=>onSession(r.data.session));sb.auth.onAuthStateChange((ev,s)=>{if(ev==="PASSWORD_RECOVERY")setTimeout(openPw,500);else if(ev==="SIGNED_IN"||ev==="SIGNED_OUT")onSession(s)})}else gate("auth");
 
 /* ---------- sync ---------- */
@@ -330,7 +385,7 @@ function status(){const n=recs.filter(r=>!r.sync).length,e=$("#net");e.textConte
 
 /* ---------- plots ---------- */
 const P=id=>plots.find(p=>p.id===id),M=id=>team.find(t=>t.id===id);
-function refresh(){status();$("#tt").classList.toggle("hide",!staff());
+function refresh(){status();if(!$("#v-home").classList.contains("hide"))homeV();$("#tt").classList.toggle("hide",!staff());
  $("#plots").innerHTML=plots.map(p=>`<button class="plot" data-id="${p.id}" aria-pressed="${p.id===sel}"><span><b>${esc(p.name||p.code)}</b> · ${esc(p.crop)}<small>${esc(p.code)}${staff()&&M(p.owner_id)?" · "+esc(M(p.owner_id).full_name):""}</small></span><span>›</span></button>`).join("")||`<p class="mute">No plots yet.</p>`;
  document.querySelectorAll(".plot").forEach(b=>b.onclick=()=>pick(b.dataset.id));
  $("#dwrap").classList.toggle("hide",!plots.length);
@@ -522,8 +577,8 @@ function openScanned(raw){let pid=null,code=raw;try{const u=new URL(raw);pid=u.s
  if(me)openCode(code);else toast("Scan a PlotTag QR code")}
 async function openVisitor(pid){if(!sb)return toast("Add Supabase keys first");const r=await sb.rpc("public_plot",{pid});if(r.error||!r.data){if(!me)gate("visit");$("#vbody").innerHTML=`<div class="note bad">${r.error?esc(r.error.message):"That plot was not found."}</div>`;return}
  const h=visitHtml(r.data);if(me){$("#vdb").innerHTML=h;$("#vdlg").showModal()}else{gate("visit");$("#vbody").innerHTML=h}}
-function visitHtml(d){let sat="";if(d.lat!=null){const Z=17,n=2**Z,r=d.lat*Math.PI/180,x=Math.floor((d.lng+180)/360*n),y=Math.floor((1-Math.log(Math.tan(r)+1/Math.cos(r))/Math.PI)/2*n);sat=`<img src="https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/${Z}/${y}/${x}" alt="Satellite view of the area" style="width:100%;border-radius:12px;margin-top:10px">`}
- return `<div class="two"><div class="card"><h2 style="font-size:28px">${esc(d.name||d.code)} · ${esc(d.crop)}</h2><p class="mute">${esc(d.org_name||"")}${d.owner_name?" · Farmer: "+esc(d.owner_name):""} · Tag ${esc(d.code)}</p>${d.photo_url?`<img src="${esc(d.photo_url)}" alt="Field photo" style="width:100%;border-radius:12px">`:""}${sat}
+function visitHtml(d){let sat="";
+ return `<div class="two"><div class="card"><h2 style="font-size:28px">${esc(d.name||d.code)} · ${esc(d.crop)}</h2><p class="mute">${esc(d.org_name||"")}${d.owner_name?" · Farmer: "+esc(d.owner_name):""} · Tag ${esc(d.code)}</p><img src="${esc(d.photo_url||"img/field-1.jpg")}" alt="Field photo" style="width:100%;border-radius:14px">${sat}
  <div class="chips">${[Math.round(d.area_m2||0)+" m²",d.soil_type,d.drainage&&"Drainage: "+d.drainage,d.irrigation,d.goal].filter(Boolean).map(x=>`<span>${esc(x)}</span>`).join("")}</div></div>
  <div class="card"><h3>Farm journal</h3>${(d.records||[]).map(r=>`<div class="note ok">${esc(r.rec_date)}: ${esc(TL[r.type]||r.type)} – ${esc(r.item)}${r.qty?" ("+r.qty+")":""}</div>`).join("")||`<p class="mute">No records yet.</p>`}<p class="mute">Read-only visitor view. The location is approximate.</p></div></div>`}
 $("#vbtn").onclick=()=>{gate("visit");$("#vbody").innerHTML=`<div class="card"><p>Tap <b>Scan a plot QR</b> and point your camera at a PlotTag stake. You will see the plot’s details. Nothing can be edited in visitor mode.</p></div>`};
@@ -541,8 +596,8 @@ $("#qrpr").onclick=()=>{const w=window.open("");if(!w)return toast("Allow pop-up
 /* ---- notices ---- */
 const seen=()=>+(lg("plottag.seen")||0);
 function notesBadge(){const n=notices.filter(x=>new Date(x.created_at).getTime()>seen()).length,b=$("#nb");b.textContent=n;b.classList.toggle("hide",!n)}
-function notesV(){ls("plottag.seen",Date.now());notesBadge();const can=admin()||me.platform;
- $("#v-notes").innerHTML=`<h2>Notices</h2><p class="lead">News and alerts from your admin and from PlotTag.</p>${notices.map(n=>`<div class="card" style="margin-bottom:10px"><b>${esc(n.title)}</b> <span class="mute">${n.org_id?"Your space":"PlotTag"} · ${new Date(n.created_at).toLocaleDateString()}</span><p style="margin:6px 0 0;white-space:pre-wrap">${esc(n.body)}</p>${can&&(n.org_id?admin():me.platform)?`<button class="btn sm red" data-nd="${n.id}" style="margin-top:8px">Delete</button>`:""}</div>`).join("")||`<p class="mute">No notices.</p>`}
+function notesV(){ls("plottag.seen",Date.now());notesBadge();const can=staff()||me.platform;
+ $("#v-notes").innerHTML=`<h2>Notices</h2><p class="lead">News and alerts from your admin and from PlotTag.</p>${notices.map(n=>`<div class="card" style="margin-bottom:10px"><b>${esc(n.title)}</b> <span class="mute">${n.org_id?"Your space":"PlotTag"} · ${new Date(n.created_at).toLocaleDateString()}</span><p style="margin:6px 0 0;white-space:pre-wrap">${esc(n.body)}</p>${can&&(n.org_id?(admin()||n.created_by===me.id):me.platform)?`<button class="btn sm red" data-nd="${n.id}" style="margin-top:8px">Delete</button>`:""}</div>`).join("")||`<p class="mute">No notices.</p>`}
  ${can?`<form class="card f" id="nf"><h3 class="full">Post a notice</h3>${fld("nt","Title",`<input id="nt" required>`,"full")}${fld("nm2","Message",`<input id="nm2" required>`,"full")}${me.platform&&me.org_id?fld("nw","Send to",`<select id="nw"><option value="all">Everyone using PlotTag</option><option value="org">My space only</option></select>`):""}<div class="full"><button class="btn">Post</button></div></form>`:""}`;
  if(can){$("#nf").onsubmit=async e=>{e.preventDefault();const all=me.platform&&(!$("#nw")||$("#nw").value==="all");const r=await sb.from("notices").insert({title:$("#nt").value,body:$("#nm2").value,org_id:all?null:me.org_id});if(r.error)return toast(r.error.message);await extra();notesV()};
   document.querySelectorAll("[data-nd]").forEach(b=>b.onclick=async()=>{const r=await sb.from("notices").delete().eq("id",b.dataset.nd);if(r.error)return toast(r.error.message);await extra();notesV()})}}
@@ -558,12 +613,12 @@ async function platV(){const el=$("#v-plat");el.innerHTML="<h2>Platform admin</h
  <div class="card" style="margin-bottom:16px"><h3>Help lines for all users</h3><p class="mute">These numbers show in every user’s Extension help tab.</p><div class="two">${g.data.map(c=>`<div class="card"><b>${esc(c.name)}</b><div class="mute">${esc([c.specialty,c.area].filter(Boolean).join(" · "))}</div><p class="row" style="margin:8px 0 0"><a class="btn sm" href="tel:${esc(c.phone)}">${esc(c.phone)}</a><button class="btn sm red" data-gx="${c.id}">Remove</button></p></div>`).join("")}</div>
  <form class="f" id="gf" style="margin-top:12px">${fld("gn","Name or office",`<input id="gn" required>`)}${fld("gs","Speciality",`<input id="gs">`)}${fld("gp","Phone",`<input id="gp" type="tel" required>`)}${fld("ga","Area",`<input id="ga">`)}<div class="full"><button class="btn">Add help line</button></div></form></div>
  <div class="card"><h3>All users (${u.data.length})</h3><div class="tbl"><table><tr><th>Name</th><th>Email</th><th>Phone</th><th>Space</th><th>Role</th><th>Joined</th><th>Last sign-in</th><th></th></tr>
- ${u.data.map(x=>`<tr><td>${esc(x.full_name)}</td><td>${esc(x.email)}</td><td>${esc(x.phone||"")}</td><td>${esc(x.org_name||"–")}</td><td>${esc(x.role)}</td><td>${String(x.created_at).slice(0,10)}</td><td>${x.last_sign_in?String(x.last_sign_in).slice(0,10):"–"}</td><td>${x.id!==me.id?`<button class="btn sm ghost" data-pw="${x.id}">Set password</button> <button class="btn sm red" data-ru="${x.id}">Remove</button>`:""}</td></tr>`).join("")}</table></div></div>`;
+ ${u.data.map(x=>`<tr><td>${esc(x.full_name)}</td><td>${esc(x.email)}</td><td>${esc(x.phone||"")}</td><td>${esc(x.org_name||"–")}</td><td>${x.id!==me.id&&x.role!=="market"&&x.org_name?`<select data-sr="${x.id}" style="width:auto">${opts(["farmer","officer","admin"],x.role)}</select>`:esc(x.role)+(x.role==="market"?(x.verified?" (approved)":" (pending)"):"")}</td><td>${String(x.created_at).slice(0,10)}</td><td>${x.last_sign_in?String(x.last_sign_in).slice(0,10):"–"}</td><td>${x.id!==me.id?`<button class="btn sm ghost" data-pw="${x.id}">Set password</button> <button class="btn sm red" data-ru="${x.id}">Remove</button>`:""}</td></tr>`).join("")}</table></div></div>`;
  const done=m=>async r=>{if(r.error)return toast(r.error.message);toast(m);await extra();platV()};
  document.querySelectorAll("[data-bs]").forEach(b=>b.onclick=async()=>{const tr=b.closest("tr");done("Saved")(await sb.rpc("platform_set_billing",{o_id:tr.dataset.o,new_plan:tr.querySelector(".bp").value,new_status:tr.querySelector(".bs").value,new_trial:tr.querySelector(".bt").value||null}))});
  $("#gf").onsubmit=async e=>{e.preventDefault();done("Added")(await sb.from("global_contacts").insert({name:$("#gn").value,specialty:$("#gs").value,phone:$("#gp").value,area:$("#ga").value}))};
  document.querySelectorAll("[data-gx]").forEach(b=>b.onclick=async()=>done("Removed")(await sb.from("global_contacts").delete().eq("id",b.dataset.gx)));
- document.querySelectorAll("[data-ru]").forEach(b=>b.onclick=async()=>{if(confirm("Remove this user and their login permanently?"))done("User removed")(await sb.rpc("platform_remove_user",{uid:b.dataset.ru}))});bindPw();platMore()}
+ document.querySelectorAll("[data-ru]").forEach(b=>b.onclick=async()=>{if(confirm("Remove this user and their login permanently?"))done("User removed")(await sb.rpc("platform_remove_user",{uid:b.dataset.ru}))});bindPw();bindSr();platMore()}
 
 /* ---- help and assistant: written options, then AI, then a person ---- */
 const FAQ=[
@@ -761,6 +816,121 @@ function growUI(p){const k=KB[p.crop],s=growState(p),el=$("#gctl"),photo=p.photo
  $("#gsl").oninput=e=>{const v=+e.target.value;$("#gdy").textContent=v;const m=modeForDay(p,v);gs.set(p,m,wxNow);$("#gtx").textContent=v===s.day?s.text:"Preview: "+m.text};
  $("#grp").onclick=()=>gs.set(p,s.mode==="grow"?s:modeForDay(p,Math.max(s.day,g[0]+k.d[1]/2|0)),wxNow,true);
  $("#ggl").onclick=()=>{$("#jt").value="germination";$("#jt").dispatchEvent(new Event("change"));$("#ji").value="Germination check";$("#jform").scrollIntoView({behavior:"smooth"});$("#jq").focus()}}
+
+/* ================= v6 additions: look and feel, roles, market ================= */
+/* ---- theme (colour palette, light or dark, text size, animations) ---- */
+const PAL={Meadow:["#2e8b3d","#2e8b3d,#8bd24a","#0d2a1c"],Sunrise:["#d9661a","#e8731a,#ffc83d","#3a1e0a"],Ocean:["#12809f","#1688a8,#47d1c9","#08283a"],Berry:["#a23b8f","#a23b8f,#f06292","#2c0f2b"],Earth:["#7a5a2e","#7a5a2e,#c8a45c","#2a1e0d"]};
+function applyTheme(){const t=lg("plottag.theme")||{},r=document.documentElement,p=PAL[t.pal]||PAL.Meadow;r.style.setProperty("--leaf",p[0]);r.style.setProperty("--grad",`linear-gradient(135deg,${p[1]})`);r.style.setProperty("--hero",p[2]);r.dataset.mode=t.mode||"auto";r.dataset.motion=t.motion||"on";r.style.setProperty("--fs",t.size==="large"?"18px":"16px")}
+applyTheme();
+/* ---- splash ---- */
+{const sp=$("#splash"),quick=matchMedia("(prefers-reduced-motion:reduce)").matches||(lg("plottag.theme")||{}).motion==="off";setTimeout(()=>{sp.classList.add("out");setTimeout(()=>sp.remove(),700)},quick?600:2500)}
+/* ---- photos (your own farm photos in /img) ---- */
+const PHOTOS=["img/watering-1.jpg","img/field-1.jpg","img/field-3.jpg","img/field-5.jpg","img/field-2.jpg"];
+const todayPhoto=()=>PHOTOS[new Date().getDate()%PHOTOS.length];
+/* ---- icons and bottom bar ---- */
+const ICON={home:'<path d="M3 11l9-8 9 8"/><path d="M5 10v10h14V10"/>',leaf:'<path d="M20 4C10 4 4 9 4 16c0 2 .5 3 .5 3s1 .5 3 .5C14.500 19.500 20 13.500 20 4z"/><path d="M4 20c3-5 6-8 10-10"/>',bell:'<path d="M18 8a6 6 0 10-12 0c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.700 21a2 2 0 01-3.400 0"/>',user:'<circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/>',inbox:'<path d="M22 12h-6l-2 3h-4l-2-3H2"/><path d="M5.500 5h13L22 12v6a2 2 0 01-2 2H4a2 2 0 01-2-2v-6z"/>',store:'<path d="M3 9l1-5h16l1 5"/><path d="M4 9v11h16V9"/><path d="M9 20v-6h6v6"/>',users:'<circle cx="9" cy="8" r="3.500"/><path d="M2 20c0-3.500 3-5.500 7-5.500s7 2 7 5.500"/><path d="M16 4.500a3.500 3.500 0 010 7"/><path d="M18 14.700c2.400.6 4 2.200 4 5.300"/>',shield:'<path d="M12 3l8 3v6c0 5-3.500 8-8 9-4.500-1-8-4-8-9V6z"/>'};
+const NAV={farmer:[["home","Home","home"],["plots","Plots","leaf"],["alerts","Alerts","bell"],["settings","Profile","user"]],
+ officer:[["home","Home","home"],["plots","Plots","leaf"],["inbox","Requests","inbox"],["notes","Notices","bell"],["settings","Profile","user"]],
+ admin:[["home","Home","home"],["plots","Plots","leaf"],["market","Market","store"],["team","Team","users"],["settings","Profile","user"]],
+ market:[["home","Home","home"],["market","Market","store"],["alerts","Alerts","bell"],["settings","Profile","user"]],
+ platform:[["home","Home","home"],["plat","Platform","shield"],["market","Market","store"],["inbox","Support","inbox"],["settings","Profile","user"]]};
+const roleKey=()=>me.platform&&!me.org_id?"platform":me.role;
+const svg=i=>`<svg viewBox="0 0 24 24">${ICON[i]}</svg>`;
+function buildNav(){$("#bnav").innerHTML=(NAV[roleKey()]||NAV.farmer).map(([v,l,i])=>`<button data-v="${v}" aria-label="${l}">${svg(i)}<span>${l}</span></button>`).join("");$("#bnav").querySelectorAll("button").forEach(b=>b.onclick=()=>view(b.dataset.v))}
+function navSync(v){document.querySelectorAll("#bnav button").forEach(b=>b.setAttribute("aria-current",b.dataset.v===v?"page":"false"))}
+function roleUI(){buildNav();const mk=me.role==="market",pl=roleKey()==="platform",h=(v,x)=>{const b=document.querySelector(`#tabs [data-v="${v}"]`);if(b)b.classList.toggle("hide",x)};
+ h("plots",mk||pl);h("dash",mk||pl);$("#tm").classList.toggle("hide",!(admin()||mk||me.platform))}
+/* ---- welcome animation after sign-in ---- */
+function welcome(){if(sessionStorage.getItem("plottag.w"))return;sessionStorage.setItem("plottag.w","1");const w=$("#welcome");$("#wn").textContent=(me.full_name||me.email||"").split(" ")[0];$("#wbg").style.backgroundImage=`url('${todayPhoto()}')`;w.classList.remove("hide","out");setTimeout(()=>w.classList.add("out"),1900);setTimeout(()=>w.classList.add("hide"),2600)}
+/* ---- extra sign-in options ---- */
+if(CFG.GOOGLE_LOGIN){$("#gbtn").classList.remove("hide");$("#gbtn").onclick=()=>sb.auth.signInWithOAuth({provider:"google",options:{redirectTo:location.origin+location.pathname}})}else $("#vbtn").style.gridColumn="1/-1";
+$("#fm").onsubmit=async e=>{e.preventDefault();const r=await sb.rpc("become_market",{biz:$("#mb").value,ph:$("#mp").value});if(r.error)return toast(r.error.message);sb.auth.getSession().then(x=>onSession(x.data.session))};
+function bindSr(){document.querySelectorAll("[data-sr]").forEach(x=>x.onchange=async()=>{const r=await sb.rpc("platform_set_role",{uid:x.dataset.sr,new_role:x.value});toast(r.error?r.error.message:"Role updated")})}
+
+/* ---- home ---- */
+const greet=()=>{const h=new Date().getHours();return h<12?"Good morning":h<18?"Good afternoon":"Good evening"};
+const ini=n=>String(n||"?").trim().split(/\s+/).slice(0,2).map(x=>x[0]).join("").toUpperCase();
+const avatar=sz=>me.avatar_url?`<img class="av" style="width:${sz}px;height:${sz}px" src="${esc(me.avatar_url)}" alt="">`:`<span class="av" style="width:${sz}px;height:${sz}px;font-size:${Math.round(sz/2.6)}px">${esc(ini(me.full_name||me.email))}</span>`;
+function tileAction(k){({add:()=>openPlotForm(),scan:()=>$("#scan").click(),help:()=>{$("#help").showModal();helpMenu()},qrall:()=>qrAll()}[k]||(()=>view(k)))()}
+function homeV(){const el=$("#v-home"),role=roleKey(),unread=notifs.filter(n=>!n.read_at).length;
+ const title={farmer:"What are we growing today?",officer:"Farmers are counting on your advice",admin:"Your farm at a glance",market:"Fresh produce, straight from the farm",platform:"Running PlotTag"}[role]||"Welcome";
+ const A={farmer:[["Add plot","add"],["Scan a tag","scan"],["My plots","plots"],["Get help","help"]],officer:[["Requests","inbox"],["Plots","plots"],["Notices","notes"],["Contacts","ext"]],admin:[["Add plot","add"],["Market","market"],["Team","team"],["QR codes","qrall"]],market:[["Browse","market"],["Alerts","alerts"],["Notices","notes"],["Profile","settings"]],platform:[["Platform","plat"],["Market","market"],["Support","inbox"],["Notices","notes"]]}[role]||[];
+ const due=recs.filter(r=>r.status==="planned").sort((a,b)=>a.rec_date.localeCompare(b.rec_date)).slice(0,4);
+ el.innerHTML=`<div class="hhead"><div><div class="mute">${greet()}</div><h2 style="margin:0;font-size:32px">${esc((me.full_name||me.email||"").split(" ")[0])}</h2></div><div class="row"><button class="ib" id="hbell" aria-label="Alerts">${svg("bell")}${unread?`<i class="dot"></i>`:""}</button><button class="ib" id="hav" aria-label="Settings" style="overflow:hidden">${avatar(46)}</button></div></div>
+ <div class="hcard" style="background-image:linear-gradient(180deg,#0d2a1c22,#0d2a1ce8),url('${todayPhoto()}')"><h3>${title}</h3><p id="hwx">Weather loading…</p>${plots.length?`<input id="hsearch" placeholder="Find a plot by name or code" aria-label="Find a plot">`:""}</div>
+ <div class="qa">${A.map(([l,k])=>`<button data-k="${k}"><i></i>${l}</button>`).join("")}</div>
+ <div id="hbody">${role==="market"?`<div class="sech"><h3>Available now</h3><button class="linkbtn" data-k="market">See all</button></div><div class="scroll" id="hmk"><p class="mute">Loading…</p></div>`
+  :role==="platform"?`<div class="kpis" id="hpl"></div>`
+  :`<div class="sech"><h3>Your plots</h3><button class="linkbtn" data-k="plots">See all</button></div><div class="scroll">${plots.slice(0,12).map(p=>{const s=growState(p);return `<button class="pcard" data-p="${p.id}" style="background-image:linear-gradient(180deg,#0d2a1c00 30%,#0d2a1cdd),url('${esc(p.photo_url||PHOTOS[(p.code||"").length%PHOTOS.length])}')"><b>${esc(p.name||p.code)}</b><span>${esc(p.crop)} · ${s.day!=null?"day "+s.day:"not planted yet"}</span></button>`}).join("")||`<p class="mute">No plots yet. Tap Add plot to start.</p>`}</div>
+  <div class="sech"><h3>Coming up</h3></div>${due.map(r=>`<div class="note">${esc(r.rec_date)}: ${esc(TL[r.type])} – ${esc(r.item)} <span class="mute">(${esc((P(r.plot_id)||{}).name||"")})</span></div>`).join("")||`<p class="mute">Nothing planned. Plan jobs from a plot page.</p>`}`}
+  ${role!=="market"?`<div class="sech"><h3>Popular crops</h3></div><div class="scroll" id="hcrops"></div>`:""}${notices.slice(0,2).map(n=>`<div class="card" style="margin-bottom:10px"><b>${esc(n.title)}</b><p style="margin:4px 0 0">${esc(n.body)}</p></div>`).join("")}</div>`;
+ $("#hbell").onclick=()=>view("alerts");$("#hav").onclick=()=>view("settings");
+ el.querySelectorAll("[data-k]").forEach(b=>b.onclick=()=>tileAction(b.dataset.k));el.querySelectorAll("[data-p]").forEach(b=>b.onclick=()=>pick(b.dataset.p));
+ if($("#hsearch"))$("#hsearch").onkeydown=e=>{if(e.key!=="Enter")return;const q=e.target.value.toLowerCase(),p=plots.find(x=>(x.name||"").toLowerCase().includes(q)||x.code.toLowerCase().includes(q));p?pick(p.id):toast("No plot matches")};
+ const l=userLoc();if(l)wxFor(l.lat,l.lng).then(async w=>{const n=await placeName(l);if($("#hwx"))$("#hwx").textContent=w?`${n?n+" · ":""}${w.cur.t}°C · ${wxText(w.cur.code)} · humidity ${w.cur.rh}%`:"Weather unavailable offline."});else $("#hwx").textContent="Set your location in the menu to see the weather.";
+ if($("#hcrops"))Promise.all(CROPS.slice(0,7).map(async c=>({c,w:await wiki(KB[c].wk||c)}))).then(L=>{const h=$("#hcrops");if(h)h.innerHTML=L.map(({c,w})=>`<button class="ccard" data-c="${esc(c)}" style="background-image:linear-gradient(180deg,#0d2a1c00 40%,#0d2a1cdd)${w.img?`,url('${esc(w.img)}')`:""}"><b>${esc(c)}</b><span>${KB[c].d[0]} to ${KB[c].d[1]} days to harvest</span></button>`).join("");h&&h.querySelectorAll("[data-c]").forEach(b=>b.onclick=()=>cropInfo(b.dataset.c))});
+ if(role==="market")mktLoad().then(()=>{const h=$("#hmk");if(h)h.innerHTML=listings.filter(x=>x.status==="available").slice(0,10).map(x=>`<button class="pcard" data-k="market" style="background-image:linear-gradient(180deg,#0d2a1c00 30%,#0d2a1cdd),url('${esc(x.photo_url||PHOTOS[1])}')"><b>${esc(x.crop)}</b><span>${x.qty_kg} kg · ${x.price_per_kg!=null?cur()+" "+x.price_per_kg+"/kg":"ask for price"}</span></button>`).join("")||`<p class="mute">${me.verified?"Nothing listed yet.":"Your account is waiting for approval."}</p>`;h&&h.querySelectorAll("[data-k]").forEach(b=>b.onclick=()=>view("market"))});
+ if(role==="platform")sb.rpc("platform_stats").then(r=>{const st=r.data;if(st&&$("#hpl"))$("#hpl").innerHTML=[[st.users,"users"],[st.orgs,"farm spaces"],[st.plots,"plots"],[st.open_tickets,"open requests"]].map(k=>`<div class="card kpi"><b>${k[0]}</b><span>${k[1]}</span></div>`).join("")})}
+async function cropInfo(c){const k=KB[c],w=await wiki(k.wk||c);$("#help").innerHTML=hx(esc(c))+(w.img?`<img src="${esc(w.img)}" alt="${esc(c)}" style="width:100%;max-height:220px;object-fit:cover;border-radius:14px;margin:10px 0">`:"")+`<p>${esc((w.txt||"").slice(0,360))}</p><p class="mute">Harvest in ${k.d[0]} to ${k.d[1]} days. Best temperature ${k.t[0]} to ${k.t[1]}°C. Soil pH ${k.ph[0]} to ${k.ph[1]}.</p><p>${esc(k.tip)}</p>`;bindHx();$("#help").showModal()}
+
+/* ---- settings ---- */
+function settingsV(){const t=lg("plottag.theme")||{},on=lg("plottag.push")&&"Notification" in window&&Notification.permission==="granted",seg=(id,arr,val)=>`<div class="seg2" id="${id}">${arr.map(([v,l])=>`<button data-v="${v}" aria-pressed="${val===v}">${l}</button>`).join("")}</div>`;
+ $("#v-settings").innerHTML=`<h2>Settings</h2>
+ <div class="card" style="margin-bottom:14px"><h3>Profile</h3><div class="row" style="margin-bottom:12px">${avatar(72)}<label class="btn sm ghost" style="margin:0;cursor:pointer">Change photo<input id="sav" type="file" accept="image/*" hidden></label></div>
+ <form class="f" id="spf">${fld("sn","Full name",`<input id="sn" value="${esc(me.full_name)}" required>`)}${fld("sp","Phone (with country code)",`<input id="sp" type="tel" value="${esc(me.phone||"")}">`)}${me.role==="market"?fld("sb","Business name",`<input id="sb" value="${esc(me.business||"")}">`,"full"):""}${fld("se","Email",`<input value="${esc(me.email)}" disabled>`)}${fld("sr","Role",`<input value="${esc(roleKey()==="platform"?"super admin":me.role)}${org?" · "+esc(org.name):""}" disabled>`)}<div class="full"><button class="btn">Save profile</button></div></form></div>
+ <div class="card" style="margin-bottom:14px"><h3>Appearance</h3><p class="mute" style="margin:0 0 6px">Colour theme</p><div class="row">${Object.entries(PAL).map(([n,v])=>`<button class="pal${(t.pal||"Meadow")===n?" on":""}" data-pal="${n}" style="background:linear-gradient(135deg,${v[1]})" aria-label="${n} theme">${n}</button>`).join("")}</div>
+ <p class="mute" style="margin:14px 0 6px">Light or dark</p>${seg("smode",[["auto","Auto"],["light","Light"],["dark","Dark"]],t.mode||"auto")}
+ <p class="mute" style="margin:14px 0 6px">Text size</p>${seg("ssize",[["normal","Normal"],["large","Large"]],t.size||"normal")}
+ <p class="mute" style="margin:14px 0 6px">Animations</p>${seg("smot",[["on","On"],["off","Off"]],t.motion||"on")}</div>
+ <div class="card" style="margin-bottom:14px"><h3>Notifications</h3><p class="mute">Phone notifications are <b>${on?"on":"off"}</b>.</p><div class="row">${on?"":`<button class="btn sm" id="spush">Turn on</button>`}<button class="btn sm ghost" id="salerts">See my alerts</button></div></div>
+ <div class="card" style="margin-bottom:14px"><h3>Language</h3><select id="slang" style="max-width:260px"><option>English</option><option disabled>siSwati (coming soon)</option></select></div>
+ <div class="card" style="margin-bottom:14px"><h3>Security and data</h3><div class="row"><button class="btn sm ghost" id="spw">Change password</button>${me.org_id?`<button class="btn sm ghost" id="sexp">Export my records (CSV)</button>`:""}<button class="btn sm ghost" id="sdel">Request account deletion</button><button class="btn sm red" id="sout">Sign out</button></div></div>
+ <div class="card"><h3>About</h3><p class="mute">PlotTag web app. Weather by Open-Meteo. Crop photos from Wikipedia. Farm photos belong to their owners.</p><button class="btn sm ghost" id="shelp">Help and support</button></div>`;
+ $("#spf").onsubmit=async e=>{e.preventDefault();if(!net)return toast("Go online to save");const r=await sb.rpc("update_my_profile",{n:$("#sn").value,ph:$("#sp").value,av:null,biz:$("#sb")?$("#sb").value:null});if(r.error)return toast(r.error.message);me.full_name=$("#sn").value;me.phone=$("#sp").value;if($("#sb"))me.business=$("#sb").value;toast("Profile saved");gate("app")};
+ $("#sav").onchange=async e=>{const f=e.target.files[0];if(!f)return;if(!net)return toast("Go online to upload");try{const b=await resize(f,400),path=me.id+"/avatar.jpg",u=await sb.storage.from("plot-photos").upload(path,b,{upsert:true,contentType:"image/jpeg"});if(u.error)throw u.error;const url=sb.storage.from("plot-photos").getPublicUrl(path).data.publicUrl+"?v="+Date.now(),r=await sb.rpc("update_my_profile",{n:me.full_name,ph:me.phone||"",av:url,biz:null});if(r.error)throw r.error;me.avatar_url=url;toast("Photo updated");settingsV()}catch(x){toast("Could not upload: "+x.message)}};
+ const setT=p=>{ls("plottag.theme",{...(lg("plottag.theme")||{}),...p});applyTheme();settingsV()};
+ document.querySelectorAll("[data-pal]").forEach(b=>b.onclick=()=>setT({pal:b.dataset.pal}));
+ [["smode","mode"],["ssize","size"],["smot","motion"]].forEach(([id,k])=>document.querySelectorAll("#"+id+" button").forEach(b=>b.onclick=()=>setT({[k]:b.dataset.v})));
+ if($("#spush"))$("#spush").onclick=async()=>{await enablePush();settingsV()};$("#salerts").onclick=()=>view("alerts");$("#spw").onclick=openPw;$("#sout").onclick=()=>sb.auth.signOut();
+ $("#shelp").onclick=()=>{$("#help").showModal();helpMenu()};if($("#sexp"))$("#sexp").onclick=()=>$("#csv").click();
+ $("#sdel").onclick=async()=>{if(!confirm("Ask PlotTag to delete your account and data?"))return;const id=crypto.randomUUID(),t=await sb.from("tickets").insert({id,subject:"Delete my account",category:"app",route:"platform",org_id:me.org_id||null});if(t.error)return toast(t.error.message);await sb.from("ticket_messages").insert({ticket_id:id,sender_id:me.id,sender_role:"user",body:"Please delete my account and data."});toast("Request sent. A person will confirm with you.")}}
+
+/* ---- market ---- */
+let listings=[],orders=[];const cur=()=>(typeof settings==="object"&&settings.currency)||"SZL";
+async function mktLoad(){const [l,o]=await Promise.all([sb.from("listings").select("*").order("created_at",{ascending:false}),sb.from("market_orders").select("*").order("created_at",{ascending:false})]);listings=l.data||[];orders=o.data||[];return l.error||o.error}
+async function marketV(){const el=$("#v-market");el.innerHTML="<h2>Market</h2><p class='mute'>Loading…</p>";if(typeof billLoad==="function"&&!settings.currency)try{await billLoad()}catch(e){}
+ const er=await mktLoad();if(er){el.innerHTML=`<h2>Market</h2><div class="note bad">${esc(er.message)}</div>`;return}
+ if(me.role==="market")buyerV(el);else if(roleKey()==="platform")platMarketV(el);else sellerV(el)}
+const stat=s=>`<span class="pill${s==="declined"||s==="cancelled"?" off":s==="open"?" pend":""}">${esc(s)}</span>`;
+const callBtns=ph=>ph?`<a class="btn sm" href="tel:${esc(ph)}">Call</a> <a class="btn sm ghost" target="_blank" rel="noopener" href="https://wa.me/${digits(ph)}">WhatsApp</a>`:"";
+function buyerV(el){const av=listings.filter(x=>x.status==="available");
+ el.innerHTML=`<h2>Market</h2><p class="lead">Produce farms have ready to sell, and requests you have made.</p>${me.verified?"":`<div class="note">Your buyer account is waiting for approval by the PlotTag team. You will get an alert when it is approved.</div>`}
+ <div class="sech"><h3>Available now</h3></div><div class="mgrid">${av.map(x=>`<div class="lcard"><img src="${esc(x.photo_url||PHOTOS[1])}" alt="${esc(x.crop)}"><div><b style="font-size:18px">${esc(x.crop)}</b><span class="mute">${esc(x.org_name||"")} · ${x.qty_kg} kg · ${x.price_per_kg!=null?cur()+" "+x.price_per_kg+"/kg":"ask for price"}</span><span class="mute">From ${esc(x.available_from)}${x.note?" · "+esc(x.note):""}</span><div class="row">${x.plot_id?`<button class="btn sm ghost" data-tr="${x.plot_id}">Traceability</button>`:""}<button class="btn sm" data-rq="${x.id}">Request</button></div></div></div>`).join("")||`<p class="mute">${me.verified?"Nothing is listed right now. Post a demand below and farms will see it.":"Listings appear after approval."}</p>`}</div>
+ ${me.verified?`<form class="card f" id="df" style="margin-bottom:18px"><h3 class="full">Post a demand (all farms can see it)</h3>${fld("dc","Crop",`<select id="dc">${opts(CROPS.concat("Other"))}</select>`)}${fld("dq","Quantity (kg)",`<input id="dq" type="number" min="1" required>`)}${fld("dp","Price you offer per kg",`<input id="dp" type="number" min="0" step="any">`)}${fld("dn","Needed by",`<input id="dn" type="date">`)}${fld("dm","Message",`<input id="dm">`,"full")}<div class="full"><button class="btn">Post demand</button></div></form>`:""}
+ <div class="sech"><h3>My requests</h3></div>${orders.map(o=>`<div class="card" style="margin-bottom:8px"><b>${esc(o.crop)}</b> · ${o.qty_kg} kg ${o.price_offer!=null?"· offer "+cur()+" "+o.price_offer:""} ${stat(o.status)}<div class="mute">${o.org_id?"Sent to a farm":"Open demand"}${o.needed_by?" · needed by "+esc(o.needed_by):""}</div>${o.reply?`<div class="note">${esc(o.reply)}</div>`:""}${["open","accepted"].includes(o.status)?`<button class="btn sm ghost" data-cx="${o.id}" style="margin-top:6px">Cancel</button>`:""}</div>`).join("")||`<p class="mute">No requests yet.</p>`}`;
+ el.querySelectorAll("[data-tr]").forEach(b=>b.onclick=async()=>{const r=await sb.rpc("public_plot",{pid:b.dataset.tr});if(r.error||!r.data)return toast("No records available");$("#vdb").innerHTML=visitHtml(r.data);$("#vdlg").showModal()});
+ el.querySelectorAll("[data-rq]").forEach(b=>b.onclick=()=>{const x=listings.find(l=>l.id===b.dataset.rq);$("#help").innerHTML=hx("Request "+esc(x.crop))+`<p class="mute">${esc(x.org_name||"")} has ${x.qty_kg} kg available.</p><form class="f" id="rf2">${fld("rq","Quantity (kg)",`<input id="rq" type="number" min="1" max="${x.qty_kg}" required>`)}${fld("rp","Your price per kg",`<input id="rp" type="number" min="0" step="any" value="${x.price_per_kg??""}">`)}${fld("rn","Needed by",`<input id="rn" type="date">`)}${fld("rm","Message",`<input id="rm">`,"full")}<div class="full"><button class="btn">Send request</button></div></form>`;bindHx();$("#help").showModal();
+  $("#rf2").onsubmit=async e=>{e.preventDefault();const r=await sb.from("market_orders").insert({listing_id:x.id,org_id:x.org_id,crop:x.crop,qty_kg:+$("#rq").value,price_offer:$("#rp").value?+$("#rp").value:null,needed_by:$("#rn").value||null,message:$("#rm").value});if(r.error)return toast(r.error.message);$("#help").close();toast("Request sent");marketV()}});
+ if($("#df"))$("#df").onsubmit=async e=>{e.preventDefault();const r=await sb.from("market_orders").insert({crop:$("#dc").value,qty_kg:+$("#dq").value,price_offer:$("#dp").value?+$("#dp").value:null,needed_by:$("#dn").value||null,message:$("#dm").value});if(r.error)return toast(r.error.message);toast("Demand posted");marketV()};
+ el.querySelectorAll("[data-cx]").forEach(b=>b.onclick=async()=>{const r=await sb.rpc("cancel_order",{oid:b.dataset.cx});toast(r.error?r.error.message:"Cancelled");marketV()})}
+function sellerV(el){const ad=admin(),open=orders.filter(o=>["open","accepted"].includes(o.status)),need={},have={};
+ open.forEach(o=>need[o.crop]=(need[o.crop]||0)+Number(o.qty_kg));listings.filter(l=>l.status==="available").forEach(l=>have[l.crop]=(have[l.crop]||0)+Number(l.qty_kg));
+ const crops=[...new Set(Object.keys(need).concat(Object.keys(have)))];
+ el.innerHTML=`<h2>Market</h2><p class="lead">What buyers need, what you have listed, and requests waiting for your answer.</p>
+ <div class="card" style="margin-bottom:16px"><h3>Demand and supply (kg)</h3><div class="tbl"><table><tr><th>Crop</th><th>Buyers want</th><th>You have listed</th><th>Gap</th></tr>${crops.map(c=>{const g=(need[c]||0)-(have[c]||0);return `<tr><td>${esc(c)}</td><td>${need[c]||0}</td><td>${have[c]||0}</td><td><b style="color:${g>0?"var(--bad)":"var(--leaf)"}">${g>0?"short "+g:"covered"}</b></td></tr>`}).join("")||`<tr><td colspan="4" class="mute">No buyer activity yet.</td></tr>`}</table></div></div>
+ <div class="sech"><h3>Buyer requests</h3></div>${orders.map(o=>`<div class="card" style="margin-bottom:8px"><b>${esc(o.buyer_name||"Buyer")}</b> wants <b>${o.qty_kg} kg ${esc(o.crop)}</b> ${o.price_offer!=null?"at "+cur()+" "+o.price_offer+"/kg":""} ${stat(o.status)}<div class="mute">${o.org_id?"Sent to you":"Open demand"}${o.needed_by?" · needed by "+esc(o.needed_by):""}${o.message?" · "+esc(o.message):""}</div><div class="row" style="margin-top:8px">${callBtns(o.buyer_phone)}${ad&&["open","accepted"].includes(o.status)?`${o.status==="open"?`<button class="btn sm" data-ro="${o.id}|accepted">Accept</button><button class="btn sm ghost" data-ro="${o.id}|declined">Decline</button>`:""}<button class="btn sm ghost" data-ro="${o.id}|fulfilled">Mark delivered</button>`:""}</div></div>`).join("")||`<p class="mute">No requests yet.</p>`}
+ <div class="sech"><h3>Your listings</h3></div><div class="mgrid">${listings.map(x=>`<div class="lcard"><img src="${esc(x.photo_url||PHOTOS[1])}" alt="${esc(x.crop)}"><div><b style="font-size:18px">${esc(x.crop)}</b><span class="mute">${x.qty_kg} kg · ${x.price_per_kg!=null?cur()+" "+x.price_per_kg+"/kg":"no price"}</span>${ad?`<div class="row"><select data-ls="${x.id}" style="width:auto">${opts(["available","reserved","sold"],x.status)}</select><button class="btn sm red" data-ld="${x.id}">Delete</button></div>`:stat(x.status)}</div></div>`).join("")||`<p class="mute">Nothing listed yet.</p>`}</div>
+ ${ad?`<form class="card f" id="lf" style="margin-top:6px"><h3 class="full">List produce for sale</h3>${fld("lc","Crop",`<select id="lc">${opts(CROPS.concat("Other"))}</select>`)}${fld("lq","Quantity (kg)",`<input id="lq" type="number" min="1" required>`)}${fld("lp","Price per kg",`<input id="lp" type="number" min="0" step="any">`)}${fld("ld","Available from",`<input id="ld" type="date" value="${today()}">`)}${fld("lpl","From plot (shows its records to buyers)",`<select id="lpl"><option value="">None</option>${opts(plots.map(p=>[p.id,p.name||p.code]))}</select>`,"full")}${fld("ln","Note",`<input id="ln">`,"full")}<div class="full"><button class="btn">Publish listing</button></div></form>`:""}`;
+ el.querySelectorAll("[data-ro]").forEach(b=>b.onclick=async()=>{const[id,st]=b.dataset.ro.split("|"),rp=st==="fulfilled"?"":prompt("Message to the buyer (optional, e.g. when and where to collect):")||"";const r=await sb.rpc("respond_order",{oid:id,new_status:st,reply_text:rp});toast(r.error?r.error.message:"Updated");marketV()});
+ el.querySelectorAll("[data-ls]").forEach(x=>x.onchange=async()=>{const r=await sb.from("listings").update({status:x.value}).eq("id",x.dataset.ls);toast(r.error?r.error.message:"Updated");marketV()});
+ el.querySelectorAll("[data-ld]").forEach(b=>b.onclick=async()=>{if(!confirm("Delete this listing?"))return;const r=await sb.from("listings").delete().eq("id",b.dataset.ld);toast(r.error?r.error.message:"Deleted");marketV()});
+ if($("#lf"))$("#lf").onsubmit=async e=>{e.preventDefault();const r=await sb.from("listings").insert({crop:$("#lc").value,qty_kg:+$("#lq").value,price_per_kg:$("#lp").value?+$("#lp").value:null,available_from:$("#ld").value,plot_id:$("#lpl").value||null,note:$("#ln").value});if(r.error)return toast(r.error.message);toast("Listed");marketV()}}
+async function platMarketV(el){const u=await sb.rpc("platform_users"),buyers=(u.data||[]).filter(x=>x.role==="market");
+ el.innerHTML=`<h2>Market</h2><p class="lead">Approve buyers, and see what is listed and requested across all farms.</p>
+ <div class="card" style="margin-bottom:16px"><h3>Buyers (${buyers.length})</h3><div class="tbl"><table><tr><th>Business</th><th>Name</th><th>Email</th><th>Phone</th><th>Status</th><th></th></tr>${buyers.map(x=>`<tr><td>${esc(x.business||"")}</td><td>${esc(x.full_name)}</td><td>${esc(x.email)}</td><td>${esc(x.phone||"")}</td><td>${x.verified?"approved":"pending"}</td><td><button class="btn sm ${x.verified?"ghost":""}" data-vf="${x.id}|${!x.verified}">${x.verified?"Pause":"Approve"}</button></td></tr>`).join("")||`<tr><td colspan="6" class="mute">No buyers yet.</td></tr>`}</table></div></div>
+ <div class="two"><div class="card"><h3>Listings (${listings.length})</h3>${listings.slice(0,15).map(x=>`<div class="note">${esc(x.org_name||"")}: ${esc(x.crop)} ${x.qty_kg} kg · ${esc(x.status)}</div>`).join("")||`<p class="mute">None.</p>`}</div>
+ <div class="card"><h3>Buyer requests (${orders.length})</h3>${orders.slice(0,15).map(o=>`<div class="note">${esc(o.buyer_name||"")}: ${esc(o.crop)} ${o.qty_kg} kg · ${esc(o.status)}</div>`).join("")||`<p class="mute">None.</p>`}</div></div>`;
+ el.querySelectorAll("[data-vf]").forEach(b=>b.onclick=async()=>{const[id,v]=b.dataset.vf.split("|");const r=await sb.rpc("platform_set_verified",{uid:id,v:v==="true"});toast(r.error?r.error.message:"Updated");marketV()})}
 </script>
 </body>
 </html>
