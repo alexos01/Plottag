@@ -265,9 +265,9 @@ html[data-motion="off"] *{animation:none!important;transition:none!important}
 <dialog id="dlg"><h3>Scan a plot tag</h3><video id="vid" playsinline muted></video><p class="mute" id="vh"></p>
 <label for="mc">Or paste the tag code or link</label><div class="row"><input id="mc" placeholder="P1234" style="flex:1"><button class="btn sm" id="mg">Open</button></div><p><button class="btn sm ghost" id="mx">Close</button></p></dialog>
 
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/jszip@3.10.1/dist/jszip.min.js"></script>
+<script src="lib/supabase.js"></script>
+<script src="lib/qrcode.js"></script>
+<script src="lib/jszip.min.js"></script>
 <script src="config.js"></script>
 <script>
 /* ===== Settings now live in config.js (Supabase URL and keys, push key, public URL) ===== */
@@ -283,13 +283,14 @@ const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&
 const today=()=>new Date().toISOString().slice(0,10);
 const addDays=(d,n)=>new Date(new Date(d).getTime()+n*864e5).toISOString().slice(0,10);
 const ls=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}},lg=k=>{try{return JSON.parse(localStorage.getItem(k))}catch(e){return null}};
-const ready=!SUPABASE_URL.includes("https://kclhxjflxzaqmyxmfmkg.supabase.co")&&window.supabase;
+const ready=!SUPABASE_URL.includes("PASTE")&&window.supabase;
 let baseUrl=SUPABASE_URL;try{baseUrl=new URL(SUPABASE_URL.trim()).origin}catch(e){}
 const sb=ready?supabase.createClient(baseUrl,SUPABASE_ANON_KEY.trim()):null;
 let me=null,org=null,plots=[],recs=[],team=[],contacts=[],officers=[],sel=null,net=navigator.onLine,mode="in",pfEdit=null,vw=null,once=false;
 const staff=()=>me&&me.role!=="farmer",admin=()=>me&&me.role==="admin";
 const toast=m=>{const t=$("#toast");t.textContent=m;t.classList.add("on");clearTimeout(toast.t);toast.t=setTimeout(()=>t.classList.remove("on"),3200)};
-if(!ready){$("#cfg").textContent="Setup needed: add your Supabase URL and key in config.js.";$("#cfg").classList.remove("hide")}
+if(!ready){const why=[];if(!window.PLOTTAG_CONFIG)why.push("config.js did not load. Is it uploaded in the same folder as index.html?");else if(SUPABASE_URL.includes("PASTE")||SUPABASE_ANON_KEY.includes("PASTE"))why.push("config.js still has the PASTE_ placeholders.");if(!window.supabase)why.push("lib/supabase.js did not load. Upload the lib folder.");
+ $("#cfg").textContent="Setup needed: "+(why.join(" ")||"check config.js.");$("#cfg").classList.remove("hide")}
 
 /* ---------- crop knowledge (general guidance) ---------- */
 // d=days to harvest, t=best temp C, w=mm water per week, ph=soil pH range, tender=frost tender, wk=Wikipedia title
