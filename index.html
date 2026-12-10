@@ -276,14 +276,14 @@ const SUPABASE_URL=CFG.SUPABASE_URL||"https://kclhxjflxzaqmyxmfmkg.supabase.co";
 const SUPABASE_ANON_KEY=CFG.SUPABASE_ANON_KEY||"sb_publishable_03SG2y0ehS0lP2sHO2Y9lQ_wW25eEYm";
 /* =============================================================== */
 const LAT0=-26.5686,LON0=31.2036; // only used for the sample plot on the welcome page
-const PUBLIC_URL=CFG.PUBLIC_URL||""; // empty = QR codes point to the page you are on
+const PUBLIC_URL=CFG.PUBLIC_URL||"https://alexos01.github.io/Plottag/"; // empty = QR codes point to the page you are on
 const VAPID_PUBLIC_KEY=CFG.VAPID_PUBLIC_KEY||"PASTE_VAPID_PUBLIC_KEY";
 const $=s=>document.querySelector(s);
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const today=()=>new Date().toISOString().slice(0,10);
 const addDays=(d,n)=>new Date(new Date(d).getTime()+n*864e5).toISOString().slice(0,10);
 const ls=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}},lg=k=>{try{return JSON.parse(localStorage.getItem(k))}catch(e){return null}};
-const ready=!SUPABASE_URL.includes("PASTE")&&window.supabase;
+const ready=!SUPABASE_URL.includes("https://kclhxjflxzaqmyxmfmkg.supabase.co")&&window.supabase;
 let baseUrl=SUPABASE_URL;try{baseUrl=new URL(SUPABASE_URL.trim()).origin}catch(e){}
 const sb=ready?supabase.createClient(baseUrl,SUPABASE_ANON_KEY.trim()):null;
 let me=null,org=null,plots=[],recs=[],team=[],contacts=[],officers=[],sel=null,net=navigator.onLine,mode="in",pfEdit=null,vw=null,once=false;
