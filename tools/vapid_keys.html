@@ -1,0 +1,15 @@
+<!DOCTYPE html><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>PlotTag push keys</title>
+<body style="font:16px system-ui;max-width:640px;margin:30px auto;padding:0 16px">
+<h2>Generate push notification keys</h2>
+<p>Runs only in your browser. Nothing is sent anywhere. Make one pair and keep the private key secret.</p>
+<button id="g" style="font:inherit;padding:10px 16px">Generate keys</button>
+<p><b>Public key</b> (goes in index.html and the Edge Function secrets):</p><textarea id="pub" rows="3" style="width:100%" readonly></textarea>
+<p><b>Private key</b> (only in the Edge Function secrets, never in index.html):</p><textarea id="prv" rows="2" style="width:100%" readonly></textarea>
+<script>
+const b64u=b=>btoa(String.fromCharCode(...new Uint8Array(b))).replace(/\+/g,"-").replace(/\//g,"_").replace(/=+$/,"");
+document.getElementById("g").onclick=async()=>{
+ const k=await crypto.subtle.generateKey({name:"ECDSA",namedCurve:"P-256"},true,["sign","verify"]);
+ document.getElementById("pub").value=b64u(await crypto.subtle.exportKey("raw",k.publicKey));
+ document.getElementById("prv").value=(await crypto.subtle.exportKey("jwk",k.privateKey)).d};
+</script>
