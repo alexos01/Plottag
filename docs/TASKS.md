@@ -32,6 +32,11 @@ The tables in `index.html` (`KB`, `GERM`) are general numbers. Local knowledge m
 - **2b.3 Test the buyer flow** with two buyers: register, wait for approval, browse, send a request, get an answer. Note what confuses them.
 - **Done when:** a short report plus a table of real buyers (with permission) the app owner can invite.
 
+## Phase 2c: the support desk (weeks 3 to 6)
+- **2c.1 Write 15 quick replies** in plain English for the questions farmers ask most (sign-in problems, adding a plot, germination checks, safe-harvest days, payments). The super admin pastes them in Super admin, Support team, Quick replies.
+- **2c.2 Be a support agent for the pilot.** Ask the app owner to add you in Super admin, Support team. Answer pilot farmers' requests from the Support desk and note how long each takes and what you could not answer.
+- **Done when:** a list of the 10 most common questions with the answers that worked.
+
 ## Phase 3: language and clarity (weeks 3 to 6)
 - **3.1 siSwati translation.** Export every visible sentence into a spreadsheet (English, siSwati). Start with sign-in, plots, journal, alerts and help. Have a second speaker check it.
 - **3.2 Plain-language review.** Read each screen aloud as a farmer would. Mark words that are too technical. Suggest simpler ones.

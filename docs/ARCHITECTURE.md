@@ -21,6 +21,7 @@ There is no server of our own. All rules about who can see or change data are en
 | Farmer | See and log work on **own** plots, add plots, use help and alerts |
 | Extension officer | See all plots and records in the space, add records, answer farmer requests, post advisories (notices), see the Team list |
 | Farm admin (the farm owner) | Everything in the space, including the market side: list produce, see buyer requests and the demand-versus-supply table, accept or decline, call or WhatsApp buyers. Also: edit or delete plots, assign owners, change roles, remove people, reset passwords, notices, extension contacts, billing, delete records |
+| Support agent | Added by the super admin. Reads and answers PlotTag support requests (the Support desk). Cannot see billing, settings or manage users |
 | Super admin (platform admin, app owner) | Everything across all spaces: users, spaces, billing and settings, help lines, notices, support, passwords |
 
 A person belongs to one **space** (organisation). Spaces cannot see each other. The first person to create a space is its admin. Platform admins are created only by SQL (`platform_admins` table).

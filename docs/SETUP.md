@@ -14,6 +14,7 @@ SQL Editor, **New query**, paste a whole file, **Run**. Do them in this order, o
 4. `supabase/sql/04_upgrade_v5.sql`
 5. `supabase/sql/05_upgrade_v6.sql`
 6. `supabase/sql/06_super_admin.sql` (step 7 below, after the first account exists)
+7. `supabase/sql/07_super_admin_console.sql` (the super admin console and support desk)
 
 Check: Table Editor shows `profiles`, `organizations`, `plots`, `records`, `tickets`, `notifications`, `plans`, `invoices` and more. Plans has three rows.
 If a file shows a red error, copy the message and fix it before continuing. Do not skip files.

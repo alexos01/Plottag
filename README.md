@@ -19,7 +19,8 @@ This is the **web app** (hosted free on GitHub Pages, installable on a phone). T
 | Help | Written FAQ, then a low-cost AI assistant (daily limit), then a real person with tickets and escalation |
 | Alerts | In-app alerts and phone push: watering, frost, heat, rain, due jobs, germination checks, harvest windows, notices |
 | Money | Plans and invoices with manual payment confirmation. **Free for everyone while billing is switched off** |
-| Platform admin | App owner view: all users, spaces, billing, settings, help-line numbers, notices, password resets |
+| Super admin console | Overview, a Requests inbox (support, buyers, payments), full user management (edit, move, suspend, reset password, delete), spaces, support team, billing and plans, settings, activity log |
+| Support desk | The super admin and added support agents answer requests in the app, with quick replies and call/WhatsApp buttons |
 
 ## Repo layout
 
@@ -38,7 +39,7 @@ docs/                       SETUP, ARCHITECTURE, PLACEHOLDERS, TASKS
 
 ## Quick start (about 45 minutes)
 
-1. Create a free Supabase project. Run `supabase/sql/01` to `05` in the SQL Editor, in order, then `06_super_admin.sql` once your first account exists.
+1. Create a free Supabase project. Run `supabase/sql/01` to `05` in the SQL Editor, in order, then `06_super_admin.sql` and `07_super_admin_console.sql` once your first account exists.
 2. Put the project URL and anon key in `config.js`.
 3. Upload everything in this folder (except `supabase/`, `docs/` and `tools/` if you like) to a GitHub repo and turn on Pages.
 4. Open the site, create your account, choose **Start my own space**. You are now an admin.
