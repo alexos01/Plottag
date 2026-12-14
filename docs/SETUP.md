@@ -15,11 +15,16 @@ SQL Editor, **New query**, paste a whole file, **Run**. Do them in this order, o
 5. `supabase/sql/05_upgrade_v6.sql`
 6. `supabase/sql/06_super_admin.sql` (step 7 below, after the first account exists)
 7. `supabase/sql/07_super_admin_console.sql` (the super admin console and support desk)
+8. `supabase/sql/08_learning.sql` (the learning loop)
 
 Check: Table Editor shows `profiles`, `organizations`, `plots`, `records`, `tickets`, `notifications`, `plans`, `invoices` and more. Plans has three rows.
 If a file shows a red error, copy the message and fix it before continuing. Do not skip files.
 
-## 3. Sign-in settings
+## 3. Sign-in settings (and the email confirmation link)
+Authentication, **URL Configuration**:
+- **Site URL**: `https://[yourname].github.io/[repo]/` (with the repo name and the final slash).
+- **Redirect URLs**: add `https://[yourname].github.io/[repo]/**` (and the same without `**`).
+When someone taps the confirmation link they now land on the app, which shows “Email confirmed. Please sign in.” and the sign-in form. If an old link still ends on a GitHub 404, `404.html` forwards it to the app. If the link goes to `https://[yourname].github.io/` (no repo name), also create a repo called `[yourname].github.io` and put `tools/root-redirect/index.html` in it as both `index.html` and `404.html`.
 Authentication, **URL Configuration**: set **Site URL** to your GitHub Pages address, e.g. `https://[yourname].github.io/[repo]/`. Add the same address under Redirect URLs (needed for password reset links).
 While testing you can switch off **Confirm email** (Authentication, Providers, Email). Switch it back on before real farmers join.
 
@@ -30,7 +35,7 @@ Open `config.js` and fill in:
 Leave `VAPID_PUBLIC_KEY` for step 8. Leave `PUBLIC_URL` empty unless QR codes will be made from a test copy.
 
 ## 5. GitHub Pages
-1. Create a repo (public), upload `index.html`, `config.js`, `sw.js`, `manifest.webmanifest`, `icon-192.png`, `icon-512.png` to the **root**.
+1. Create a repo (public), upload `index.html`, `config.js`, `sw.js`, `manifest.json`, `404.html`, `offline.html`, `privacy.html`, `terms.html`, `apple-touch-icon.png`, the other icons, `lib/`, `img/` and `screenshots/`, `icon-192.png`, `icon-512.png` to the **root**.
 2. Settings, Pages, Source: **Deploy from a branch**, branch `main`, folder `/ (root)`.
 3. Wait a minute. Open the address. Hard refresh (Ctrl+Shift+R) after every update.
 
@@ -57,8 +62,9 @@ Paste each `index.ts` and deploy.
 Edge Functions, **Secrets**, add:
 | Name | Value |
 |---|---|
-| `ANTHROPIC_API_KEY` | **[from console.anthropic.com]** (needed only for the AI tier) |
-| `ASSISTANT_MODEL` | optional, default `claude-haiku-5-5` |
+| `OLLAMA_API_KEY` | **[from ollama.com/settings/keys]** (needed only for the AI tier) |
+| `OLLAMA_MODEL` | optional. Default `gemma4:31b`. If that name is not available the function picks a model that is |
+| `OLLAMA_URL` | optional. Default `https://ollama.com`. Set it to your own Ollama server’s https address to self-host (then no key is needed) |
 | `CRON_SECRET` | **[any long random text]** |
 | `VAPID_PUBLIC_KEY` | the public key from step 8 |
 | `VAPID_PRIVATE_KEY` | the private key from step 8 |
@@ -97,4 +103,5 @@ Platform admin also lets you edit plans and add **help lines** (extension number
 | permission denied for table X | The grant lines at the end of a SQL file did not run. Run `grant select, insert, update, delete on all tables in schema public to authenticated;` |
 | Profile not found | `01_schema_v2.sql` did not finish before you signed up. Run `insert into public.profiles (id, full_name, email) select id, email, email from auth.users on conflict do nothing;` |
 | Push does nothing | Missing `VAPID_PUBLIC_KEY` in config.js, `notify` JWT still on, or cron header wrong. On iPhone the site must be added to the Home Screen first |
-| Assistant says it is not set up | `ANTHROPIC_API_KEY` secret missing or the function is not named `assistant` |
+| Assistant says it is not set up | `OLLAMA_API_KEY` secret missing or the function is not named `assistant` |
+| Email confirmation link shows a GitHub 404 | Supabase Site URL or Redirect URLs are wrong. See step 3 |

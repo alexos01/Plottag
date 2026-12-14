@@ -37,6 +37,11 @@ The tables in `index.html` (`KB`, `GERM`) are general numbers. Local knowledge m
 - **2c.2 Be a support agent for the pilot.** Ask the app owner to add you in Super admin, Support team. Answer pilot farmers' requests from the Support desk and note how long each takes and what you could not answer.
 - **Done when:** a list of the 10 most common questions with the answers that worked.
 
+## Phase 2d: teaching the app (ongoing)
+- **2d.1 Review the unanswered questions** every week in Super admin, Learning. Write clear answers (no pesticide doses) and ask an extension officer to check each one before you save it.
+- **2d.2 Check the learned numbers.** Once crops show local harvest windows, compare them with what the extension officers expect. Report any that look wrong (often a mistyped date).
+- **2d.3 Pest watch:** when a pest warning appears, confirm with the farmers and write down what extension officers advise first. Add it as an FAQ answer.
+
 ## Phase 3: language and clarity (weeks 3 to 6)
 - **3.1 siSwati translation.** Export every visible sentence into a spreadsheet (English, siSwati). Start with sign-in, plots, journal, alerts and help. Have a second speaker check it.
 - **3.2 Plain-language review.** Read each screen aloud as a farmer would. Mark words that are too technical. Suggest simpler ones.

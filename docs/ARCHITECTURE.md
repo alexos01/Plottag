@@ -6,7 +6,7 @@ Phone or laptop browser (index.html, config.js, sw.js)
    |  sign-in, data, photos            |  push messages
    v                                   ^
 Supabase: Auth, Postgres (with row-level security), Storage (plot-photos), Edge Functions
-   |- assistant     AI answers (daily limit)
+   |- assistant     AI answers from Ollama (daily limit), using your team’s FAQ answers as context
    |- admin-reset   admin sets someone's temporary password
    |- notify        makes reminders and sends push (called by cron)
 Outside services (no keys needed): Open-Meteo weather, Wikipedia photos, BigDataCloud place names
@@ -80,3 +80,11 @@ Key functions: `create_org`, `join_org`, `remove_member`, `public_plot` (visitor
 - Passwords are never stored by us. Admin-set temporary passwords go through the `admin-reset` function, which checks the caller is the person's space admin or a platform admin.
 - Text from users is escaped before it is shown (`esc`). Keep doing that for anything new.
 - Limits: this is a prototype. Before real farmers use it, get the policies reviewed (see TASKS 4.4) and add a privacy policy.
+
+## The learning loop (what “the app learns” really means)
+This is not a neural network trained on farmers’ data. It is four practical feedback loops that make the app better the more it is used:
+1. **Questions it could not answer.** Help searches and whether the answer helped are recorded (`help_events`). The super admin sees the unanswered questions (Super admin, Learning) and writes an answer once. It is saved in `kb_articles`, shown to everyone in search, and also passed to the AI assistant as context. Support agents can also tap “Save answer as FAQ” inside a support case. Each answer’s helpful and not-helpful votes change how high it ranks.
+2. **Real records replace general tables.** `crop_learning()` computes days to first harvest, germination and yield per m² from finished plots (at least 3, and the app only shows them when 5 or more agree). `hvR()` in index.html uses them for harvest windows and yield estimates.
+3. **Safe-harvest days.** `product_learning()` returns the cautious 75th percentile of the days farmers recorded for each product, and the form suggests it (with a reminder to read the label).
+4. **Early warning and fixing.** `pest_watch()` shows pests reported in your space and, when 3 or more farms agree, across other farms. Browser errors go to `app_errors` (shown to the super admin with counts) so the most common ones get fixed first.
+Only counts and medians with at least 3 records are shared between spaces. The AI model itself is not fine-tuned; improving the model would need a separate, consented dataset.

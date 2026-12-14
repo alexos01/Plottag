@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>PlotTag – Field records and crop guidance for farmers</title>
-<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#0f2318"><link rel="apple-touch-icon" href="icon-192.png">
+<link rel="manifest" href="manifest.json"><meta name="theme-color" content="#0f2318"><meta name="description" content="PlotTag: field records, crop guidance, market and extension help for farmers."><link rel="apple-touch-icon" href="apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="PlotTag"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;800&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
@@ -212,6 +212,7 @@ textarea{font:inherit;color:var(--ink);background:var(--bg);border:1px solid var
 <div class="login-sheet" id="auth">
 <div class="seg" role="tablist"><button id="tl" type="button" role="tab" aria-selected="true">Sign in</button><button id="ts" type="button" role="tab" aria-selected="false">Create account</button></div>
 <h2 id="at" style="font-size:32px">Welcome back</h2><p class="mute" id="asub" style="margin:4px 0 18px">Sign in to your farm records.</p>
+<p class="note ok hide" id="vmsg" role="status"></p>
 <p class="note bad hide" id="cfg"></p>
 <form id="af" style="display:grid;gap:12px">
 <div id="nm" class="hide"><label for="an">Full name</label><input id="an" autocomplete="name" placeholder="Your name"></div>
@@ -223,6 +224,7 @@ textarea{font:inherit;color:var(--ink);background:var(--bg);border:1px solid var
 <div class="divider" style="margin:16px 0">or continue with</div>
 <div class="row" style="display:grid;grid-template-columns:1fr 1fr;gap:10px"><button class="btn ghost hide" id="gbtn" type="button">Google</button><button class="btn ghost" id="vbtn" type="button" style="grid-column:1/-1">Continue as visitor</button></div>
 <p class="mute" style="margin:10px 0 0;text-align:center;font-size:13px">Visitors can scan a plot’s QR code to view it. They cannot change anything.</p>
+<p class="mute" id="lcontact" style="margin:14px 0 0;text-align:center;font-size:13px"></p>
 </div></section>
 
 <section id="orgsec" class="hide"><div class="wrap"><div class="row" style="justify-content:space-between"><h2 style="margin:0">One more step</h2><button class="btn sm ghost" id="out2" type="button">Sign out</button></div><p class="lead">Every farm group has its own space. An admin runs it and can add farmers and extension officers. Farming alone? Start your own and you are its admin.</p>
@@ -255,7 +257,7 @@ textarea{font:inherit;color:var(--ink);background:var(--bg);border:1px solid var
 <div id="v-team" class="hide"></div><div id="v-notes" class="hide"></div><div id="v-inbox" class="hide"></div><div id="v-plat" class="hide"></div><div id="v-alerts" class="hide"></div><div id="v-bill" class="hide"></div><div id="v-home" class="hide"></div><div id="v-market" class="hide"></div><div id="v-settings" class="hide"></div>
 </div></main>
 
-<footer><div class="wrap">PlotTag. Weather by Open-Meteo. Crop and pest photos and summaries from Wikipedia and Wikimedia Commons. Guidance here is general: confirm with an extension officer before spraying or making big decisions.</div></footer>
+<footer><div class="wrap">PlotTag. Weather by Open-Meteo. Crop and pest photos and summaries from Wikipedia and Wikimedia Commons. Guidance here is general: confirm with an extension officer before spraying or making big decisions.<div id="fcontact" style="margin-top:6px"></div><div style="margin-top:6px"><a href="privacy.html">Privacy</a> · <a href="terms.html">Terms</a></div></div></footer>
 <div id="toast" role="status"></div>
 
 <dialog id="pf"></dialog>
@@ -274,6 +276,8 @@ textarea{font:inherit;color:var(--ink);background:var(--bg);border:1px solid var
 <script>
 /* ===== Settings now live in config.js (Supabase URL and keys, push key, public URL) ===== */
 const CFG=window.PLOTTAG_CONFIG||{};
+const APP_VERSION="1.0.0",CONTACT={email:CFG.CONTACT_EMAIL||"",linkedin:CFG.CONTACT_LINKEDIN||"",name:CFG.CONTACT_NAME||"PlotTag"};
+const _loc0=location.hash+location.search;let justVerified=/(^|[#&?])type=(signup|email_change|invite)/.test(_loc0),verifiedMsg="",verifyErr=((_loc0.match(/error_description=([^&]+)/)||[])[1])||"";
 const SUPABASE_URL=CFG.SUPABASE_URL||"https://kclhxjflxzaqmyxmfmkg.supabase.co";
 const SUPABASE_ANON_KEY=CFG.SUPABASE_ANON_KEY||"sb_publishable_03SG2y0ehS0lP2sHO2Y9lQ_wW25eEYm";
 /* =============================================================== */
@@ -290,7 +294,7 @@ let baseUrl=SUPABASE_URL;try{baseUrl=new URL(SUPABASE_URL.trim()).origin}catch(e
 const sb=ready?supabase.createClient(baseUrl,SUPABASE_ANON_KEY.trim()):null;
 let me=null,org=null,plots=[],recs=[],team=[],contacts=[],officers=[],sel=null,net=navigator.onLine,mode="in",pfEdit=null,vw=null,once=false;
 const staff=()=>me&&me.role!=="farmer",admin=()=>me&&me.role==="admin";
-const toast=m=>{const t=$("#toast");t.textContent=m;t.classList.add("on");clearTimeout(toast.t);toast.t=setTimeout(()=>t.classList.remove("on"),3200)};
+const toast=m=>{if(/error|failed|could not|denied|permission|invalid/i.test(m)&&typeof logErr==="function")logErr(m,"toast");const t=$("#toast");t.textContent=m;t.classList.add("on");clearTimeout(toast.t);toast.t=setTimeout(()=>t.classList.remove("on"),3200)};
 if(!ready){const why=[];if(!window.PLOTTAG_CONFIG)why.push("config.js did not load. Is it uploaded in the same folder as index.html?");else if(SUPABASE_URL.includes("PASTE")||SUPABASE_ANON_KEY.includes("PASTE"))why.push("config.js still has the PASTE_ placeholders.");if(!window.supabase)why.push("lib/supabase.js did not load. Upload the lib folder.");
  $("#cfg").textContent="Setup needed: "+(why.join(" ")||"check config.js.");$("#cfg").classList.remove("hide")}
 
@@ -367,20 +371,20 @@ function setMode(m){mode=m;$("#tl").setAttribute("aria-selected",m==="in");$("#t
 $("#pwt").onclick=()=>{const p=$("#ap"),h=p.type==="password";p.type=h?"text":"password";$("#pwt").textContent=h?"Hide":"Show"};
 $("#af").onsubmit=async e=>{e.preventDefault();if(!sb)return toast("Add your Supabase keys first");const email=$("#ae").value.trim(),password=$("#ap").value;let r;
  if(mode==="in")r=await sb.auth.signInWithPassword({email,password});
- else{r=await sb.auth.signUp({email,password,options:{data:{full_name:$("#an").value.trim()}}});if(!r.error&&!r.data.session)return toast("Account created. Confirm the email we sent, then sign in.")}
+ else{r=await sb.auth.signUp({email,password,options:{emailRedirectTo:PUBLIC_URL||location.origin+location.pathname,data:{full_name:$("#an").value.trim()}}});if(!r.error&&!r.data.session)return toast("Account created. Open the email we sent and tap the link. You will come back here to sign in.")}
  if(r.error)toast(r.error.message)};
 $("#out").onclick=()=>sb.auth.signOut();
 $("#fc").onsubmit=async e=>{e.preventDefault();const r=await sb.rpc("create_org",{org_name:$("#on").value,my_phone:$("#op").value||null});if(r.error)return toast(r.error.message);sb.auth.getSession().then(x=>onSession(x.data.session))};
 $("#fj").onsubmit=async e=>{e.preventDefault();const r=await sb.rpc("join_org",{code:$("#oj").value,my_phone:$("#oq").value||null});if(r.error)return toast(r.error.message);sb.auth.getSession().then(x=>onSession(x.data.session))};
-async function onSession(s){
- if(!s){me=org=null;plots=[];recs=[];team=[];contacts=[];officers=[];once=false;const pid=new URLSearchParams(location.search).get("p");if(pid)openVisitor(pid);else gate("auth");return}
+async function onSession(s){if(s&&justVerified){justVerified=false;verifiedMsg="Email confirmed. Please sign in with your email and password.";await sb.auth.signOut();return}
+ if(!s){me=org=null;plots=[];recs=[];team=[];contacts=[];officers=[];once=false;const pid=new URLSearchParams(location.search).get("p");if(pid)openVisitor(pid);else{gate("auth");showVerified()}return}
  const k="plottag.me."+s.user.id;let prof=null;
  if(net){const r=await sb.from("profiles").select("*").eq("id",s.user.id).single();prof=r.data;if(r.error)toast("Profile: "+r.error.message)}
  if(prof)ls(k,prof);else prof=lg(k);if(!prof)return toast("No profile found. Run schema_v2.sql in Supabase.");
  me={...prof,email:s.user.email};try{const pa=await sb.rpc("is_platform_admin");me.platform=pa.data===true;const ag=await sb.rpc("is_support_agent");me.agent=ag.data===true}catch(e){me.platform=!!me.platform;me.agent=false}
  if(!me.org_id){if(me.platform||me.agent||me.role==="market"){org=null;plots=[];recs=[];await extra();gate("app");view(me.platform?"plat":me.agent?"inbox":"home");welcome();alertsLoad(true);return}gate("org");return}
  const c=lg("plottag.c."+me.id);if(c){({org,plots,recs,contacts,officers,team}=c);recs=recs||[]}
- await pull();await extra();gate("app");view("home");refresh();welcome();const sp=new URLSearchParams(location.search),q=sp.get("plot"),pp=sp.get("p");if(pp)openScanned(location.href);else if(q)openCode(q);const vv=sp.get("v");if(vv&&["plots","dash","ext","team","notes","inbox","alerts","bill"].includes(vv))view(vv);alertsLoad(true)}
+ await pull();await extra();gate("app");view("home");refresh();welcome();const sp=new URLSearchParams(location.search),q=sp.get("plot"),pp=sp.get("p");if(pp)openScanned(location.href);else if(q)openCode(q);const vv=sp.get("v");if(vv&&["plots","dash","ext","team","notes","inbox","alerts","bill","market","settings","home"].includes(vv))view(vv);else if(vv==="scan")$("#scan").click();else if(vv==="add")openPlotForm();else if(vv==="help"){$("#help").showModal();helpMenu()}alertsLoad(true);learnLoad()}
 if(sb){sb.auth.getSession().then(r=>onSession(r.data.session));sb.auth.onAuthStateChange((ev,s)=>{if(ev==="PASSWORD_RECOVERY")setTimeout(openPw,500);else if(ev==="SIGNED_IN"&&s&&me&&me.id===s.user.id)return;else if(ev==="SIGNED_IN"||ev==="SIGNED_OUT")onSession(s)})}else gate("auth");
 
 /* ---------- sync ---------- */
@@ -447,7 +451,7 @@ function advise(p,w){const k=KB[p.crop],a=[],add=(l,t)=>a.push([l,t]);
  const pl=recs.filter(r=>r.plot_id===p.id&&r.type==="planting").sort((x,y)=>y.rec_date.localeCompare(x.rec_date))[0];
  if(pl){const d=Math.round((Date.now()-new Date(pl.rec_date))/864e5);
   if(pl.status==="planned"||d<0)add("","Planting planned for "+pl.rec_date+".");
-  else{const f=d/k.d[1],st=f<.2?"seedling stage":f<.55?"vegetative growth":f<.8?"flowering or bulking":"ripening";add("ok",`Day ${d} after planting: ${st}. Expect harvest between ${addDays(pl.rec_date,k.d[0])} and ${addDays(pl.rec_date,k.d[1])}.`)}}
+  else{const f=d/k.d[1],st=f<.2?"seedling stage":f<.55?"vegetative growth":f<.8?"flowering or bulking":"ripening";add("ok",`Day ${d} after planting: ${st}. Expect harvest between ${hvR(p.crop,pl.rec_date,"and")}.`)}}
  else add("","No planting recorded yet. Log one to get a harvest estimate.");
  const ph=+p.soil_ph;if(ph){if(ph<k.ph[0]-.3)add("bad",`Soil pH ${ph} is acidic for ${esc(p.crop)} (best ${k.ph[0]} to ${k.ph[1]}). Ask your extension officer about liming based on a soil test.`);else if(ph>k.ph[1]+.5)add("bad",`Soil pH ${ph} is high for ${esc(p.crop)} (best ${k.ph[0]} to ${k.ph[1]}). Add compost and avoid lime.`);else add("ok",`Soil pH ${ph} suits ${esc(p.crop)}.`)}
  else if(!recs.some(r=>r.plot_id===p.id&&r.type==="soil_test"))add("","No soil test on record. A test of pH and nutrients tells you what to add and saves money.");
@@ -464,7 +468,7 @@ function advise(p,w){const k=KB[p.crop],a=[],add=(l,t)=>a.push([l,t]);
  else add("","Live weather is unavailable offline. Advice will update when you reconnect.");
  recs.filter(r=>r.plot_id===p.id&&r.status==="done"&&r.type==="input"&&r.safe_days>0).forEach(r=>{const ok=addDays(r.rec_date,r.safe_days);if(ok>today())add("","Do not harvest before "+ok+" ("+esc(r.item)+").")});
  violations().filter(v=>v.h.plot_id===p.id).forEach(v=>add("bad",`Harvest on ${v.h.rec_date} was before the safe date ${v.ok} for ${esc(v.i.item)}.`));
- add("",esc(k.tip));return a}
+ {const L=LC[p.crop];if(L&&L.n>=5&&L.avg_yield_m2&&p.area_m2)add("ok",`Local plots of ${esc(p.crop)} have averaged about ${Math.round(L.avg_yield_m2*p.area_m2)} kg for a plot this size (from ${L.n} harvests).`)}add("",esc(k.tip));return a}
 function violations(){const v=[];recs.filter(r=>r.type==="harvest"&&r.status==="done").forEach(h=>recs.filter(i=>i.type==="input"&&i.status==="done"&&i.plot_id===h.plot_id&&i.safe_days>0&&h.rec_date>=i.rec_date).forEach(i=>{const ok=addDays(i.rec_date,i.safe_days);if(h.rec_date<ok)v.push({h,i,ok})}));return v}
 
 async function detail(){const p=P(sel);if(!p)return;
@@ -477,10 +481,10 @@ async function detail(){const p=P(sel);if(!p)return;
  $("#adv").innerHTML=advise(p,w).map(x=>`<div class="note ${x[0]}">${x[1]}</div>`).join("");loadRef(p)}
 function jform(p){$("#jform").innerHTML=`<h3>Log or plan work</h3><form class="f" id="jf">
  ${fld("jt","What",`<select id="jt">${opts(Object.entries(TL))}</select>`)}${fld("js","Status",`<select id="js">${opts([["done","Done"],["planned","Planned"]])}</select>`)}
- ${fld("ji","Details (product, problem, crop)",`<input id="ji" required>`,"full")}${fld("jq","Amount (kg, L, mm or count)",`<input id="jq" type="number" min="0" step="any">`)}${fld("jd","Date",`<input id="jd" type="date" value="${today()}">`)}
+ ${fld("ji","Details (product, problem, crop)",`<input id="ji" required list="plist">`,"full")}${fld("jq","Amount (kg, L, mm or count)",`<input id="jq" type="number" min="0" step="any">`)}${fld("jd","Date",`<input id="jd" type="date" value="${today()}">`)}
  <div id="jpw" class="full hide"><label for="jp">Days before harvest is safe</label><input id="jp" type="number" min="0" value="7"></div>${fld("jn","Notes",`<input id="jn">`,"full")}
- <div class="full"><button class="btn">Save</button></div></form>`;
- $("#jt").onchange=()=>{const v=$("#jt").value;$("#jpw").classList.toggle("hide",v!=="input");document.querySelector('label[for="jq"]').textContent=v==="germination"?"% of seeds that came up (0 if none)":"Amount (kg, L, mm or count)"};
+ <div class="full"><button class="btn">Save</button></div></form><datalist id="plist">${Object.keys(LP).map(k=>`<option value="${esc(k)}">`).join("")}</datalist>`;
+ $("#jt").onchange=()=>{const v=$("#jt").value;$("#jpw").classList.toggle("hide",v!=="input");document.querySelector('label[for="jq"]').textContent=v==="germination"?"% of seeds that came up (0 if none)":"Amount (kg, L, mm or count)"};$("#ji").onchange=()=>{const m=LP[$("#ji").value.trim().toLowerCase()];if(m&&$("#jt").value==="input"&&$("#jp")){$("#jp").value=Math.ceil(m.p75);toast(`Safe days set to ${Math.ceil(m.p75)} from ${m.n} similar records. Always check the product label.`)}};
  $("#jf").onsubmit=e=>{e.preventDefault();const t=$("#jt").value;recs.unshift({id:crypto.randomUUID(),plot_id:p.id,type:t,status:$("#js").value,item:$("#ji").value.trim(),qty:+($("#jq").value||0),rec_date:$("#jd").value,safe_days:t==="input"?+$("#jp").value:0,notes:$("#jn").value.trim(),created_by:me.id,sync:false});
   cache();toast(net?"Saved. Syncing…":"Saved on this device. Will sync later.");refresh();if(net)push().then(refresh)}}
 function jlist(p){const R=recs.filter(r=>r.plot_id===p.id),up=R.filter(r=>r.status==="planned").sort((a,b)=>a.rec_date.localeCompare(b.rec_date)),dn=R.filter(r=>r.status==="done").sort((a,b)=>b.rec_date.localeCompare(a.rec_date)).slice(0,8);
@@ -633,10 +637,10 @@ const FAQ=[
 let chat=[],thr=null;
 const hx=t=>`<div class="row" style="justify-content:space-between"><h3 style="margin:0">${t}</h3><button class="btn sm ghost" id="hx">Close</button></div>`;
 const bindHx=()=>{$("#hx").onclick=()=>$("#help").close()};
-function helpMenu(){thr=null;$("#help").innerHTML=hx("How can we help?")+`<p class="mute">Pick a topic. If it doesn’t help, our assistant can step in, and then a real person.</p>`+[["App","About the app"],["Crops","About your crops"]].map(([g,l])=>`<p class="mute" style="margin:12px 0 2px"><b>${l}</b></p>`+FAQ.map((f,i)=>f[0]===g?`<button class="opt" data-q="${i}">${esc(f[1])}</button>`:"").join("")).join("")+`<button class="opt" id="hai">Something else: ask the assistant</button><button class="opt" id="hmy">My support requests</button>`;
- bindHx();document.querySelectorAll("[data-q]").forEach(b=>b.onclick=()=>helpAnswer(+b.dataset.q));$("#hai").onclick=()=>helpChat();$("#hmy").onclick=helpMine}
+function helpMenu(){thr=null;$("#help").innerHTML=hx("How can we help?")+`<p class="mute">Type your question or pick a topic. If that doesn’t help, our assistant steps in, and then a real person.</p><form class="row" id="hqf" style="margin:8px 0"><input id="hq" placeholder="Type your question…" style="flex:1"><button class="btn sm">Search</button></form><div id="hres"></div>`+[["App","About the app"],["Crops","About your crops"]].map(([g,l])=>`<p class="mute" style="margin:12px 0 2px"><b>${l}</b></p>`+FAQ.map((f,i)=>f[0]===g?`<button class="opt" data-q="${i}">${esc(f[1])}</button>`:"").join("")).join("")+`<button class="opt" id="hai">Something else: ask the assistant</button><button class="opt" id="hmy">My support requests</button>`;
+ bindHx();document.querySelectorAll("[data-q]").forEach(b=>b.onclick=()=>helpAnswer(+b.dataset.q));$("#hai").onclick=()=>helpChat();$("#hmy").onclick=helpMine;$("#hqf").onsubmit=helpSearch}
 function helpAnswer(i){const f=FAQ[i];$("#help").innerHTML=hx(esc(f[1]))+`<p>${esc(f[2])}</p><p class="mute">Did this help?</p><div class="row"><button class="btn sm" id="hy">Yes, thanks</button><button class="btn sm ghost" id="hn">No, ask the assistant</button><button class="btn sm ghost" id="hb">Back</button></div>`;
- bindHx();$("#hy").onclick=()=>{$("#help").close();toast("Glad that helped")};$("#hn").onclick=()=>helpChat(f[1]);$("#hb").onclick=helpMenu}
+ bindHx();$("#hy").onclick=()=>{vote({id:"f"+i,src:"faq"},true);logHelp("faq_helped",f[1],"f"+i);$("#help").close();toast("Glad that helped")};$("#hn").onclick=()=>{vote({id:"f"+i,src:"faq"},false);logHelp("faq_failed",f[1],"f"+i);helpChat(f[1])};$("#hb").onclick=helpMenu}
 const chatHtml=()=>chat.map(m=>`<div class="msg ${m.role==="user"?"me":"bot"}">${esc(m.content)}</div>`).join("");
 function helpChat(seed){$("#help").innerHTML=hx("Assistant")+`<p class="mute">Ask about your crops or about using PlotTag. For serious problems you can talk to a person.</p><div class="chat" id="cl">${chatHtml()||`<div class="msg bot">Hi! What do you need help with?</div>`}</div><form class="row" id="cf"><input id="ci" placeholder="Type your question" style="flex:1" required><button class="btn">Send</button></form><div class="row" style="margin-top:10px"><button class="btn sm ghost" id="hh">Talk to a person</button><button class="btn sm ghost" id="hb">Back</button></div>`;
  bindHx();$("#hb").onclick=helpMenu;$("#hh").onclick=helpTicket;$("#cf").onsubmit=e=>{e.preventDefault();const t=$("#ci").value.trim();if(t)ask(t)};const cl=$("#cl");cl.scrollTop=cl.scrollHeight;if(seed&&!chat.length)ask(seed)}
@@ -645,7 +649,7 @@ function chatRefresh(wait){const cl=$("#cl");if(!cl)return;cl.innerHTML=chatHtml
 async function ask(t){chat.push({role:"user",content:t});chatRefresh(true);
  if(!net||!sb){chat.push({role:"assistant",content:"You are offline, so I can’t reach the assistant. Try again with a signal, or send this to a person."});return chatRefresh()}
  const p=P(sel),context=`Role: ${me.role}. ${p?`Selected plot: ${p.crop}, soil ${p.soil_type||"unknown"}, pH ${p.soil_ph||"unknown"}, drainage ${p.drainage||"unknown"}, water ${p.irrigation||"unknown"}, area ${p.area_m2} m2.`:""}`;
- let txt;try{const r=await sb.functions.invoke("assistant",{body:{messages:chat.map(m=>({role:m.role,content:m.content})),context}});txt=r.data&&r.data.reply}catch(e){}
+ let txt;try{const r=await sb.functions.invoke("assistant",{body:{messages:chat.map(m=>({role:m.role,content:m.content})),context,kb:kbSearch(t,3).map(d=>({q:d.q,a:d.a}))}});txt=r.data&&r.data.reply}catch(e){}
  if(!txt)txt="Sorry, the assistant isn’t available right now. You can send this to a person instead.";
  const human=/\[\[HUMAN\]\]/.test(txt);txt=txt.replace(/\[\[HUMAN\]\]/g,"").trim();chat.push({role:"assistant",content:txt,human});chatRefresh()}
 function helpTicket(){$("#help").innerHTML=hx("Talk to a person")+`<p class="mute">Tell us what’s wrong. A person will pick this up and reply here. Your chat so far is included.</p><form class="f" id="tf">${fld("tc","What is it about?",`<select id="tc">${opts([["crop","A crop, soil or pest problem"],["app","A problem with the app"],["billing","Account or billing"]])}</select>`,"full")}${fld("ts","Short title",`<input id="ts" required>`,"full")}${fld("td","Describe it",`<input id="td" required>`,"full")}<div class="full row"><button class="btn">Send to a person</button><button type="button" class="btn ghost" id="hb">Back</button></div></form>`;
@@ -799,7 +803,7 @@ function growState(p){const k=KB[p.crop],R=recs.filter(r=>r.plot_id===p.id),pl=R
  const day=Math.floor((Date.now()-new Date(pl.rec_date))/864e5),g=GERM[p.crop]||[5,10];if(day<0)return{mode:"none",text:"Your planting date is in the future."};
  const ge=R.filter(r=>r.type==="germination"&&r.status==="done"&&r.rec_date>=pl.rec_date).sort((a,b)=>b.rec_date.localeCompare(a.rec_date))[0];
  if(ge&&+ge.qty<=0)return{mode:"failed",day,text:`Day ${day}: no seedlings came up. Re-sow, and check seed age, planting depth and moisture.`};
- if(ge){const f=Math.min(1,Math.max(.04,(day-g[0])/(k.d[1]-g[0])));return{mode:"grow",day,f,text:`Day ${day}: ${stageName(f).toLowerCase()}. ${ge.qty}% of seeds germinated. Harvest expected ${addDays(pl.rec_date,k.d[0])} to ${addDays(pl.rec_date,k.d[1])}.`}}
+ if(ge){const f=Math.min(1,Math.max(.04,(day-g[0])/(k.d[1]-g[0])));return{mode:"grow",day,f,text:`Day ${day}: ${stageName(f).toLowerCase()}. ${ge.qty}% of seeds germinated. Harvest expected ${hvR(p.crop,pl.rec_date)}.`}}
  if(day<g[0])return{mode:"seed",day,prog:day/g[0],text:`Day ${day}: the seed is soaking up water. Sprouts usually appear after ${g[0]} to ${g[1]} days.`};
  if(day<=g[1])return{mode:"sprout",day,prog:(day-g[0])/(g[1]-g[0]+1),text:`Day ${day}: germination window. Look for sprouts, then log a germination check.`};
  return{mode:"check",day,text:`Day ${day}: sprouts should be up by now. Log a germination check so PlotTag can follow growth.`}}
@@ -892,14 +896,14 @@ function settingsV(){const t=lg("plottag.theme")||{},on=lg("plottag.push")&&"Not
  <div class="card" style="margin-bottom:14px"><h3>Notifications</h3><p class="mute">Phone notifications are <b>${on?"on":"off"}</b>.</p><div class="row">${on?"":`<button class="btn sm" id="spush">Turn on</button>`}<button class="btn sm ghost" id="salerts">See my alerts</button></div></div>
  <div class="card" style="margin-bottom:14px"><h3>Language</h3><select id="slang" style="max-width:260px"><option>English</option><option disabled>siSwati (coming soon)</option></select></div>
  <div class="card" style="margin-bottom:14px"><h3>Security and data</h3><div class="row"><button class="btn sm ghost" id="spw">Change password</button>${me.org_id?`<button class="btn sm ghost" id="sexp">Export my records (CSV)</button>`:""}<button class="btn sm ghost" id="sdel">Request account deletion</button><button class="btn sm red" id="sout">Sign out</button></div></div>
- <div class="card"><h3>About</h3><p class="mute">PlotTag web app. Weather by Open-Meteo. Crop photos from Wikipedia. Farm photos belong to their owners.</p><button class="btn sm ghost" id="shelp">Help and support</button></div>`;
+ <div class="card"><h3>About</h3><p class="mute">PlotTag version ${APP_VERSION}. Weather by Open-Meteo. Crop photos from Wikipedia. Farm photos belong to their owners.</p>${contactLinks()?`<p>${contactLinks()}</p>`:""}<p class="mute"><a href="privacy.html">Privacy</a> · <a href="terms.html">Terms</a></p><div class="row">${deferredPrompt?`<button class="btn sm" id="sinst">Install the app</button>`:""}<button class="btn sm ghost" id="shelp">Help and support</button></div>${/iPhone|iPad/.test(navigator.userAgent)&&!deferredPrompt?`<p class="mute">To install on iPhone: tap Share, then Add to Home Screen.</p>`:""}</div>`;
  $("#spf").onsubmit=async e=>{e.preventDefault();if(!net)return toast("Go online to save");const r=await sb.rpc("update_my_profile",{n:$("#sn").value,ph:$("#sp").value,av:null,biz:$("#sb")?$("#sb").value:null});if(r.error)return toast(r.error.message);me.full_name=$("#sn").value;me.phone=$("#sp").value;if($("#sb"))me.business=$("#sb").value;toast("Profile saved");gate("app")};
  $("#sav").onchange=async e=>{const f=e.target.files[0];if(!f)return;if(!net)return toast("Go online to upload");try{const b=await resize(f,400),path=me.id+"/avatar.jpg",u=await sb.storage.from("plot-photos").upload(path,b,{upsert:true,contentType:"image/jpeg"});if(u.error)throw u.error;const url=sb.storage.from("plot-photos").getPublicUrl(path).data.publicUrl+"?v="+Date.now(),r=await sb.rpc("update_my_profile",{n:me.full_name,ph:me.phone||"",av:url,biz:null});if(r.error)throw r.error;me.avatar_url=url;toast("Photo updated");settingsV()}catch(x){toast("Could not upload: "+x.message)}};
  const setT=p=>{ls("plottag.theme",{...(lg("plottag.theme")||{}),...p});applyTheme();settingsV()};
  document.querySelectorAll("[data-pal]").forEach(b=>b.onclick=()=>setT({pal:b.dataset.pal}));
  [["smode","mode"],["ssize","size"],["smot","motion"]].forEach(([id,k])=>document.querySelectorAll("#"+id+" button").forEach(b=>b.onclick=()=>setT({[k]:b.dataset.v})));
  if($("#spush"))$("#spush").onclick=async()=>{await enablePush();settingsV()};$("#salerts").onclick=()=>view("alerts");$("#spw").onclick=openPw;$("#sout").onclick=()=>sb.auth.signOut();
- $("#shelp").onclick=()=>{$("#help").showModal();helpMenu()};if($("#sexp"))$("#sexp").onclick=()=>$("#csv").click();
+ $("#shelp").onclick=()=>{$("#help").showModal();helpMenu()};if($("#sinst"))$("#sinst").onclick=async()=>{deferredPrompt.prompt();await deferredPrompt.userChoice;deferredPrompt=null;settingsV()};if($("#sexp"))$("#sexp").onclick=()=>$("#csv").click();
  $("#sdel").onclick=async()=>{if(!confirm("Ask PlotTag to delete your account and data?"))return;const id=crypto.randomUUID(),t=await sb.from("tickets").insert({id,subject:"Delete my account",category:"app",route:"platform",org_id:me.org_id||null});if(t.error)return toast(t.error.message);await sb.from("ticket_messages").insert({ticket_id:id,sender_id:me.id,sender_role:"user",body:"Please delete my account and data."});toast("Request sent. A person will confirm with you.")}}
 
 /* ---- market ---- */
@@ -973,12 +977,12 @@ async function inboxV(){const el=$("#v-inbox");el.innerHTML="<h2>Support desk</h
 
 /* ---- super admin console ---- */
 let platTab="over",pd={};
-const PT=[["over","Overview"],["req","Requests"],["users","Users"],["spaces","Spaces"],["team","Support team"],["money","Billing"],["set","Settings"],["log","Activity"]];
+const PT=[["over","Overview"],["req","Requests"],["users","Users"],["spaces","Spaces"],["team","Support team"],["money","Billing"],["set","Settings"],["log","Activity"],["learn","Learning"]];
 let platQ=Promise.resolve();function platV(tab){platQ=platQ.then(()=>platV1(tab)).catch(()=>{});return platQ}
 async function platV1(tab){if(tab)platTab=tab;const el=$("#v-plat");
  el.innerHTML=`<h2>Super admin</h2><p class="lead">Run the whole app from here. You do not need Supabase for day-to-day work.</p><div class="seg2" style="flex-wrap:wrap;border-radius:20px;margin-bottom:16px">${PT.map(([k,l])=>`<button data-pt="${k}" aria-pressed="${platTab===k}">${l}</button>`).join("")}</div><div id="pb"><p class="mute">Loading…</p></div>`;
  el.querySelectorAll("[data-pt]").forEach(b=>b.onclick=()=>platV(b.dataset.pt));
- const fn={over:pOver,req:pReq,users:pUsers,spaces:pSpaces,team:pTeam,money:pMoney,set:pSet,log:pLog}[platTab];
+ const fn={over:pOver,req:pReq,users:pUsers,spaces:pSpaces,team:pTeam,money:pMoney,set:pSet,log:pLog,learn:pLearn}[platTab];
  try{await fn($("#pb"))}catch(e){$("#pb").innerHTML=`<div class="note bad">${esc(e.message||e)}<br>If this mentions a missing function, run supabase/sql/07_super_admin_console.sql.</div>`}}
 async function pOver(b){const [s,a,u]=await Promise.all([sb.rpc("platform_stats"),sb.from("audit_log").select("*").order("created_at",{ascending:false}).limit(8),sb.rpc("platform_users")]);if(s.error)throw s.error;const st=s.data,us=(u.data||[]).slice(0,8);
  b.innerHTML=`<div class="kpis">${[[st.users,"people"],[st.orgs,"farm spaces"],[st.plots,"plots"],[st.records,"records"],[st.open_tickets,"open requests"],[st.unassigned,"unassigned"],[st.pending_buyers,"buyers to approve"],[st.pending_payments,"payments to confirm"],[st.new_7d,"new this week"],[st.suspended,"suspended"]].map(k=>`<div class="card kpi"><b>${k[0]??0}</b><span>${k[1]}</span></div>`).join("")}</div>
@@ -1053,6 +1057,59 @@ async function pSet(b){await loadSettings();const S=k=>esc(settings[k]??"");
  $("#sf").onsubmit=async e=>{e.preventDefault();if(await rq(sb.from("app_settings").upsert([["billing_enabled","s1"],["currency","s2"],["ai_enabled","s3"],["ai_daily_limit","s4"],["payment_instructions","s5"]].map(([k,i])=>({key:k,value:$("#"+i).value}))),"Settings saved"))await loadSettings()}}
 async function pLog(b){const a=await sb.from("audit_log").select("*").order("created_at",{ascending:false}).limit(100);if(a.error)throw a.error;
  b.innerHTML=`<div class="card"><h3>Activity log (last 100)</h3><div class="tbl"><table><tr><th>When</th><th>Who</th><th>Did</th><th>To</th></tr>${a.data.map(x=>`<tr><td>${new Date(x.created_at).toLocaleString()}</td><td>${esc(x.actor_name||"")}</td><td>${esc(x.action)}</td><td>${esc(x.target||"")}${x.detail?" · "+esc(x.detail):""}</td></tr>`).join("")||`<tr><td colspan="4" class="mute">Nothing yet.</td></tr>`}</table></div></div>`}
+
+/* ================= v9: learning loop, contact, install, error log ================= */
+function contactLinks(){const e=CONTACT.email&&!/PASTE|YOUR/.test(CONTACT.email),l=CONTACT.linkedin&&!/PASTE|YOUR/.test(CONTACT.linkedin),a=[];
+ if(e)a.push(`<a href="mailto:${esc(CONTACT.email)}?subject=${encodeURIComponent("PlotTag enquiry")}">Email ${esc(CONTACT.name)}</a>`);if(l)a.push(`<a href="${esc(CONTACT.linkedin)}" target="_blank" rel="noopener">LinkedIn</a>`);return a.length?"App enquiries: "+a.join(" · "):""}
+$("#lcontact").innerHTML=contactLinks();$("#fcontact").innerHTML=contactLinks();
+function showVerified(){const e=verifyErr?"That link didn’t work: "+decodeURIComponent(verifyErr.replace(/\+/g," "))+". Sign in, or create the account again.":"",m=verifiedMsg||(justVerified?"Email confirmed. Please sign in.":"");
+ if(e||m){const el=$("#vmsg");el.textContent=e||m;el.className="note "+(e?"bad":"ok");setMode("in")}try{if(_loc0)history.replaceState(null,"",location.pathname)}catch(x){}}
+let deferredPrompt=null;addEventListener("beforeinstallprompt",e=>{e.preventDefault();deferredPrompt=e});
+let errN=0;function logErr(m,c){if(!sb||!me||!net||errN>=8)return;errN++;sb.rpc("log_error",{m:String(m||"").slice(0,300),c:String(c||"").slice(0,200),v:APP_VERSION}).then(()=>{},()=>{})}
+addEventListener("error",e=>logErr(e.message,(e.filename||"").split("/").pop()+":"+e.lineno));addEventListener("unhandledrejection",e=>logErr((e.reason&&e.reason.message)||e.reason,"promise"));
+
+/* ---- learning: small on-device search that improves with feedback, plus numbers learned from real records ---- */
+let KBX=[],LC={},LP={},PW=[],KBI=null;
+const STOPW=new Set("the a an and or to of in on for is are my i me it with how do does what why can you your this that be have has was were at as from not no there get got".split(" "));
+const tok=t=>String(t||"").toLowerCase().replace(/[^a-z0-9 ]+/g," ").split(/\s+/).filter(w=>w.length>1&&!STOPW.has(w)).map(w=>w.replace(/(ing|ed|es|s)$/,""));
+const fvote=()=>lg("plottag.fv")||{};
+function kbIndex(){const docs=FAQ.map((f,i)=>({id:"f"+i,q:f[1],a:f[2],src:"faq"})).concat(KBX.map(k=>({id:k.id,q:k.question,a:k.answer,src:"learned",h:k.helpful,u:k.unhelpful}))),df={};
+ docs.forEach(d=>{d.tf={};tok(d.q+" "+d.q+" "+d.a).forEach(w=>d.tf[w]=(d.tf[w]||0)+1);Object.keys(d.tf).forEach(w=>df[w]=(df[w]||0)+1)});const N=docs.length;
+ docs.forEach(d=>{let n=0;d.v={};for(const w in d.tf){const x=d.tf[w]*Math.log(1+N/df[w]);d.v[w]=x;n+=x*x}d.n=Math.sqrt(n)||1});KBI={docs,df,N}}
+function kbSearch(q,n=3){if(!KBI)kbIndex();const qt=tok(q);if(!qt.length)return[];const qv={};qt.forEach(w=>qv[w]=(qv[w]||0)+1);let qn=0;for(const w in qv){qv[w]*=Math.log(1+KBI.N/(KBI.df[w]||1));qn+=qv[w]*qv[w]}qn=Math.sqrt(qn)||1;const fv=fvote();
+ return KBI.docs.map(d=>{let s=0;for(const w in qv)if(d.v[w])s+=qv[w]*d.v[w];s/=qn*d.n;const v=d.src==="faq"?(fv[d.id]||{h:0,u:0}):{h:d.h||0,u:d.u||0};s*=1+.15*Math.log1p(v.h)-.2*Math.log1p(v.u);return{...d,score:s}}).filter(d=>d.score>=.12).sort((a,b)=>b.score-a.score).slice(0,n)}
+function vote(d,good){if(d.src==="learned"){if(net&&sb)sb.rpc("kb_vote",{kid:d.id,good}).then(()=>{},()=>{});const k=KBX.find(x=>x.id===d.id);if(k){good?k.helpful++:k.unhelpful++;kbIndex()}}else{const fv=fvote();fv[d.id]=fv[d.id]||{h:0,u:0};good?fv[d.id].h++:fv[d.id].u++;ls("plottag.fv",fv)}}
+function logHelp(outcome,q,kb){if(!net||!sb||!me)return;sb.from("help_events").insert({outcome,question:String(q||"").slice(0,300),kb_id:kb}).then(()=>{},()=>{})}
+async function learnLoad(){if(sb&&me&&net){try{const [k,c,p,w]=await Promise.all([sb.from("kb_articles").select("*").eq("status","approved"),sb.rpc("crop_learning"),sb.rpc("product_learning"),sb.rpc("pest_watch",{days:14})]);
+  if(!k.error)KBX=k.data||[];if(!c.error)LC=Object.fromEntries((c.data||[]).map(r=>[r.crop,r]));if(!p.error)LP=Object.fromEntries((p.data||[]).map(r=>[r.item,r]));if(!w.error)PW=w.data||[];ls("plottag.learn",{KBX,LC,LP,PW})}catch(e){}}
+ else{const c=lg("plottag.learn");if(c){KBX=c.KBX||[];LC=c.LC||{};LP=c.LP||{};PW=c.PW||[]}}kbIndex();if(!$("#v-home").classList.contains("hide"))homeV()}
+function hvR(crop,date,sep="to"){const k=KB[crop],L=LC[crop];let a=k.d[0],b=k.d[1],note="";if(L&&L.n>=5){a=Math.round(L.p25);b=Math.round(L.p75);note=` (based on ${L.n} local harvests)`}return `${addDays(date,a)} ${sep} ${addDays(date,b)}${note}`}
+function helpSearch(e){e.preventDefault();const q=$("#hq").value.trim();if(!q)return;const r=kbSearch(q,3);logHelp("search",q,null);
+ $("#hres").innerHTML=(r.length?r.map((d,i)=>`<button class="opt" data-d="${i}"><b>${esc(d.q)}</b><br><span class="mute">${d.src==="learned"?"Answered by our team":"Help topic"}</span></button>`).join(""):`<p class="mute">No match yet.</p>`)+`<button class="opt" id="hq2">${r.length?"None of these: ask the assistant":"Ask the assistant"}</button>`;
+ $("#hres").querySelectorAll("[data-d]").forEach(b=>b.onclick=()=>helpDoc(r[+b.dataset.d],q));$("#hq2").onclick=()=>{logHelp("search_failed",q,null);helpChat(q)}}
+function helpDoc(d,q){$("#help").innerHTML=hx(esc(d.q))+`<p style="white-space:pre-wrap">${esc(d.a)}</p><p class="mute">Did this help?</p><div class="row"><button class="btn sm" id="hy">Yes, thanks</button><button class="btn sm ghost" id="hn">No, ask the assistant</button><button class="btn sm ghost" id="hb">Back</button></div>`;bindHx();
+ $("#hy").onclick=()=>{vote(d,true);logHelp("faq_helped",q||d.q,d.id);$("#help").close();toast("Glad that helped")};$("#hn").onclick=()=>{vote(d,false);logHelp("faq_failed",q||d.q,d.id);helpChat(q||d.q)};$("#hb").onclick=helpMenu}
+const chatRefresh0=chatRefresh;chatRefresh=function(wait){chatRefresh0(wait);const last=chat[chat.length-1],cl=$("#cl");
+ if(!wait&&last&&last.role==="assistant"&&!last.fb&&cl){cl.insertAdjacentHTML("beforeend",`<div class="row"><span class="mute">Was this helpful?</span><button class="btn sm ghost" data-fb="1">Yes</button><button class="btn sm ghost" data-fb="0">No</button></div>`);cl.scrollTop=cl.scrollHeight;
+  cl.querySelectorAll("[data-fb]").forEach(b=>b.onclick=()=>{last.fb=1;const q=chat.slice().reverse().find(m=>m.role==="user");logHelp(b.dataset.fb==="1"?"ai_helped":"ai_failed",q?q.content:"",null);toast("Thanks, this helps us improve");chatRefresh0(false)})}};
+const helpTicket0=helpTicket;helpTicket=function(){logHelp("to_person",(chat.slice().reverse().find(m=>m.role==="user")||{}).content||"",null);helpTicket0()};
+function pestCard(){const L=PW.filter(x=>x.n>0).sort((a,b)=>b.n-a.n).slice(0,5);return `<div class="card" style="margin-bottom:14px"><h3>Pest watch</h3><p class="mute" style="margin:0 0 6px">Reported in the last 2 weeks</p>${L.map(x=>`<div class="note ${x.n>=3?"bad":""}"><b>${esc(x.item)}</b> on ${esc(x.crop||"crops")} · ${x.n} plot${x.n>1?"s":""} ${x.scope==="region"?"on other farms":"in your space"}</div>`).join("")}<p class="mute" style="margin:6px 0 0">Scout your plots and log what you find so this warning stays accurate.</p></div>`}
+const homeV2=homeV;homeV=function(){homeV2();const hb=$("#hbody");if(hb&&PW.length&&me&&me.role!=="market"&&roleKey()!=="agent")hb.insertAdjacentHTML("afterbegin",pestCard())};
+function kbDialog(it,after){const d=$("#udlg");d.innerHTML=`<div class="row" style="justify-content:space-between"><h3 style="margin:0">${it.id?"Edit FAQ answer":"New FAQ answer"}</h3><button class="btn sm ghost" id="kx">Close</button></div><form id="kf" style="display:grid;gap:10px;margin-top:10px"><div><label for="kq">Question (the way a farmer would ask it)</label><textarea id="kq" rows="2" required>${esc(it.q||"")}</textarea></div><div><label for="ka">Answer (plain words, no pesticide doses)</label><textarea id="ka" rows="5" required>${esc(it.a||"")}</textarea></div><button class="btn">Save</button></form>`;d.showModal();$("#kx").onclick=()=>d.close();
+ $("#kf").onsubmit=async e=>{e.preventDefault();const row={question:$("#kq").value.trim(),answer:$("#ka").value.trim(),source:it.src||"team",status:"approved"},r=it.id?await sb.from("kb_articles").update(row).eq("id",it.id):await sb.from("kb_articles").insert(row);if(r.error)return toast(r.error.message);d.close();toast("Saved. Everyone gets this answer now.");await learnLoad();if(after)after()}}
+const drawThread0=drawThread;drawThread=async function(){await drawThread0();const t=tickets.find(x=>x.id===thr);if(!t||!(me.platform||me.agent)||t.created_by===me.id)return;const hb=$("#hb");if(!hb)return;hb.insertAdjacentHTML("beforebegin",`<button class="btn sm ghost" id="skb">Save answer as FAQ</button>`);
+ $("#skb").onclick=async()=>{const r=await sb.from("ticket_messages").select("*").eq("ticket_id",thr).order("created_at"),ms=r.data||[],first=ms.find(m=>m.sender_role==="user"),last=[...ms].reverse().find(m=>m.sender_role==="support"||m.sender_role==="staff");kbDialog({q:(t.subject+(first?". "+first.body:"")).slice(0,300),a:last?last.body:"",src:"ticket"})}};
+async function pLearn(b){const [ev,kb,er,cl]=await Promise.all([sb.from("help_events").select("outcome,question,created_at").order("created_at",{ascending:false}).limit(500),sb.from("kb_articles").select("*").order("created_at",{ascending:false}),sb.from("app_errors").select("*").order("count",{ascending:false}).limit(15),sb.rpc("crop_learning")]);
+ if(ev.error)throw ev.error;const E=ev.data||[],good=E.filter(x=>/helped/.test(x.outcome)).length,bad=E.filter(x=>/failed|to_person/.test(x.outcome)).length,K=kb.data||[],grp={};
+ E.filter(x=>/failed|to_person/.test(x.outcome)&&x.question).forEach(x=>{const k=tok(x.question).sort().join(" ")||x.question.toLowerCase();(grp[k]=grp[k]||{q:x.question,n:0}).n++});const gl=Object.values(grp).sort((a,c)=>c.n-a.n).slice(0,10);
+ b.innerHTML=`<div class="kpis"><div class="card kpi"><b>${E.length}</b><span>recent help searches</span></div><div class="card kpi"><b>${good}</b><span>answers that helped</span></div><div class="card kpi"><b>${bad}</b><span>that did not help</span></div><div class="card kpi"><b>${K.length}</b><span>learned FAQ answers</span></div></div>
+ <div class="card" style="margin-bottom:16px"><h3>Questions people could not get answered</h3><p class="mute">Write an answer once and everyone gets it. The AI assistant reads these too.</p>${gl.map((g,i)=>`<div class="note">${esc(g.q)} <span class="mute">asked ${g.n} time${g.n>1?"s":""}</span> <button class="btn sm" data-wa="${i}" style="margin-left:6px">Write answer</button></div>`).join("")||`<p class="mute">Nothing yet. Questions show up here after people use Help.</p>`}<p><button class="btn sm ghost" id="kbn">Add an FAQ answer</button></p></div>
+ <div class="card" style="margin-bottom:16px"><h3>Learned FAQ answers</h3>${K.map((k,i)=>`<div class="note"><b>${esc(k.question)}</b><br><span class="mute">${esc(String(k.answer).slice(0,140))}</span><br><span class="mute">${k.helpful} helpful · ${k.unhelpful} not helpful</span> <button class="btn sm ghost" data-ke="${i}">Edit</button> <button class="btn sm red" data-kd="${k.id}">Delete</button></div>`).join("")||`<p class="mute">None yet.</p>`}</div>
+ <div class="card" style="margin-bottom:16px"><h3>What the app learned from real records</h3><p class="mute">Shown to farmers once at least 5 finished plots agree. No names are shared.</p><div class="tbl"><table><tr><th>Crop</th><th>Harvests</th><th>Days to first harvest</th><th>Germination</th><th>Yield kg per m²</th></tr>${(cl.data||[]).map(r=>`<tr><td>${esc(r.crop)}</td><td>${r.n}</td><td>${Math.round(r.p25)} to ${Math.round(r.p75)} (typical ${Math.round(r.med)})</td><td>${r.avg_germ!=null?Math.round(r.avg_germ)+"% ("+r.n_germ+" checks)":"–"}</td><td>${r.avg_yield_m2!=null?(+r.avg_yield_m2).toFixed(2):"–"}</td></tr>`).join("")||`<tr><td colspan="5" class="mute">Needs 3 or more finished plots of a crop.</td></tr>`}</table></div></div>
+ <div class="card"><h3>App errors (fix the top ones first)</h3>${(er.data||[]).map(x=>`<div class="note bad"><b>${x.count}×</b> ${esc(x.msg)} <span class="mute">${esc(x.ctx)} · v${esc(x.ver||"")} · last ${new Date(x.last_seen).toLocaleDateString()}</span></div>`).join("")||`<p class="mute">No errors reported.</p>`}</div>`;
+ const again=()=>platV("learn");b.querySelectorAll("[data-wa]").forEach(x=>x.onclick=()=>kbDialog({q:gl[+x.dataset.wa].q},again));$("#kbn").onclick=()=>kbDialog({},again);
+ b.querySelectorAll("[data-ke]").forEach(x=>x.onclick=()=>{const k=K[+x.dataset.ke];kbDialog({id:k.id,q:k.question,a:k.answer,src:k.source},again)});
+ b.querySelectorAll("[data-kd]").forEach(x=>x.onclick=async()=>{if(confirm("Delete this FAQ answer?")&&await rq(sb.from("kb_articles").delete().eq("id",x.dataset.kd),"Deleted")){await learnLoad();again()}})}
 </script>
 </body>
 </html>
