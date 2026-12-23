@@ -6,32 +6,163 @@
   "start_url": "./?source=pwa",
   "scope": "./",
   "display": "standalone",
-  "display_override": ["standalone", "minimal-ui"],
+  "display_override": [
+    "standalone",
+    "minimal-ui"
+  ],
   "orientation": "any",
   "background_color": "#0f2318",
   "theme_color": "#0f2318",
   "lang": "en",
   "dir": "ltr",
-  "categories": ["business", "productivity", "utilities"],
+  "categories": [
+    "business",
+    "productivity",
+    "utilities"
+  ],
   "prefer_related_applications": false,
-  "launch_handler": { "client_mode": "navigate-existing" },
+  "launch_handler": {
+    "client_mode": "navigate-existing"
+  },
   "icons": [
-    { "src": "icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
-    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
-    { "src": "icon-maskable-192.png", "sizes": "192x192", "type": "image/png", "purpose": "maskable" },
-    { "src": "icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" },
-    { "src": "icon-1024.png", "sizes": "1024x1024", "type": "image/png", "purpose": "any" }
+    {
+      "src": "icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icon-maskable-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "maskable"
+    },
+    {
+      "src": "icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    },
+    {
+      "src": "icon-1024.png",
+      "sizes": "1024x1024",
+      "type": "image/png",
+      "purpose": "any"
+    }
   ],
   "screenshots": [
-    { "src": "screenshots/login.png", "sizes": "720x1440", "type": "image/png", "form_factor": "narrow", "label": "Sign in" },
-    { "src": "screenshots/home.png", "sizes": "720x1440", "type": "image/png", "form_factor": "narrow", "label": "Home with weather and your plots" },
-    { "src": "screenshots/plot.png", "sizes": "720x1440", "type": "image/png", "form_factor": "narrow", "label": "Plot with growth view and advice" },
-    { "src": "screenshots/wide-home.png", "sizes": "1280x720", "type": "image/png", "form_factor": "wide", "label": "Home on a computer" }
+    {
+      "src": "screenshots/login.png",
+      "sizes": "720x1440",
+      "type": "image/png",
+      "form_factor": "narrow",
+      "label": "Sign in"
+    },
+    {
+      "src": "screenshots/home.png",
+      "sizes": "720x1440",
+      "type": "image/png",
+      "form_factor": "narrow",
+      "label": "Home with weather and your plots"
+    },
+    {
+      "src": "screenshots/plot.png",
+      "sizes": "720x1440",
+      "type": "image/png",
+      "form_factor": "narrow",
+      "label": "Plot with growth view and advice"
+    },
+    {
+      "src": "screenshots/wide-home.png",
+      "sizes": "1280x720",
+      "type": "image/png",
+      "form_factor": "wide",
+      "label": "Home on a computer"
+    }
   ],
   "shortcuts": [
-    { "name": "Scan a plot tag", "short_name": "Scan", "url": "./?v=scan", "icons": [{ "src": "icon-192.png", "sizes": "192x192" }] },
-    { "name": "Add a plot", "short_name": "Add plot", "url": "./?v=add", "icons": [{ "src": "icon-192.png", "sizes": "192x192" }] },
-    { "name": "My plots", "short_name": "Plots", "url": "./?v=plots", "icons": [{ "src": "icon-192.png", "sizes": "192x192" }] },
-    { "name": "Help and support", "short_name": "Help", "url": "./?v=help", "icons": [{ "src": "icon-192.png", "sizes": "192x192" }] }
+    {
+      "name": "Scan a plot tag",
+      "short_name": "Scan",
+      "url": "./?v=scan",
+      "icons": [
+        {
+          "src": "icon-192.png",
+          "sizes": "192x192"
+        }
+      ]
+    },
+    {
+      "name": "Add a plot",
+      "short_name": "Add plot",
+      "url": "./?v=add",
+      "icons": [
+        {
+          "src": "icon-192.png",
+          "sizes": "192x192"
+        }
+      ]
+    },
+    {
+      "name": "My plots",
+      "short_name": "Plots",
+      "url": "./?v=plots",
+      "icons": [
+        {
+          "src": "icon-192.png",
+          "sizes": "192x192"
+        }
+      ]
+    },
+    {
+      "name": "Help and support",
+      "short_name": "Help",
+      "url": "./?v=help",
+      "icons": [
+        {
+          "src": "icon-192.png",
+          "sizes": "192x192"
+        }
+      ]
+    }
+  ],
+  "related_applications": [],
+  "protocol_handlers": [
+    {
+      "protocol": "web+plottag",
+      "url": "./?proto=%s"
+    }
+  ],
+  "share_target": {
+    "action": "./",
+    "method": "GET",
+    "params": {
+      "title": "share_title",
+      "text": "share_text",
+      "url": "share_url"
+    }
+  },
+  "edge_side_panel": {
+    "preferred_width": 420
+  },
+  "note_taking": {
+    "new_note_url": "./?v=note"
+  },
+  "scope_extensions": [],
+  "file_handlers": [
+    {
+      "action": "./?v=import",
+      "accept": {
+        "text/csv": [
+          ".csv"
+        ]
+      }
+    }
   ]
 }

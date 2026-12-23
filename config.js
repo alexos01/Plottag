@@ -7,6 +7,10 @@ window.PLOTTAG_CONFIG = {
   GOOGLE_LOGIN: false,                          // set true only after you enable Google in Supabase (see docs/SETUP.md)
   PUBLIC_URL: "",                               // optional, e.g. "https://yourname.github.io/Plottag/"
 
+  // Bot check on sign-up. "turnstile" (Cloudflare) or "hcaptcha". Site key is public; the SECRET key goes in Supabase, never here.
+  CAPTCHA_PROVIDER: "",                         // "turnstile" or "hcaptcha". Empty = no captcha shown
+  CAPTCHA_SITE_KEY: "",                         // public site key from Cloudflare / hCaptcha
+
   // App enquiries shown on the sign-in page, in Settings > About and in the footer.
   CONTACT_NAME: "PlotTag",
   CONTACT_EMAIL: "dlaminilwandile2005@gmail.com",       // public contact address. Change it if you prefer another one

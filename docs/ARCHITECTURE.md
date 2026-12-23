@@ -88,3 +88,23 @@ This is not a neural network trained on farmers’ data. It is four practical fe
 3. **Safe-harvest days.** `product_learning()` returns the cautious 75th percentile of the days farmers recorded for each product, and the form suggests it (with a reminder to read the label).
 4. **Early warning and fixing.** `pest_watch()` shows pests reported in your space and, when 3 or more farms agree, across other farms. Browser errors go to `app_errors` (shown to the super admin with counts) so the most common ones get fixed first.
 Only counts and medians with at least 3 records are shared between spaces. The AI model itself is not fine-tuned; improving the model would need a separate, consented dataset.
+
+## v10/v11 architecture notes
+
+**Space kinds.** `organizations.kind` is `farm` or `extension`. A farm space can point at one extension space (`ext_org_id`). Extension spaces have no plots or market; they get Questions, Learn, Community and Space FAQ. `roleKey()` returns `ext` for members of an extension space.
+
+**Support workers' space.** People in `support_agents` (no organisation) get their own navigation: Home, Desk (ticket list), Space (workload, requesters with block/unblock, blocked list, personal quick replies, shared FAQ) and Notices. Super admin sees the same Space tab. Ticket routes are `org`, `ext` and `platform`; only `platform` tickets reach support agents. Internal notes are `ticket_messages` with `sender_role = 'note'`.
+
+**Blocks.** `blocks(user_id, scope, reason)` with scopes `support`, `extension`, `community`. Enforced by RLS (`is_blocked`) so a blocked person's insert is rejected by the database, not just hidden in the UI. Managed through `set_block` and `blocked_list`.
+
+**Features per space.** `organizations.features` (jsonb) switches tools off. `featView(view)` gates navigation and `applyFeatures()` adds body classes (`nf-qr`, `nf-growth`, `nf-ai`) that hide the matching buttons.
+
+**FAQ and learning loop.** `kb_articles.org_id` null = shared by everyone; otherwise it belongs to a space (and is readable by an extension space linked to it). On the device `kbSearch` ranks questions with TF-IDF and helpful/not-helpful votes. Unanswered questions go to the support team, whose answers become new FAQ entries.
+
+**Community.** `posts`, `comments`, `post_likes`, with per-user rate limits and notifications in SQL. Staff of the space (or of the linked extension space) can pin, hide, delete and block posters.
+
+**Library.** `library_items` hold YouTube/Vimeo links, uploaded videos/pictures/PDFs (`media` bucket, 50 MB) and articles. Public items are visible to everyone; others to the publisher's linked spaces.
+
+**Consent and captcha.** Sign-up stores `terms_version` and `terms_accepted_at` in user metadata; after login `tosCheck()` asks anyone on an older version to accept again (`accept_terms` RPC). Captcha (Turnstile or hCaptcha) is verified by Supabase Auth, so it cannot be bypassed from the browser.
+
+**CSV import.** `importCsv()` reads the same columns the CSV export writes. It is reachable from the installed app's file handler (`launchQueue`), `?v=import`, and skips duplicates and plot codes that do not exist.

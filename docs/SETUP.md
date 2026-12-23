@@ -105,3 +105,14 @@ Platform admin also lets you edit plans and add **help lines** (extension number
 | Push does nothing | Missing `VAPID_PUBLIC_KEY` in config.js, `notify` JWT still on, or cron header wrong. On iPhone the site must be added to the Home Screen first |
 | Assistant says it is not set up | `OLLAMA_API_KEY` secret missing or the function is not named `assistant` |
 | Email confirmation link shows a GitHub 404 | Supabase Site URL or Redirect URLs are wrong. See step 3 |
+
+---
+## v10 additions (spaces, community, captcha, consent)
+
+1. **Run `supabase/sql/09_spaces_community.sql`** in the Supabase SQL editor (after 01-08). It adds: plot photo upload fix (storage policies, `plot-photos` and `media` buckets, `set_plot_photo`), terms consent, extension spaces, per-space features and FAQ, blocks, internal notes, community posts/comments/likes, learning library.
+2. **Captcha**: create a free Cloudflare Turnstile (or hCaptcha) site. Put the *site key* and provider in `config.js` (`CAPTCHA_PROVIDER`, `CAPTCHA_SITE_KEY`). Put the *secret key* in Supabase > Authentication > Attack Protection > Enable captcha. Both must be set, otherwise sign-ups are rejected.
+3. **Retention**: schedule `select purge_old_data();` weekly (Supabase > Database > Cron).
+4. **Extension spaces**: sign in as super admin > Spaces > create extension space, then link farm spaces to it. Farm crop questions then route to that extension space.
+5. **Features per space**: Settings > Features (admin) hides tools a space does not need (market, QR, growth animation, AI, pest watch).
+6. **Privacy/Terms**: `privacy.html` and `terms.html` are written for this app but must be reviewed by a lawyer; set your company name and address. Bump `TERMS_VERSION` in `index.html` if you change them, so users are asked to accept again.
+7. **Photo upload check**: after SQL 09, open a plot > Photo and upload from gallery. If it fails, the error toast now names the cause (usually a missing bucket or policy).

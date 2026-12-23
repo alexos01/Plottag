@@ -1,5 +1,5 @@
 // PlotTag service worker: offline app shell, push notifications. Bump VERSION when you release.
-const VERSION = "plottag-v3";
+const VERSION = "plottag-v4";
 const CORE = ["./", "index.html", "config.js", "manifest.json", "offline.html", "icon-192.png", "icon-512.png", "lib/supabase.js", "lib/jszip.min.js", "lib/qrcode.js", "img/watering-1.jpg", "img/scene-bg.jpg", "img/soil.jpg"];
 const CDN = ["fonts.googleapis.com", "fonts.gstatic.com"];
 self.addEventListener("install", (e) => { e.waitUntil(caches.open(VERSION).then((c) => c.addAll(CORE).catch(() => {})).then(() => self.skipWaiting())); });
@@ -26,4 +26,18 @@ self.addEventListener("notificationclick", (e) => {
     for (const c of cs) { if ("focus" in c) { c.navigate(url); return c.focus(); } }
     return clients.openWindow(url);
   }));
+});
+
+// Background Sync: when the phone gets signal back, ask the open app to upload saved records.
+// If the app is closed, show a notification so one tap opens it and uploads them.
+self.addEventListener("sync", (e) => {
+  if (e.tag !== "plottag-sync") return;
+  e.waitUntil(clients.matchAll({ type: "window", includeUncontrolled: true }).then((cs) => {
+    if (cs.length) { cs.forEach((c) => c.postMessage({ type: "sync" })); return; }
+    return self.registration.showNotification("PlotTag", { body: "You are back online. Tap to upload your saved records.", icon: "icon-192.png", data: { url: "./" } }).catch(() => {});
+  }));
+});
+// Periodic Background Sync: refresh the app files now and then so it opens fast and up to date.
+self.addEventListener("periodicsync", (e) => {
+  if (e.tag === "plottag-refresh") e.waitUntil(caches.open(VERSION).then((c) => c.addAll(["index.html", "config.js", "manifest.json"])).catch(() => {}));
 });

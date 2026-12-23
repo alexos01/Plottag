@@ -1,0 +1,15 @@
+# Tests
+
+Browser tests run the real `index.html` in headless Chromium against a fake Supabase (`fake.js`). No keys or network needed.
+
+    pip install playwright && playwright install chromium
+    python3 tests/t2.py     # community, learn, FAQ, plot photo, CSV import, extension and support spaces
+    python3 tests/t3.py     # sign-up consent, captcha, terms and permission dialogs, upload failure, super admin
+
+Database tests run the real SQL files 01 to 09 on a throwaway PostgreSQL 16 and check row-level security:
+
+    createdb pt && psql pt -f tests/sql/supabase_stub.sql
+    for f in supabase/sql/0*.sql; do psql pt -q -f $f; done
+    psql pt -f tests/sql/rls_tests.sql      # lines starting "expect ERROR" must show an error
+
+These do not replace a test on your real Supabase project (email delivery, captcha, Edge Functions and Ollama are not covered).

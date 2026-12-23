@@ -32,3 +32,6 @@ PWABuilder wraps the website (a PWA) as store-ready apps. The site already has `
 - [ ] Contact details in `config.js` are correct.
 - [ ] Real logo replaces the placeholder icons; screenshots are from the live app.
 - [ ] Tested on a low-end Android phone and an iPhone.
+
+## v10 manifest items
+Added: protocol_handlers, share_target, note_taking, edge_side_panel, related_applications, file_handlers, scope_extensions, plus background/periodic sync in sw.js. Intentionally skipped: widgets and iarc_rating_id (need a widget template and an IARC rating from the store questionnaire; add after publishing).

@@ -26,3 +26,6 @@
 | Privacy policy and terms | Not in the app yet | Write them, host a page, link it in the footer and on sign-up (see TASKS 5.3) |
 | Photos | `img/` folder. Used for the sign-in, splash, home and listing pictures (`PHOTOS` list in index.html and the CSS for the splash and sign-in) | Your own photos. Get permission from every person who can be recognised in them |
 | Screenshots | README (add a `docs/img/` folder) | After testing |
+
+- `CAPTCHA_PROVIDER`, `CAPTCHA_SITE_KEY` in config.js (secret key goes in Supabase, not the repo).
+- Company name/address in privacy.html and terms.html.

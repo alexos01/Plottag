@@ -64,3 +64,8 @@ Full step-by-step: **docs/SETUP.md**. How it fits together and where to change t
 ## Status
 
 Prototype. Built and syntax-checked, with the growth animation and sign-in screen checked in a headless browser. The backend pieces (Supabase policies, Edge Functions, push, cron, payments) have **not yet been tested end to end** on a live project. Testing them is the first job in `docs/TASKS.md`.
+
+## v10
+Adds extension spaces, per-space FAQ and feature switches, community tab, learning library, support blocking and notes, sign-up consent and captcha, permission prompts, and the plot photo upload fix. Run `supabase/sql/09_spaces_community.sql` and see docs/SETUP.md "v10 additions".
+
+Tests: see tests/README.md (browser tests with a fake Supabase, and real PostgreSQL row-level-security tests).

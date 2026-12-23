@@ -83,3 +83,9 @@ The tables in `index.html` (`KB`, `GERM`) are general numbers. Local knowledge m
 | Field work, interviews, local content, testing, translation, guides | Backend setup, secrets, payments, publishing, final decisions |
 | Check advice with officers and lecturers | Enter verified phone numbers and plan prices |
 | Report bugs and ideas as Issues | Fix or schedule them |
+
+## v10 tasks for the collaborator
+- Write 20+ Q&As per space type (farm, extension) in Space FAQ, in English and siSwati.
+- Add 5-10 learning videos (YouTube links) to the Learn tab as an extension officer.
+- Have privacy.html / terms.html reviewed by a lawyer or the university legal office.
+- Test photo upload, captcha sign-up, blocking a user and community posting on a real phone.
