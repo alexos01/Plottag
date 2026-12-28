@@ -66,6 +66,11 @@ def native(n,pg,sc):
     ok("native: reminders set for future jobs only",L and "First pick · Tomato block" in L[-1] and not any("Water top beds" in x for x in L[-1]),str(L))
     ok("native: location uses the phone plugin",js(pg,"new Promise(r=>navigator.geolocation.getCurrentPosition(g=>r(g.coords.latitude)))")==-26.5)
     ok("native: browser-only buttons hidden",js(pg,"getComputedStyle(document.querySelector('#pdf')).display")=="none")
+    ok("native: robot check comes from the live site",js(pg,"nativeCaptcha(()=>{}),document.querySelector('#captcha iframe').src").startswith("https://live.example/app/captcha.html"))
+    ok("native: robot check ignores messages from elsewhere",js(pg,"(()=>{let got=null;nativeCaptcha(t=>got=t);dispatchEvent(new MessageEvent('message',{origin:'https://evil.example',data:{type:'plottag-captcha',token:'x'}}));return got})()") is None)
+    pg.clock.set_fixed_time(datetime.datetime.combine(datetime.date.today(),datetime.time(0,30)))
+    ok("dates: just after midnight it is already the new day",js(pg,"today()")==day(0),js(pg,"today()"))
+    ok("dates: planted just after midnight is day 0",js(pg,"(()=>{recs=[{plot_id:'p1',type:'planting',status:'done',rec_date:today()}];return growState(P('p1')).day})()")==0)
 errs=[];errs+=run({"web":seed(S("farmer"))},web,390,844)
 import lib
 lib.FAKE=NAT+lib.FAKE;lib.CFG=lib.CFG.replace("CONTACT_EMAIL","PUBLIC_URL:'https://live.example/app/',CONTACT_EMAIL")

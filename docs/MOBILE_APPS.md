@@ -39,6 +39,7 @@ Apple only allows iPhone apps to be built on a Mac with Xcode.
 | QR scanning | Built-in reader, works on iPhone and Android |
 | Exports and QR codes | Open the phone's share sheet |
 | Printing | Website only |
+| Robot check on sign-in | Comes from `captcha.html` on the live site, so the live site must be up to date. No extra hostname is needed in Cloudflare |
 | Email confirmation and password reset | The link opens the website. The person then returns to the app and signs in |
 | Scanning a tag with the phone's own camera | Opens the website, not the app |
 

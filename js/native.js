@@ -50,3 +50,8 @@ function goBack(){const d=[...document.querySelectorAll("dialog[open]")].pop();
  if($("#v-home").classList.contains("hide")){view("home");return true}return false}
 if(NATIVE){NP.App.addListener("backButton",()=>{if(!goBack())NP.App.exitApp()});
  NP.App.addListener("resume",()=>{if(me){net=navigator.onLine;status();if(net)syncNow()}})}
+
+/* Robot check in the apps: captcha.html on the live site, in a frame. The apps' own address is not one the key accepts. */
+let capSet=null;
+function nativeCaptcha(set){if(!capSet)addEventListener("message",e=>{const f=$("#captcha iframe");if(f&&e.source===f.contentWindow&&e.origin===new URL(SITE).origin&&e.data&&e.data.type==="plottag-captcha")capSet(String(e.data.token||""))});
+ capSet=set;$("#captcha").innerHTML=`<iframe src="${esc(SITE)}captcha.html?${document.documentElement.dataset.mode}" title="Robot check" style="width:100%;height:72px;border:0"></iframe>`}

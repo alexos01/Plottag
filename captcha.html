@@ -1,0 +1,13 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>PlotTag check</title><style>body{margin:0;background:transparent}</style></head>
+<body><div id="box"></div>
+<script src="config.js"></script>
+<script>
+// The Android and iPhone apps show this page in a frame, so the robot check runs on the live site's address.
+// The result is only ever sent to the apps (these two addresses), never to another website.
+var APPS=["https://localhost","capacitor://localhost"],C=window.PLOTTAG_CONFIG||{},h=C.CAPTCHA_PROVIDER==="hcaptcha",dark=/dark/.test(location.search);
+function send(t){APPS.forEach(function(a){try{parent.postMessage({type:"plottag-captcha",token:t},a)}catch(e){}})}
+if(parent!==window&&C.CAPTCHA_PROVIDER&&C.CAPTCHA_SITE_KEY){var s=document.createElement("script");
+ s.src=h?"https://js.hcaptcha.com/1/api.js?render=explicit":"https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit";
+ s.onload=function(){var o={sitekey:C.CAPTCHA_SITE_KEY,theme:dark?"dark":"light",callback:send,"expired-callback":function(){send("")}};h?hcaptcha.render("box",o):turnstile.render("#box",o)};document.head.appendChild(s)}
+</script></body></html>

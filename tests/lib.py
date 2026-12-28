@@ -55,7 +55,7 @@ def run(scenarios,fn,w=1280,h=900):
             c.route(lambda u:u.startswith("http") and "x.supabase.co" in u,lambda r:r.fulfill(status=200,body="",content_type="image/png"))
             pg=c.new_page();pg.on("pageerror",lambda e,n=name:errs.append(n+": "+str(e)))
             pg.on("console",lambda m,n=name:errs.append(n+" console: "+m.text) if m.type=="error" and "supabase" not in m.text and "Failed to load resource" not in m.text else None)
-            pg.set_default_timeout(8000);pg.goto(base+"/index.html");pg.wait_for_timeout(3600)
+            pg.set_default_timeout(8000);pg.goto(base+"/index.html",wait_until="domcontentloaded");pg.wait_for_timeout(3600)
             fn(name,pg,sc)
             c.close()
         b.close()

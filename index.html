@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>PlotTag – Field records and crop guidance for farmers</title>
-<link rel="manifest" href="manifest.json"><meta name="theme-color" content="#ffffff"><meta name="description" content="PlotTag: field records, crop guidance, market and extension help for farmers."><link rel="apple-touch-icon" href="apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="PlotTag"><meta name="apple-mobile-web-app-status-bar-style" content="default">
+<link rel="manifest" href="manifest.json"><meta name="theme-color" content="#ffffff"><meta name="description" content="PlotTag: field records, crop guidance, market and extension help for farmers."><link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="PlotTag"><meta name="apple-mobile-web-app-status-bar-style" content="default">
 <link rel="preload" href="fonts/dm-sans.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="css/app.css">
 <script>/* set the theme before anything is drawn, so there is no white flash */
@@ -112,7 +112,7 @@ const PUBLIC_URL=CFG.PUBLIC_URL||"",SITE=PUBLIC_URL||location.origin+location.pa
 const VAPID_PUBLIC_KEY=CFG.VAPID_PUBLIC_KEY||"BN-xuJO1Y9FSxMkPscYbwtMJJ_zyp8wKWFvBosPHPB2DLya8pvzx_kfHH3nxhNXc2_RTRlafcfP1tp0nGSFD3Uk";
 const $=s=>document.querySelector(s);
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-const today=()=>new Date().toISOString().slice(0,10);
+const today=()=>{const d=new Date();return new Date(d-d.getTimezoneOffset()*6e4).toISOString().slice(0,10)}; // the date where the farmer is, not in UTC
 const addDays=(d,n)=>new Date(new Date(d).getTime()+n*864e5).toISOString().slice(0,10);
 const ls=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}},lg=k=>{try{return JSON.parse(localStorage.getItem(k))}catch(e){return null}};
 const ready=!SUPABASE_URL.includes("PASTE")&&window.supabase;
@@ -287,7 +287,7 @@ async function savePlot(e){e.preventDefault();if(!net)return toast("Go online to
 function advise(p,w){const k=KB[p.crop],a=[],add=(l,t)=>a.push([l,t]);
  if(!k){add("","No built-in guide for "+esc(p.crop)+" yet. Use the extension contacts and the reference links below.");return a}
  const pl=recs.filter(r=>r.plot_id===p.id&&r.type==="planting").sort((x,y)=>y.rec_date.localeCompare(x.rec_date))[0];
- if(pl){const d=Math.round((Date.now()-new Date(pl.rec_date))/864e5);
+ if(pl){const d=Math.round((new Date(today())-new Date(pl.rec_date))/864e5);
   if(pl.status==="planned"||d<0)add("","Planting planned for "+pl.rec_date+".");
   else{const f=d/k.d[1],st=f<.2?"seedling stage":f<.55?"vegetative growth":f<.8?"flowering or bulking":"ripening";add("ok",`Day ${d} after planting: ${st}. Expect harvest between ${hvR(p.crop,pl.rec_date,"and")}.`)}}
  else add("","No planting recorded yet. Log one to get a harvest estimate.");
@@ -638,7 +638,7 @@ function growScene(cv){const x=cv.getContext("2d"),W=cv.width,H=cv.height,GY=Mat
 let gs=null,wxNow=null,tlTimer=0;
 function growState(p){const k=KB[p.crop],R=recs.filter(r=>r.plot_id===p.id),pl=R.filter(r=>r.type==="planting"&&r.status==="done").sort((a,b)=>b.rec_date.localeCompare(a.rec_date))[0];
  if(!pl)return{mode:"none",text:"Log a planting (status Done) to start the growth view."};if(!k)return{mode:"none",text:"No growth guide for this crop yet."};
- const day=Math.floor((Date.now()-new Date(pl.rec_date))/864e5),g=GERM[p.crop]||[5,10];if(day<0)return{mode:"none",text:"Your planting date is in the future."};
+ const day=Math.floor((new Date(today())-new Date(pl.rec_date))/864e5),g=GERM[p.crop]||[5,10];if(day<0)return{mode:"none",text:"Your planting date is in the future."};
  const ge=R.filter(r=>r.type==="germination"&&r.status==="done"&&r.rec_date>=pl.rec_date).sort((a,b)=>b.rec_date.localeCompare(a.rec_date))[0];
  if(ge&&+ge.qty<=0)return{mode:"failed",day,text:`Day ${day}: no seedlings came up. Re-sow, and check seed age, planting depth and moisture.`};
  if(ge){const f=Math.min(1,Math.max(.04,(day-g[0])/(k.d[1]-g[0])));return{mode:"grow",day,f,text:`Day ${day}: ${stageName(f).toLowerCase()}. ${ge.qty}% of seeds germinated. Harvest expected ${hvR(p.crop,pl.rec_date)}.`}}
@@ -957,9 +957,9 @@ async function pLearn(b){const [ev,kb,er,cl]=await Promise.all([sb.from("help_ev
 const TERMS_VERSION="1.0";
 const CAPTCHA={provider:CFG.CAPTCHA_PROVIDER||"",key:CFG.CAPTCHA_SITE_KEY||""};
 let capTok="",capWid=null;const needCap=()=>!!(CAPTCHA.provider&&CAPTCHA.key);
-function capInit(){if(!needCap())return;$("#captcha").classList.remove("hide");const h=CAPTCHA.provider==="hcaptcha",sc=document.createElement("script");sc.src=h?"https://js.hcaptcha.com/1/api.js?render=explicit":"https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit";sc.async=true;
+function capInit(){if(!needCap())return;$("#captcha").classList.remove("hide");if(NATIVE)return nativeCaptcha(t=>capTok=t);const h=CAPTCHA.provider==="hcaptcha",sc=document.createElement("script");sc.src=h?"https://js.hcaptcha.com/1/api.js?render=explicit":"https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit";sc.async=true;
  sc.onload=()=>{try{const o={sitekey:CAPTCHA.key,callback:t=>capTok=t,"expired-callback":()=>capTok=""};capWid=h?hcaptcha.render("captcha",o):turnstile.render("#captcha",o)}catch(e){}};document.head.appendChild(sc)}
-function capReset(){capTok="";try{CAPTCHA.provider==="hcaptcha"?hcaptcha.reset(capWid):turnstile.reset(capWid)}catch(e){}}
+function capReset(){capTok="";if(NATIVE){if(needCap())nativeCaptcha(t=>capTok=t);return}try{CAPTCHA.provider==="hcaptcha"?hcaptcha.reset(capWid):turnstile.reset(capWid)}catch(e){}}
 capInit();
 
 /* ---- space features ---- */
