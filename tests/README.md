@@ -5,6 +5,9 @@ Browser tests run the real `index.html` in headless Chromium against a fake Supa
     pip install playwright && playwright install chromium
     python3 tests/t2.py     # community, learn, FAQ, plot photo, CSV import, extension and support spaces
     python3 tests/t3.py     # sign-up consent, captcha, terms and permission dialogs, upload failure, super admin
+    python3 tests/t4.py     # themes, jobs, crops, timeline, calculator, QR reading, phone layout, native app bridge
+
+If Playwright has no browser of its own, the tests use the Edge or Chrome on your computer.
 
 Database tests run the real SQL files 01 to 09 on a throwaway PostgreSQL 16 and check row-level security:
 

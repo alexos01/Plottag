@@ -5,7 +5,7 @@ window.PLOTTAG_CONFIG = {
   SUPABASE_ANON_KEY: "sb_publishable_03SG2y0ehS0lP2sHO2Y9lQ_wW25eEYm",   // Supabase > Project Settings > API > anon public key
   VAPID_PUBLIC_KEY: "BN-xuJO1Y9FSxMkPscYbwtMJJ_zyp8wKWFvBosPHPB2DLya8pvzx_kfHH3nxhNXc2_RTRlafcfP1tp0nGSFD3Uk",   // from tools/vapid_keys.html (public half only)
   GOOGLE_LOGIN: false,                          // set true only after you enable Google in Supabase (see docs/SETUP.md)
-  PUBLIC_URL: "",                               // optional, e.g. "https://yourname.github.io/Plottag/"
+  PUBLIC_URL: "https://alexos01.github.io/Plottag/",   // live address. QR tags and email links use it, and the phone apps need it
 
   // Bot check on sign-up. "turnstile" (Cloudflare) or "hcaptcha". Site key is public; the SECRET key goes in Supabase, never here.
   CAPTCHA_PROVIDER: "turnstile",                         // "turnstile" or "hcaptcha". Empty = no captcha shown

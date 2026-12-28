@@ -3,7 +3,7 @@
 Field records and crop guidance for smallholder vegetable farmers, starting in Luyengo, Eswatini.
 Scan a QR tag on a field stake, see the plot, log what you did and what you plan to do, and get weather alerts, crop guidance and extension contacts.
 
-This is the **web app** (hosted free on GitHub Pages, installable on a phone). The Android app comes later and will reuse the same Supabase backend.
+This is the **web app** (hosted free on GitHub Pages, installable on a phone). The same code builds the Android and iPhone apps in `mobile/`: see **docs/MOBILE_APPS.md**.
 
 ## What it does
 
@@ -15,7 +15,9 @@ This is the **web app** (hosted free on GitHub Pages, installable on a phone). T
 | Guidance | Soil, drainage, rotation, frost, heat, rain and disease-weather advice per crop. Real pest and crop photos from Wikipedia |
 | People | Five roles: super admin, farm admin (owner), farmer, extension officer, market buyer. Plus visitor mode (read-only via QR) |
 | Market | Farm admins list produce; approved buyers browse it, see its records, and send requests or open demands. Admins see demand against supply |
-| Look | Animated logo splash, photo-led sign-in, role-based home screen and bottom bar, five colour themes, light/dark, large text |
+| Look | White theme and black theme (or same as phone), five highlight colours, large text, role-based home screen and bottom bar |
+| Jobs | To do list by date, tick to finish, checks that are due on each plot, reminders in the phone apps |
+| Crop library | Crop pages with a sowing-to-harvest timeline, pests and diseases with photos, log a sighting on a plot, fertiliser and spray-mix calculator |
 | Help | Search and written FAQ, then a free Ollama-powered AI assistant (daily limit), then a real person with tickets and escalation |
 | Learning | Answers your team writes become FAQ entries the app and the AI reuse. Average days to harvest, germination, yield and safe-harvest days are learned from real records. Pest watch warns about pests other farms report. App errors are collected for fixing |
 | App stores | `manifest.json`, icons, screenshots and a service worker are ready for PWABuilder (Android and iOS). See `docs/PWABUILDER.md` |
@@ -27,7 +29,11 @@ This is the **web app** (hosted free on GitHub Pages, installable on a phone). T
 ## Repo layout
 
 ```
-index.html                  The whole web app (HTML, CSS, JavaScript). Sections are marked with /* ---- name ---- */
+index.html                  Page markup and most of the app code. Sections are marked with /* ---- name ---- */
+css/app.css                 The design: colours for both themes are at the top
+js/features.js              Jobs, crop library, timeline, calculator
+js/native.js                Everything that differs inside the Android and iPhone apps
+mobile/                     Android Studio and Xcode projects (docs/MOBILE_APPS.md)
 config.js                   YOUR settings: Supabase URL and key, push key, public URL
 sw.js                       Service worker (push, offline loading)
 manifest.json                Makes it installable on a phone and ready for PWABuilder
@@ -67,5 +73,8 @@ Prototype. Built and syntax-checked, with the growth animation and sign-in scree
 
 ## v10
 Adds extension spaces, per-space FAQ and feature switches, community tab, learning library, support blocking and notes, sign-up consent and captcha, permission prompts, and the plot photo upload fix. Run `supabase/sql/09_spaces_community.sql` and see docs/SETUP.md "v10 additions".
+
+## v12
+New design, To do list, crop library, timeline, calculator, QR scanning on every phone, and Android and iOS projects. No database changes.
 
 Tests: see tests/README.md (browser tests with a fake Supabase, and real PostgreSQL row-level-security tests).

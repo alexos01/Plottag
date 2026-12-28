@@ -1,14 +1,13 @@
 // PlotTag service worker: offline app shell, push notifications. Bump VERSION when you release.
-const VERSION = "plottag-v4";
-const CORE = ["./", "index.html", "config.js", "manifest.json", "offline.html", "icon-192.png", "icon-512.png", "lib/supabase.js", "lib/jszip.min.js", "lib/qrcode.js", "img/watering-1.jpg", "img/scene-bg.jpg", "img/soil.jpg"];
-const CDN = ["fonts.googleapis.com", "fonts.gstatic.com"];
+const VERSION = "plottag-v5";
+const CORE = ["./", "index.html", "config.js", "manifest.json", "offline.html", "icon-192.png", "icon-512.png", "lib/supabase.js", "lib/jszip.min.js", "lib/qrcode.js", "lib/jsqr.js", "css/app.css", "fonts/dm-sans.woff2", "js/native.js", "js/features.js", "img/watering-1.jpg", "img/scene-bg.jpg", "img/soil.jpg"];
 self.addEventListener("install", (e) => { e.waitUntil(caches.open(VERSION).then((c) => c.addAll(CORE).catch(() => {})).then(() => self.skipWaiting())); });
 self.addEventListener("activate", (e) => { e.waitUntil(caches.keys().then((ks) => Promise.all(ks.filter((k) => k !== VERSION).map((k) => caches.delete(k)))).then(() => clients.claim())); });
 self.addEventListener("fetch", (e) => {
   const r = e.request;
   if (r.method !== "GET") return;
   const u = new URL(r.url);
-  if (u.origin !== location.origin && !CDN.includes(u.hostname)) return; // never cache API calls
+  if (u.origin !== location.origin) return; // never cache API calls
   e.respondWith(
     fetch(r).then((res) => { if (res.ok) { const c = res.clone(); caches.open(VERSION).then((x) => x.put(r, c)).catch(() => {}); } return res; })
       .catch(() => caches.match(r).then((m) => m || (r.mode === "navigate" ? caches.match("index.html").then((i) => i || caches.match("offline.html")) : undefined)))
@@ -39,5 +38,5 @@ self.addEventListener("sync", (e) => {
 });
 // Periodic Background Sync: refresh the app files now and then so it opens fast and up to date.
 self.addEventListener("periodicsync", (e) => {
-  if (e.tag === "plottag-refresh") e.waitUntil(caches.open(VERSION).then((c) => c.addAll(["index.html", "config.js", "manifest.json"])).catch(() => {}));
+  if (e.tag === "plottag-refresh") e.waitUntil(caches.open(VERSION).then((c) => c.addAll(["index.html", "config.js", "manifest.json", "css/app.css", "js/native.js", "js/features.js"])).catch(() => {}));
 });

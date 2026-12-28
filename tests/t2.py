@@ -44,7 +44,7 @@ def farmer(n,pg,sc):
     pg.set_input_files("#pphf",os.path.join(HERE,"t.png"));pg.wait_for_timeout(2000)
     ok("plot photo: uploaded to plot-photos",js(pg,"(__UP||[]).some(u=>u[0]==='plot-photos')"))
     ok("plot photo: set_plot_photo called, url stored",js(pg,"(__DB.plots[0].photo_url||'').includes('plot-photos')"),js(pg,"JSON.stringify(__RPC.filter(r=>r[0]==='set_plot_photo'))"))
-    pg.screenshot(path="/tmp/farmer_plot.png")
+    pg.screenshot(path=os.path.join(SHOTS,"farmer_plot.png"))
 def admin(n,pg,sc):
     setup(pg)
     go(pg,"community")
@@ -69,7 +69,7 @@ def admin(n,pg,sc):
     ok("settings: features card",("eatures" in t),t[:100])
     ok("settings: permissions card","ermission" in t)
     ok("settings: extension space picker",js(pg,"!!document.querySelector('#exs')"))
-    pg.screenshot(path="/tmp/admin_settings.png",full_page=True)
+    pg.screenshot(path=os.path.join(SHOTS,"admin_settings.png"),full_page=True)
     # features toggle gating
     ok("market feature off in nav",js(pg,"![...document.querySelectorAll('#bnav button')].some(b=>b.dataset.v==='market')"))
     ok("admin nav has Team",js(pg,"[...document.querySelectorAll('#bnav button')].some(b=>b.dataset.v==='team')"))
@@ -94,7 +94,7 @@ def ext(n,pg,sc):
     ok("ext inbox shows crop question",js(pg,"document.querySelector('#v-inbox').innerText.includes('Tomato leaves')"),js(pg,"document.querySelector('#v-inbox').innerText.slice(0,200)"))
     go(pg,"faq")
     ok("ext FAQ page",js(pg,"document.querySelector('#v-faq').innerText.includes('Space FAQ')"))
-    go(pg,"home");pg.screenshot(path="/tmp/ext_home.png",full_page=True)
+    go(pg,"home");pg.screenshot(path=os.path.join(SHOTS,"ext_home.png"),full_page=True)
 def agent(n,pg,sc):
     setup(pg)
     go(pg,"support")
@@ -115,7 +115,7 @@ def agent(n,pg,sc):
     ok("support space: global FAQ added",any(k["question"].startswith("How to reset") and not k.get("org_id") for k in js(pg,"__DB.kb_articles")))
     go(pg,"inbox")
     ok("support desk opens",js(pg,"document.querySelector('#v-inbox').innerText.includes('Support desk')"))
-    pg.screenshot(path="/tmp/agent_space.png",full_page=True)
+    pg.screenshot(path=os.path.join(SHOTS,"agent_space.png"),full_page=True)
 
 errs=[]
 errs+=run({"farmer":S("farmer",features=None)},farmer)

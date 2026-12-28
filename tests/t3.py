@@ -28,7 +28,7 @@ def tos(n,pg,sc):
     pg.evaluate("me.terms_version=null;tosCheck()");pg.wait_for_timeout(500)
     ok("tos: dialog opens for user who has not accepted",js(pg,"document.querySelector('#tosd').open"))
     ok("tos: has both links",js(pg,"document.querySelectorAll('#tosd a').length")>=2)
-    pg.screenshot(path="/tmp/tos.png")
+    pg.screenshot(path=os.path.join(SHOTS,"tos.png"))
     pg.click("#tosa");pg.wait_for_timeout(300)
     ok("tos: cannot continue without ticking",js(pg,"document.querySelector('#tosd').open"))
     pg.check("#tosc");pg.click("#tosa");pg.wait_for_timeout(1200)
@@ -37,7 +37,7 @@ def tos(n,pg,sc):
     pg.wait_for_timeout(500)
     ok("permissions: dialog follows terms acceptance",js(pg,"document.querySelector('#permd').open"))
     ok("permissions: dialog lists location, camera, notifications",all(w in js(pg,"document.querySelector('#permd').innerText") for w in ["ocation","amera","otification"]),js(pg,"document.querySelector('#permd').innerText"))
-    pg.screenshot(path="/tmp/perm.png")
+    pg.screenshot(path=os.path.join(SHOTS,"perm.png"))
     pg.click("#permok");pg.wait_for_timeout(500)
     ok("permissions: continue closes and remembers",js(pg,"!document.querySelector('#permd').open")and js(pg,"!!localStorage.getItem('plottag.perm.'+me.id)"))
 def uploadfail(n,pg,sc):
@@ -53,7 +53,7 @@ def platform(n,pg,sc):
     ok("super admin: tabs",all(w in t for w in ["Overview","Spaces","Support team"]),t[:300])
     tabs=js(pg,"[...document.querySelectorAll('#v-plat button')].map(b=>b.innerText).join('|')")
     print("   platform buttons:",tabs[:300])
-    pg.screenshot(path="/tmp/plat.png",full_page=True)
+    pg.screenshot(path=os.path.join(SHOTS,"plat.png"),full_page=True)
 def blockedpost(n,pg,sc):
     pg.evaluate("view('community')");pg.wait_for_timeout(1200)
     pg.fill("#cmt","hello");pg.click("#cmf button.btn");pg.wait_for_timeout(1200)

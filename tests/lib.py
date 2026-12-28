@@ -1,9 +1,23 @@
 import json,datetime
 from playwright.sync_api import sync_playwright
-import os
+import os,tempfile,threading,functools
+from http.server import ThreadingHTTPServer,SimpleHTTPRequestHandler
 HERE=os.path.dirname(os.path.abspath(__file__))
 ROOT=os.path.dirname(HERE)
-FAKE=open(os.path.join(HERE,'fake.js')).read()
+FAKE=open(os.path.join(HERE,'fake.js'),encoding='utf8').read()
+SHOTS=os.path.join(tempfile.gettempdir(),'plottag-shots')
+class Quiet(SimpleHTTPRequestHandler):
+    def log_message(self,*a):pass
+def serve():
+    # a real local web server, so fonts and scripts load the way they do on the live site
+    h=ThreadingHTTPServer(("127.0.0.1",0),functools.partial(Quiet,directory=ROOT));threading.Thread(target=h.serve_forever,daemon=True).start()
+    return h,"http://127.0.0.1:%d"%h.server_address[1]
+def browser(p):
+    # Playwright's own Chromium if installed, otherwise the Edge or Chrome already on this computer
+    for kw in ({},{'channel':'msedge'},{'channel':'chrome'}):
+        try:return p.chromium.launch(args=['--no-proxy-server'],**kw)  # a school or office proxy can stall local pages
+        except Exception as e:last=e
+    raise last
 CFG="window.PLOTTAG_CONFIG={SUPABASE_URL:'https://x.supabase.co',SUPABASE_ANON_KEY:'k',CAPTCHA_PROVIDER:'',CONTACT_EMAIL:'a@b.c'}"
 now=datetime.datetime.utcnow().isoformat()+"Z"
 def db(kind="farm",role="admin"):
@@ -28,11 +42,11 @@ def prof(uid,role,org,extra=None):
     p={"id":uid,"full_name":"Test "+role,"role":role,"org_id":org,"email":uid+"@x.com","phone":"+26876111111","terms_version":"1.0","terms_accepted_at":now}
     p.update(extra or {});return p
 def run(scenarios,fn,w=1280,h=900):
-    errs=[]
+    errs=[];httpd,base=serve()
     with sync_playwright() as p:
-        b=p.chromium.launch()
+        b=browser(p)
         for name,sc in scenarios.items():
-            c=b.new_context(viewport={"width":w,"height":h},permissions=["geolocation"])
+            c=b.new_context(viewport={"width":w,"height":h},permissions=["geolocation"],service_workers="block")
             c.route("**/lib/supabase.js",lambda r:r.fulfill(body="",content_type="text/javascript"))
             body=CFG+(";window.PLOTTAG_CONFIG.CAPTCHA_PROVIDER='turnstile';window.PLOTTAG_CONFIG.CAPTCHA_SITE_KEY='1x0000'" if sc.get("cap") else "")
             c.route("**/config.js",lambda r,q=None,b=body:r.fulfill(body=b,content_type="text/javascript"))
@@ -41,10 +55,11 @@ def run(scenarios,fn,w=1280,h=900):
             c.route(lambda u:u.startswith("http") and "x.supabase.co" in u,lambda r:r.fulfill(status=200,body="",content_type="image/png"))
             pg=c.new_page();pg.on("pageerror",lambda e,n=name:errs.append(n+": "+str(e)))
             pg.on("console",lambda m,n=name:errs.append(n+" console: "+m.text) if m.type=="error" and "supabase" not in m.text and "Failed to load resource" not in m.text else None)
-            pg.goto("file://"+ROOT+"/index.html");pg.wait_for_timeout(3600)
+            pg.set_default_timeout(8000);pg.goto(base+"/index.html");pg.wait_for_timeout(3600)
             fn(name,pg,sc)
             c.close()
         b.close()
+    httpd.shutdown()
     return errs
 def S(role,kind="farm",**kw):
     d=db(kind,role);uid={"farmer":"u1","admin":"u1","officer":"u2","market":"u3"}.get(role,"u1")

@@ -1,0 +1,10 @@
+{
+  "appId": "io.github.alexos01.twa",
+  "appName": "PlotTag",
+  "webDir": "www",
+  "plugins": {
+    "SystemBars": { "insetsHandling": "css" },
+    "SplashScreen": { "launchShowDuration": 400 },
+    "LocalNotifications": { "smallIcon": "ic_stat_plottag", "iconColor": "#0A7A41" }
+  }
+}

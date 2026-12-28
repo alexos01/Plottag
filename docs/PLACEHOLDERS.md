@@ -16,7 +16,7 @@
 | Logo and icons | `icon-*.png`, `apple-touch-icon.png`, `manifest.json`, `screenshots/` | Real logo (192, 512, maskable and 1024 px) and fresh screenshots from the live app |
 | Contact for enquiries | `config.js`: `CONTACT_NAME`, `CONTACT_EMAIL`, `CONTACT_LINKEDIN` | Your public email and your LinkedIn address. The LinkedIn link stays hidden until you replace `YOUR-NAME` |
 | Privacy notice and terms | `privacy.html`, `terms.html` | Drafts. Have a lawyer review them before launch |
-| Name, colours | `index.html` CSS, top of the style block (`--leaf`, `--sun`, `--hero`) and the `theme v5` block | Brand colours |
+| Name, colours | Top of `css/app.css` (white theme, then black theme) | Brand colours |
 | Welcome text | `index.html`, search `Know your land` and `Grow with confidence` | Final wording |
 | Sample location on the welcome page | `index.html`, `LAT0` and `LON0` | Any coordinates you like (the sample only) |
 | Crop guidance | `index.html`, `const KB` | Checked, local values |
