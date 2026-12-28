@@ -44,3 +44,6 @@ Apple only allows iPhone apps to be built on a Mac with Xcode.
 
 ## Test on real phones before you publish
 Sign in, scan a tag, take a plot photo, use location, export the CSV, plan a job for tomorrow and check the 7:00 reminder, use airplane mode, and switch between the white and black themes.
+
+## Build online, without Android Studio or a Mac
+GitHub compiles both apps after each push to `main` that changes the app (`.github/workflows/mobile.yml`). To get the Android test app, open the repo on GitHub, then **Actions, Mobile apps**, the latest run, and **Artifacts**. Unzip it and install `app-debug.apk` on a phone. Uninstall any earlier PlotTag app first, because each test build has a different signature. It is for testing only and cannot go on Google Play. The iPhone build only proves that the app compiles.

@@ -1,0 +1,49 @@
+# Compiles the Android and iPhone apps to prove they build. Nothing is signed or published to a store.
+# Get the Android test app from a finished run: Actions, Mobile apps, latest run, Artifacts.
+name: Mobile apps
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ["mobile/**", "index.html", "config.js", "css/**", "js/**", "lib/**", ".github/workflows/mobile.yml"]
+permissions:
+  contents: read
+concurrency:
+  group: mobile-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  android:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    defaults: { run: { working-directory: mobile } }
+    env: { CAPACITOR_TELEMETRY: "0" }
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with: { node-version: 24, cache: npm, cache-dependency-path: mobile/package-lock.json }
+      - uses: actions/setup-java@v6
+        with: { distribution: temurin, java-version: 21, cache: gradle }
+      - run: npm ci
+      - run: npm run build && npx cap sync android
+      - name: Build the test app
+        working-directory: mobile/android
+        run: bash gradlew assembleDebug --no-daemon
+      - uses: actions/upload-artifact@v7
+        with:
+          name: PlotTag-android-test-app
+          path: mobile/android/app/build/outputs/apk/debug/app-debug.apk
+          if-no-files-found: error
+          retention-days: 14
+  ios:
+    runs-on: macos-latest
+    timeout-minutes: 30
+    defaults: { run: { working-directory: mobile } }
+    env: { CAPACITOR_TELEMETRY: "0" }
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with: { node-version: 24, cache: npm, cache-dependency-path: mobile/package-lock.json }
+      - run: npm ci
+      - run: npm run build && npx cap sync ios
+      - name: Build for the iPhone simulator
+        run: xcodebuild -project ios/App/App.xcodeproj -scheme App -configuration Debug -destination 'generic/platform=iOS Simulator' CODE_SIGNING_ALLOWED=NO build
