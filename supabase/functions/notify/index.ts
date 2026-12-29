@@ -9,7 +9,7 @@ const db = createClient(Deno.env.get("SUPABASE_URL")!, Deno.env.get("SUPABASE_SE
 const DAYS: Record<string, [number, number]> = { Tomato: [75, 100], Spinach: [40, 60], Cabbage: [70, 120], Onion: [90, 150], Carrot: [70, 100], "Green pepper": [70, 90], Maize: [90, 130], Beans: [55, 75], Potato: [90, 120] };
 const GERM: Record<string, [number, number]> = { Tomato: [5, 10], Spinach: [5, 10], Cabbage: [4, 7], Onion: [7, 10], Carrot: [10, 21], "Green pepper": [7, 14], Maize: [4, 7], Beans: [5, 10], Potato: [14, 28] };
 const TENDER = new Set(["Tomato", "Green pepper", "Maize", "Beans", "Potato"]);
-const today = () => new Date().toISOString().slice(0, 10);
+const today = () => new Date(Date.now() + 2 * 36e5).toISOString().slice(0, 10); // the date in Eswatini and South Africa (UTC+2, no daylight saving)
 const add = (d: string, n: number) => new Date(new Date(d).getTime() + n * 864e5).toISOString().slice(0, 10);
 const sum = (a: number[]) => a.reduce((x, y) => x + y, 0);
 
