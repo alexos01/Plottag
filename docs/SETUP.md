@@ -17,6 +17,8 @@ SQL Editor, **New query**, paste a whole file, **Run**. Do them in this order, o
 7. `supabase/sql/07_super_admin_console.sql` (the super admin console and support desk)
 8. `supabase/sql/08_learning.sql` (the learning loop)
 
+After `09_spaces_community.sql`, you can run `10_learning_starter.sql` to fill the Learn tab with 17 free farming videos and guides.
+
 Check: Table Editor shows `profiles`, `organizations`, `plots`, `records`, `tickets`, `notifications`, `plans`, `invoices` and more. Plans has three rows.
 If a file shows a red error, copy the message and fix it before continuing. Do not skip files.
 
