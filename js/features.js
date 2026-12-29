@@ -73,3 +73,5 @@ const viewF=view;view=function(v){if(v==="crops"&&!keepCrop)cropSel=null;viewF(v
 const refreshF=refresh;refresh=function(){refreshF();if(!$("#v-tasks").classList.contains("hide"))tasksV();remind()};
 const roleUIF=roleUI;roleUI=function(){roleUIF();const mk=me.role==="market",farm=!!me.org_id&&!mk&&!(org&&org.kind==="extension");document.querySelector('#tabs [data-v="tasks"]').classList.toggle("hide",!farm);document.querySelector('#tabs [data-v="crops"]').classList.toggle("hide",mk);["plots","bill"].forEach(v=>{if(!featView(v))document.querySelector(`#tabs [data-v="${v}"]`).classList.add("hide")})};
 const detailF=detail;detail=function(){const p=P(sel);if(p)plotTimeline(p);return detailF()};
+
+boot();

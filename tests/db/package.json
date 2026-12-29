@@ -1,0 +1,12 @@
+{
+  "name": "plottag-db-tests",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "attack": "node attack.mjs 11",
+    "works": "node works.mjs 11",
+    "load": "node load.mjs new",
+    "load:before": "node load.mjs old"
+  },
+  "dependencies": { "embedded-postgres": "19.0.0-beta.20", "pg": "^8.23.1" }
+}

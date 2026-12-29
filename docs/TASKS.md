@@ -11,7 +11,7 @@ Hello, and thank you for helping. This list is for a final-year student. Most ta
 - **Done when:** you can sign in, add a plot, log a planting and a germination check, and see the growth view.
 
 ## Phase 1: make the crop advice right (weeks 1 to 3)
-The tables in `index.html` (`KB`, `GERM`) are general numbers. Local knowledge matters most here.
+The tables in `js/app.js` (`KB`, `GERM`) are general numbers. Local knowledge matters most here.
 - **1.1 Check the nine crops** (tomato, spinach, cabbage, onion, carrot, green pepper, maize, beans, potato) with an extension officer or a lecturer: days to harvest, best temperature, water, soil pH, usual germination days. Put corrections in a table (crop, value, source, who confirmed it).
 - **1.2 Add Eswatini crops and varieties** farmers actually grow (for example sweet potato, butternut, jugo beans, local spinach and rape). List what is needed for each: the same fields as 1.1.
 - **1.3 List the 10 pests and diseases that hurt vegetables around Luyengo** by season, with the usual local names and what extension officers advise first. We use this for alerts and photos.

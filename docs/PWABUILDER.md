@@ -22,7 +22,7 @@ PWABuilder wraps the website (a PWA) as store-ready apps. The site already has `
 
 ## 4. Updating
 - Change the website and push to GitHub. Packaged apps load the live site, so most changes appear without a store update.
-- Bump `VERSION` in `sw.js` when you release so phones fetch the new files.
+- Nothing to bump on release: `sw.js` notices changed files by itself. People get a new version the second time they open the app after you publish.
 - Only repackage and resubmit when you change the app name, icons, permissions or package settings.
 
 ## 5. Checklist before submitting

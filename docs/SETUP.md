@@ -19,6 +19,10 @@ SQL Editor, **New query**, paste a whole file, **Run**. Do them in this order, o
 
 After `09_spaces_community.sql`, you can run `10_learning_starter.sql` to fill the Learn tab with 17 free farming videos and guides.
 
+Then run `11_speed_and_security.sql`. It is needed for speed with many users and closes security holes.
+
+If you move to another Supabase project, also change the address in the `preconnect` line at the top of `index.html`.
+
 Check: Table Editor shows `profiles`, `organizations`, `plots`, `records`, `tickets`, `notifications`, `plans`, `invoices` and more. Plans has three rows.
 If a file shows a red error, copy the message and fix it before continuing. Do not skip files.
 
@@ -116,5 +120,5 @@ Platform admin also lets you edit plans and add **help lines** (extension number
 3. **Retention**: schedule `select purge_old_data();` weekly (Supabase > Database > Cron).
 4. **Extension spaces**: sign in as super admin > Spaces > create extension space, then link farm spaces to it. Farm crop questions then route to that extension space.
 5. **Features per space**: Settings > Features (admin) hides tools a space does not need (market, QR, growth animation, AI, pest watch).
-6. **Privacy/Terms**: `privacy.html` and `terms.html` are written for this app but must be reviewed by a lawyer; set your company name and address. Bump `TERMS_VERSION` in `index.html` if you change them, so users are asked to accept again.
+6. **Privacy/Terms**: `privacy.html` and `terms.html` are written for this app but must be reviewed by a lawyer; set your company name and address. Bump `TERMS_VERSION` in `js/app.js` if you change them, so users are asked to accept again.
 7. **Photo upload check**: after SQL 09, open a plot > Photo and upload from gallery. If it fails, the error toast now names the cause (usually a missing bucket or policy).

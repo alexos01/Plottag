@@ -50,7 +50,7 @@ Key functions: `create_org`, `join_org`, `remove_member`, `public_plot` (visitor
 - **Market:** a farm admin publishes a `listing` (optionally linked to a plot so buyers can see its records through `public_plot`). A verified buyer sends a `market_orders` row. The admin answers with `respond_order` (accept, decline, delivered) and the buyer is notified. Open demands are visible to all farm admins until one accepts it.
 - **Billing:** `billing_enabled` is **false**, so no limits apply. When true: plot and member limits come from the plan (`org_plan`), the admin creates an invoice, pays outside the app, types the transaction ID, and the platform admin confirms it, which activates the plan for 30 days.
 
-## Map of index.html (search for these comments)
+## Map of js/app.js (search for these comments)
 | Section | What is there |
 |---|---|
 | `crop knowledge` | `KB` per crop: days to harvest, temperature, water, soil pH, pests, diseases, tip |
@@ -69,7 +69,7 @@ Key functions: `create_org`, `join_org`, `remove_member`, `public_plot` (visitor
 
 ## How to add or change things
 - **New crop:** add it to `KB`, `GERM`, `KIND`, `LEAF` and the crop lists (search `CROPS`), and to `DAYS`, `GERM`, `TENDER` in `supabase/functions/notify/index.ts`. Add a Wikipedia title (`wk`) if the name differs.
-- **New record type:** add it to `TL` in index.html and to the check constraint in a new SQL file (like `04_upgrade_v5.sql`).
+- **New record type:** add it to `TL` in js/app.js and to the check constraint in a new SQL file (like `04_upgrade_v5.sql`).
 - **New language:** not built yet. Plan: move visible text into a `strings.js` per language and a `t("key")` helper. See TASKS 3.
 - **New alert:** add a trigger in a new SQL file (event) or a rule in `remind()` in the notify function (schedule).
 - **Payments later:** keep `invoices` as the record. Add an Edge Function that receives the provider's confirmation and calls the same logic as `platform_confirm_invoice`.

@@ -29,7 +29,9 @@ This is the **web app** (hosted free on GitHub Pages, installable on a phone). T
 ## Repo layout
 
 ```
-index.html                  Page markup and most of the app code. Sections are marked with /* ---- name ---- */
+index.html                  Page markup only
+js/app.js                   Most of the app code. Sections are marked with /* ---- name ---- */
+js/theme.js                 Sets white or black before the page is drawn
 css/app.css                 The design: colours for both themes are at the top
 js/features.js              Jobs, crop library, timeline, calculator
 js/native.js                Everything that differs inside the Android and iPhone apps
@@ -76,5 +78,8 @@ Adds extension spaces, per-space FAQ and feature switches, community tab, learni
 
 ## v12
 New design, To do list, crop library, timeline, calculator, QR scanning on every phone, and Android and iOS projects. No database changes.
+
+## v13
+Opens from the phone first, downloads only changes, many security fixes. Run `supabase/sql/11_speed_and_security.sql` and redeploy the `notify` and `admin-reset` functions. See docs/SECURITY.md.
 
 Tests: see tests/README.md (browser tests with a fake Supabase, and real PostgreSQL row-level-security tests).

@@ -42,10 +42,19 @@ def prof(uid,role,org,extra=None):
     p={"id":uid,"full_name":"Test "+role,"role":role,"org_id":org,"email":uid+"@x.com","phone":"+26876111111","terms_version":"1.0","terms_accepted_at":now}
     p.update(extra or {});return p
 def run(scenarios,fn,w=1280,h=900):
+    # The browser program itself sometimes dies on small computers. Repeat that one user once and say so. Failed checks are never repeated.
+    errs=[]
+    for name,sc in scenarios.items():
+        try:errs+=run1({name:sc},fn,w,h)
+        except Exception as e:
+            if "crashed" not in str(e):raise
+            print("NOTE the test browser crashed during",name,"- running that user again");errs+=run1({name:sc},fn,w,h)
+    return errs
+def run1(scenarios,fn,w,h):
     errs=[];httpd,base=serve()
     with sync_playwright() as p:
-        b=browser(p)
         for name,sc in scenarios.items():
+            b=browser(p)
             c=b.new_context(viewport={"width":w,"height":h},permissions=["geolocation"],service_workers="block")
             c.route("**/lib/supabase.js",lambda r:r.fulfill(body="",content_type="text/javascript"))
             body=CFG+(";window.PLOTTAG_CONFIG.CAPTCHA_PROVIDER='turnstile';window.PLOTTAG_CONFIG.CAPTCHA_SITE_KEY='1x0000'" if sc.get("cap") else "")
@@ -57,8 +66,7 @@ def run(scenarios,fn,w=1280,h=900):
             pg.on("console",lambda m,n=name:errs.append(n+" console: "+m.text) if m.type=="error" and "supabase" not in m.text and "Failed to load resource" not in m.text else None)
             pg.set_default_timeout(8000);pg.goto(base+"/index.html",wait_until="domcontentloaded");pg.wait_for_timeout(3600)
             fn(name,pg,sc)
-            c.close()
-        b.close()
+            c.close();b.close()
     httpd.shutdown()
     return errs
 def S(role,kind="farm",**kw):

@@ -18,13 +18,13 @@
 | Privacy notice and terms | `privacy.html`, `terms.html` | Drafts. Have a lawyer review them before launch |
 | Name, colours | Top of `css/app.css` (white theme, then black theme) | Brand colours |
 | Welcome text | `index.html`, search `Know your land` and `Grow with confidence` | Final wording |
-| Sample location on the welcome page | `index.html`, `LAT0` and `LON0` | Any coordinates you like (the sample only) |
-| Crop guidance | `index.html`, `const KB` | Checked, local values |
-| Germination days, crop shapes, colours | `index.html`, `GERM`, `KIND`, `LEAF` and the same `GERM`, `DAYS` in `supabase/functions/notify/index.ts` | Checked local values. Keep both files in step |
-| FAQ for the help assistant | `index.html`, `const FAQ` | Real questions farmers ask |
+| Sample location on the welcome page | `js/app.js`, `LAT0` and `LON0` | Any coordinates you like (the sample only) |
+| Crop guidance | `js/app.js`, `const KB` | Checked, local values |
+| Germination days, crop shapes, colours | `js/app.js`, `GERM`, `KIND`, `LEAF` and the same `GERM`, `DAYS` in `supabase/functions/notify/index.ts` | Checked local values. Keep both files in step |
+| FAQ for the help assistant | `js/app.js`, `const FAQ` | Real questions farmers ask |
 | Footer credits | `index.html`, `<footer>` | Keep the imagery and weather credits |
 | Privacy policy and terms | Not in the app yet | Write them, host a page, link it in the footer and on sign-up (see TASKS 5.3) |
-| Photos | `img/` folder. Used for the sign-in, splash, home and listing pictures (`PHOTOS` list in index.html and the CSS for the splash and sign-in) | Your own photos. Get permission from every person who can be recognised in them |
+| Photos | `img/` folder. Used for the sign-in, splash, home and listing pictures (`PHOTOS` list in js/app.js and the CSS for the splash and sign-in) | Your own photos. Get permission from every person who can be recognised in them |
 | Screenshots | README (add a `docs/img/` folder) | After testing |
 
 - `CAPTCHA_PROVIDER`, `CAPTCHA_SITE_KEY` in config.js (secret key goes in Supabase, not the repo).

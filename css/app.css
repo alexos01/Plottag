@@ -154,7 +154,7 @@ dialog::backdrop{background:#0009}dialog video{width:100%;border-radius:18px;bac
 #bnav svg{width:58px;height:32px;padding:5px 0;border-radius:99px;transition:background .15s}#bnav button[aria-current="page"]{color:var(--ink)}#bnav button[aria-current="page"] svg{background:var(--soft);color:var(--leaf)}
 
 /* ---- sign in ---- */
-.login{display:grid;grid-template-columns:1.05fr .95fr;min-height:100vh;padding:0}.login-photo{position:relative;color:#fff;display:flex;flex-direction:column;justify-content:space-between;padding:calc(30px + var(--sat)) 34px 34px;background:linear-gradient(180deg,#0006,#0001 40%,#000c),url(../img/watering-1.jpg) center/cover}
+.login{display:grid;grid-template-columns:1.05fr .95fr;min-height:100vh;padding:0}.login-photo{position:relative;color:#fff;display:flex;flex-direction:column;justify-content:space-between;padding:calc(30px + var(--sat)) 34px 34px;background:linear-gradient(180deg,#0006,#0001 40%,#000c),#23402c}
 .lp-brand{display:flex;align-items:center;gap:10px;font-weight:700;font-size:22px}.lp-copy h2{font-size:clamp(32px,4.4vw,54px);margin:0 0 12px}.lp-copy p{max-width:36ch;font-size:18px;margin:0}
 .login-sheet{display:grid;align-content:center;padding:40px clamp(24px,7vw,90px);background:var(--bg)}.login-sheet>*{width:100%;max-width:440px;margin-left:auto!important;margin-right:auto!important}
 #authsec:not(.hide)~footer{display:none}footer{padding:24px 0;color:var(--mute);font-size:13px;border-top:1px solid var(--line)}body.app footer{padding-bottom:calc(110px + var(--sab))}body.app main{padding-bottom:40px}
@@ -175,3 +175,6 @@ dialog::backdrop{background:#0009}dialog video{width:100%;border-radius:18px;bac
 @media(max-width:480px){form.f{grid-template-columns:minmax(0,1fr)}.wrap{padding:0 16px}.scroll{margin:0 -16px;padding-left:16px;padding-right:16px;scroll-padding:16px}.seg2{display:flex;overflow-x:auto}.seg2 button{flex:1;padding:9px 12px}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}html[data-motion="off"] *{animation:none!important;transition:none!important}
 @media print{nav,#drawer,#bnav,#scrim,#toast,.bar,.noprint,#v-plots,#v-ext,#v-team{display:none!important}body,body.app{background:#fff;color:#000;padding:0}}
+.nosplash #splash{display:none}
+/* the sign-in photo waits until the app itself has loaded */
+.pics .login-photo{background:linear-gradient(180deg,#0006,#0001 40%,#000c),url(../img/login.jpg) center/cover #23402c}

@@ -1,0 +1,4 @@
+node_modules/
+__pycache__/
+tests/db/data*/
+tests/db/package-lock.json

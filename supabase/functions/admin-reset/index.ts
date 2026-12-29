@@ -16,17 +16,20 @@ Deno.serve(async (req) => {
     const { uid, password } = await req.json();
     if (!uid || !password || String(password).length < 8) return json({ error: "Password must be at least 8 characters" });
 
-    const { data: me } = await svc.from("profiles").select("role,org_id").eq("id", user.id).single();
+    const { data: me } = await svc.from("profiles").select("role,org_id,suspended").eq("id", user.id).single();
     const { data: target } = await svc.from("profiles").select("org_id").eq("id", uid).single();
     const { data: callerPA } = await svc.from("platform_admins").select("user_id").eq("user_id", user.id).maybeSingle();
     const { data: targetPA } = await svc.from("platform_admins").select("user_id").eq("user_id", uid).maybeSingle();
-    const allowed = !!callerPA || (me?.role === "admin" && !!me.org_id && me.org_id === target?.org_id && !targetPA && uid !== user.id);
+    const { data: targetAgent } = await svc.from("support_agents").select("user_id").eq("user_id", uid).maybeSingle();
+    // A space admin may help members of their own space, but never take over a super admin or a support agent
+    const allowed = !me?.suspended && ( !!callerPA || (me?.role === "admin" && !!me.org_id && me.org_id === target?.org_id && !targetPA && !targetAgent && uid !== user.id));
     if (!allowed) return json({ error: "You are not allowed to reset this person’s password" });
 
     const r = await svc.auth.admin.updateUserById(uid, { password });
     if (r.error) return json({ error: r.error.message });
     return json({ ok: true });
   } catch (e) {
-    return json({ error: String(e) });
+    console.error(e);
+    return json({ error: "Something went wrong. Try again." });
   }
 });
